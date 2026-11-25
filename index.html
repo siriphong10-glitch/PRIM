@@ -87,6 +87,10 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:mi
 
 /* gantt */
 #gwrap{flex:1;overflow:auto;position:relative;background:#fff}
+.ddchip{font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.12);color:#cfd6e4;white-space:nowrap}.ddchip.man{background:#d98a00;color:#fff}.ddchip b{cursor:pointer;margin-left:4px;font-size:13px}
+table.dpg td.dpc{padding:0}table.dpg td.dpc input{width:40px;border:0;text-align:center;font:inherit;font-size:11px;padding:6px 0;background:transparent}table.dpg td.dpc input:focus{outline:2px solid var(--blue);background:#fff}
+table.dpg td.dpc input::placeholder{color:#c08a2e}table.dpg td.dpc.fut{background:#f4f5f7}
+a.tl{cursor:pointer;color:var(--ink)}a.tl:hover{color:var(--blue);text-decoration:underline}
 .segbtn{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}.segbtn button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-weight:500}.segbtn button.on{background:var(--navy);color:#fff}
 .nbox:hover rect:first-of-type{filter:drop-shadow(0 3px 8px rgba(47,111,237,.25))}
 #ggrid{display:grid;position:relative}
@@ -213,7 +217,7 @@ canvas{display:block;width:100%}
   <div class="top-r">
     <select id="projSel" title="โปรเจกต์ที่กำลังทำงาน"></select>
     <label for="ddInp">Data Date</label>
-    <input type="date" id="ddInp" title="วันที่ข้อมูล (Data Date) ของโปรเจกต์นี้">
+    <input type="date" id="ddInp" title="วันที่ข้อมูล (Data Date) — ค่าปกติ = วันปัจจุบัน"><span id="ddChip" class="ddchip"></span>
     <span id="syncChip">กำลังโหลด…</span>
   </div>
 </div>
@@ -234,7 +238,7 @@ canvas{display:block;width:100%}
       <button class="btn" onclick="collapseAll(true)" title="ย่อทุกหัวข้อ">⊟</button><button class="btn" onclick="collapseAll(false)" title="ขยายทุกหัวข้อ">⊞</button>
       <button class="btn g" onclick="openExport()">↓ ส่งออกแผนงาน</button>
       <span class="sp"></span>
-      <span class="segbtn"><button id="vGantt" onclick="setSchView('gantt')">▤ Gantt</button><button id="vNet" onclick="setSchView('net')">⧉ แผนภาพงาน</button></span>
+      <span class="segbtn"><button id="vGantt" onclick="setSchView('gantt')">▤ Gantt</button><button id="vNet" onclick="setSchView('net')">⧉ แผนภาพงาน</button><button id="vDash" onclick="setSchView('dash')">📊 Dashboard</button></span>
       <span id="netCtl" class="hidden" style="display:inline-flex;gap:6px;align-items:center">
         <label class="chk" id="nLanes" onclick="event.preventDefault();netOpt('lanes',!(UI.net&&UI.net.lanes))">แบ่งตามหัวข้องานใหญ่</label>
         <label class="chk" id="nCrit" onclick="event.preventDefault();netOpt('critOnly',!(UI.net&&UI.net.critOnly))">เฉพาะสายงานวิกฤต</label>
@@ -252,6 +256,7 @@ canvas{display:block;width:100%}
     </div>
     <div id="gwrap"><div id="ggrid"></div></div>
     <div id="netwrap" class="hidden" style="flex:1;overflow:auto;background:#fff"></div>
+    <div id="dashwrap" class="hidden" style="flex:1;overflow:auto;padding:14px 16px;background:var(--bg)"></div>
   </section>
 
   <!-- AVAILABILITY -->
@@ -347,7 +352,7 @@ function dateRange(a,b){const out=[];if(!a||!b||a>b)return out;let c=a,g=0;while
 let DB={projects:[],members:[]};
 let UI={view:'dashboard',activeId:null,avSel:null,hideSun:false,zoom:24,selTask:null,collapsed:{},rpt:null};
 try{const u=JSON.parse(localStorage.getItem('siriprim_ui')||'{}');Object.assign(UI,u);}catch(e){}
-function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,net:UI.net}));}catch(e){}}
+function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
 const proj=()=>DB.projects.find(p=>p.id===UI.activeId)||DB.projects[0]||null;
 const memberById=id=>DB.members.find(m=>m.id===id);
 const isActiveM=m=>m&&m.active!==false;
@@ -431,7 +436,7 @@ function sanitizeProject(p){
     pct:Math.min(100,Math.max(0,+t.pct||0)),weight:t.weight===''||t.weight==null?'':+t.weight,note:String(t.note||''),
     preds:Array.isArray(t.preds)?t.preds.map(r=>({id:+r.id,type:['FS','SS','FF','SF'].includes(r.type)?r.type:'FS',lag:+r.lag||0})):[],
     assignees:Array.isArray(t.assignees)?t.assignees.map(String):[],daily:t.daily&&typeof t.daily==='object'?t.daily:{},
-    slots:Array.isArray(t.slots)?t.slots.filter(k=>SLOT_KEYS.includes(k)):['AM','PM'],pslots:t.pslots&&typeof t.pslots==='object'?t.pslots:{}}));
+    slots:Array.isArray(t.slots)?t.slots.filter(k=>SLOT_KEYS.includes(k)):['AM','PM'],pslots:t.pslots&&typeof t.pslots==='object'?t.pslots:{},dp:sanDP(t.dp)}));
   q.nextTask=Math.max(q.nextTask,...q.tasks.map(t=>t.id+1),1);
   if(!q.team){const ids=new Set();q.tasks.forEach(t=>{(t.assignees||[]).forEach(i=>ids.add(i));Object.values(t.daily||{}).forEach(a=>Array.isArray(a)&&a.forEach(i=>ids.add(i)));});q.team=[...ids].map(id=>({id,role:''}));}
   const sumIds=new Set(q.tasks.filter(isSum).map(t=>t.id));
@@ -528,7 +533,7 @@ const leaves=p=>p.tasks.filter(t=>!isSum(t));
 /* ═══════════════ CPM ENGINE ═══════════════ */
 function computeCPM(p,fcMode){ // fcMode: status-schedule using actuals + Data Date
   const T=leaves(p),by={},succ={},indeg={};
-  const dd=p.dataDate||todayStr(),ddNext=wdIndex(p,addDays(dd,1));
+  const dd=DD(),ddNext=wdIndex(p,addDays(dd,1));
   T.forEach(t=>{by[t.id]=t;succ[t.id]=[];indeg[t.id]=0;});
   T.forEach(t=>(t.preds||[]).forEach(r=>{if(by[r.id]&&r.id!==t.id){succ[r.id].push({t,r});indeg[t.id]++;}}));
   const q=T.filter(t=>!indeg[t.id]).map(t=>t.id),order=[],ic=Object.assign({},indeg);
@@ -542,7 +547,7 @@ function computeCPM(p,fcMode){ // fcMode: status-schedule using actuals + Data D
     const esCPM=Math.max(0,es);let e=esCPM;
     if(t.plannedStart)e=Math.max(e,wdIndex(p,t.plannedStart)); // not-earlier-than
     if(fcMode){
-      const pct=+t.pct||0;
+      const pct=tp(t);
       if(t.actualStart){
         const a=wdIndex(p,t.actualStart);
         if(pct>=100){const f=wdIndex(p,t.actualFinish||t.actualStart);C[id]={esCPM,es:a,ef:Math.max(a,f)+(dur>0?1:0),dur:Math.max(a,f)-a+(dur>0?1:0)};return;}
@@ -566,13 +571,13 @@ function computeCPM(p,fcMode){ // fcMode: status-schedule using actuals + Data D
 /* schedule = CPM + actuals + forecast, cached per project version */
 const schCache=new Map();
 function sched(p){
-  const key=p.updatedAt+'|'+p.tasks.length+'|'+(p.dataDate||todayStr())+'|'+getCal(p).key;
+  const key=p.updatedAt+'|'+p.tasks.length+'|'+DD()+'|'+getCal(p).key;
   const hit=schCache.get(p.id);if(hit&&hit.key===key)return hit;
-  const R=computeCPM(p,false),F=computeCPM(p,true),dd=p.dataDate||todayStr(),info={};
+  const R=computeCPM(p,false),F=computeCPM(p,true),dd=DD(),info={};
   let minD=p.startDate,maxD=p.startDate;
   leaves(p).forEach(t=>{
     const c=R.C[t.id],g=F.C[t.id];if(!c||!g){info[t.id]={cyc:true};return;}
-    const ps=wdDate(p,c.es),pf=c.dur>0?wdDate(p,c.ef-1):ps,pct=+t.pct||0;
+    const ps=wdDate(p,c.es),pf=c.dur>0?wdDate(p,c.ef-1):ps,pct=tp(t);
     const as=t.actualStart||'',af=pct>=100?(t.actualFinish||as||pf):'';
     // current (forecast) dates
     let s=as||wdDate(p,g.es),f=af||(g.dur>0?wdDate(p,g.ef-1):s);if(f<s)f=s;
@@ -620,10 +625,10 @@ function weightOf(t){return t.weight!==''&&t.weight!=null&&!isNaN(+t.weight)?+t.
 function projStats(p){
   const S=sched(p);let w=0,a=0,pl=0;
   const LV=leaves(p);
-  LV.forEach(t=>{const i=S.info[t.id];if(!i||i.cyc)return;const W=weightOf(t);w+=W;a+=W*(+t.pct||0)/100;pl+=W*i.planFrac;});
+  LV.forEach(t=>{const i=S.info[t.id];if(!i||i.cyc)return;const W=weightOf(t);w+=W;a+=W*tp(t)/100;pl+=W*i.planFrac;});
   const actual=w?a/w*100:0,plan=w?pl/w*100:0;
-  const crit=LV.filter(t=>S.info[t.id]&&S.info[t.id].crit&&(+t.pct||0)<100).length;
-  const late=LV.filter(t=>S.info[t.id]&&S.info[t.id].late&&(+t.pct||0)<100).length;
+  const crit=LV.filter(t=>S.info[t.id]&&S.info[t.id].crit&&tp(t)<100).length;
+  const late=LV.filter(t=>S.info[t.id]&&S.info[t.id].late&&tp(t)<100).length;
   return {actual,plan,spi:plan>0?actual/plan:null,crit,late,S};
 }
 
@@ -649,7 +654,7 @@ window.addEventListener('hashchange',route);
 function renderTop(){
   const sel=$('projSel');
   sel.innerHTML=DB.projects.length?DB.projects.map(p=>`<option value="${esc(p.id)}"${p.id===UI.activeId?' selected':''}>${esc(p.code?p.code+' · ':'')}${esc(p.name)}</option>`).join(''):'<option>— ยังไม่มีโปรเจกต์ —</option>';
-  const p=proj();$('ddInp').value=p?(p.dataDate||''):'';$('ddInp').disabled=!p;
+  const p=proj();$('ddInp').value=DD();$('ddInp').disabled=!p;renderDDChip();
 }
 function renderAll(){if(!Store.loaded)return;if(!DB.projects.some(p=>p.id===UI.activeId))UI.activeId=DB.projects[0]?DB.projects[0].id:null;renderTop();renderView();setSync();}
 function renderView(){
@@ -657,7 +662,7 @@ function renderView(){
   ({dashboard:renderDash,schedule:renderGantt,availability:renderAv,team:renderTeam,projects:renderProjects})[UI.view]();
 }
 $('projSel').onchange=e=>{UI.activeId=e.target.value;saveUI();renderAll();};
-$('ddInp').onchange=e=>{const p=proj();if(!p)return;p.dataDate=e.target.value;persistProject(p);renderView();if(p.dataDate&&p.dataDate>todayStr())toast('⚠ Data Date ที่เลือก ('+fmtD(p.dataDate)+') อยู่ในอนาคต — งานที่ยังไม่บันทึกวันเริ่มจริงจะถูกเลื่อนไปหลังวันนี้');};
+$('ddInp').onchange=e=>setDD(e.target.value);
 
 function noProject(el){
   el.innerHTML=`<div class="card empty"><div style="font-size:16px;font-weight:600;margin-bottom:6px">ยังไม่มีโปรเจกต์</div>
@@ -666,48 +671,8 @@ function noProject(el){
   <button class="btn" onclick="$('fileImp').click()">↑ นำเข้าไฟล์</button></div>`;
 }
 
-/* ═══════════════ DASHBOARD ═══════════════ */
-function renderDash(){
-  const el=$('v-dashboard');const p=proj();if(!p){noProject(el);return;}
-  const st=projStats(p),S=st.S,dd=p.dataDate||todayStr();
-  const spiC=st.spi==null?'':st.spi>=1?'c-green':st.spi>=0.9?'c-amber':'c-red';
-  const delay=diffDays(S.projFinish,S.forecastFinish);
-  const upcoming=leaves(p).filter(t=>{const i=S.info[t.id];return i&&!i.cyc&&(+t.pct||0)<100&&i.s<=addDays(dd,14)&&i.f>=dd;}).sort((a,b)=>S.info[a.id].s<S.info[b.id].s?-1:1).slice(0,10);
-  const lateT=leaves(p).filter(t=>{const i=S.info[t.id];return i&&i.late&&(+t.pct||0)<100;});
-  const from=dd,to=addDays(dd,13);const L=buildLoad([p],from,to);const days=dateRange(from,to).filter(d=>isWorkDay(p,d));
-  const La=buildLoad(DB.projects.filter(q=>q.status!=='closed'),from,to);const team=projTeam(p);
-  const overM=team.filter(({m})=>days.some(d=>((L[m.id]||{})[d]||[]).length&&slotClash((La[m.id]||{})[d])));
-  el.innerHTML=`
-  ${dd>todayStr()?`<div class="banner warn">⚠ Data Date (${fmtDw(dd)}) อยู่ในอนาคต — ระบบถือว่างานที่ยังไม่มีวันเริ่มจริง ยังไม่ได้เริ่มจนถึงวันนั้น จึงเลื่อนกำหนดการปัจจุบันไปหลัง Data Date ทั้งหมด หากไม่ได้ตั้งใจ ให้แก้ Data Date ที่แถบด้านบนเป็นวันที่อัปเดตข้อมูลจริง (ปกติคือวันนี้)</div>`:''}
-  ${overM.length?`<div class="banner warn">⚠ มีบุคลากรที่ถูกมอบหมายงานซ้อนกันใน 14 วันข้างหน้า: ${overM.map(x=>esc(x.m.name)).join(', ')} — ตรวจสอบและปรับได้ที่หน้า <a href="#availability">ความว่างของทีม</a></div>`:''}
-  ${S.R.cyc?'<div class="banner warn">⚠ พบความสัมพันธ์งานแบบวนซ้ำ (circular dependency) — งานที่อยู่ในวงจะไม่ถูกคำนวณ กรุณาตรวจสอบงานก่อนหน้า</div>':''}
-  <div class="bar"><h2>${esc(p.name)}</h2><span class="pill gray">${esc(p.code||'—')}</span><span class="muted">Data Date: ${fmtDw(dd)}</span></div>
-  <div class="grid g4" style="margin-bottom:12px">
-    <div class="card kpi"><div class="k">ความก้าวหน้าจริง</div><div class="v c-blue">${pct1(st.actual)}%</div><div class="s">แผน ณ Data Date ${pct1(st.plan)}%</div><div class="prog" style="margin-top:6px"><i style="width:${st.actual}%;background:var(--blue)"></i></div></div>
-    <div class="card kpi"><div class="k">SPI (จริง ÷ แผน)</div><div class="v ${spiC}">${st.spi==null?'—':st.spi.toFixed(2)}</div><div class="s">${st.spi==null?'ยังไม่ถึงกำหนดเริ่มงาน':st.spi>=1?'เร็วกว่าหรือตามแผน':'ช้ากว่าแผน '+pct1(st.plan-st.actual)+'%'}</div></div>
-    <div class="card kpi"><div class="k">วันแล้วเสร็จ (แผน / คาดการณ์)</div><div class="v" style="font-size:18px;margin-top:8px">${fmtD(S.projFinish)} → <span class="${delay>0?'c-red':'c-green'}">${fmtD(S.forecastFinish)}</span></div><div class="s">${delay>0?'ล่าช้า '+delay+' วัน':'ไม่ล่าช้า'}</div></div>
-    <div class="card kpi"><div class="k">งานวิกฤต / งานล่าช้า</div><div class="v"><span class="c-red">${st.crit}</span> / <span class="c-amber">${st.late}</span></div><div class="s">จากงานย่อยทั้งหมด ${leaves(p).length} งาน</div></div>
-  </div>
-  <div class="grid g2" style="margin-bottom:12px">
-    <div class="card"><h3>S-Curve — แผน vs จริง</h3><canvas id="scv" height="240"></canvas></div>
-    <div class="card"><h3 style="display:flex;align-items:center">ทีมโครงการ — ภาระงาน 14 วันข้างหน้า<span class="sp"></span><button class="btn s" onclick="openProjTeam()">👥 จัดการทีม</button></h3>
-      ${team.length?`<table class="t"><thead><tr><th>ทีมโครงการ</th><th style="width:55%">ภาระงานรายวัน (ทุกโครงการ)</th><th class="num">วันมีงาน</th></tr></thead><tbody>${team.map(({m,role})=>{
-        const busy=days.filter(d=>((L[m.id]||{})[d]||[]).length).length;
-        return `<tr><td>${avatar(m)} ${esc(m.name)}<div class="muted" style="font-size:11px;padding-left:26px">${esc(role||m.role||'')}</div></td><td><div style="display:flex;gap:2px">${days.map(d=>{const n=((L[m.id]||{})[d]||[]).length,na=((La[m.id]||{})[d]||[]).length,lv=(m.leaves||[]).includes(d);
-          const bg=lv?'#d5d8de':n&&slotClash((La[m.id]||{})[d])?'#f08b96':n?'#8fb1f7':na?'#d9d3f0':'#e9f6ee';const tip=fmtDw(d)+(lv?' · ลา':'')+(n?` · โครงการนี้ ${n} งาน`:'')+(na>n?` · โครงการอื่น ${na-n} งาน`:'');
-          return `<span title="${esc(tip)}" style="flex:1;height:14px;border-radius:2px;background:${bg}"></span>`;}).join('')}</div></td><td class="num">${busy}/${days.length}</td></tr>`;}).join('')}</tbody></table>
-        <div class="legend" style="margin-top:8px"><span><i style="background:#8fb1f7"></i>งานโครงการนี้</span><span><i style="background:#d9d3f0"></i>ติดโครงการอื่น</span><span><i style="background:#f08b96"></i>งานซ้อน</span><span><i style="background:#d5d8de"></i>ลา</span><span><i style="background:#e9f6ee"></i>ว่าง</span></div>`
-      :'<div class="muted">โครงการนี้ยังไม่มีทีม — กด "จัดการทีม" เพื่อดึงคนจากบุคลากรส่วนกลาง</div>'}
-    </div>
-  </div>
-  <div class="grid g2">
-    <div class="card"><h3>งานที่ต้องทำใน 14 วัน</h3>${upcoming.length?`<table class="t"><thead><tr><th>งาน</th><th>ช่วงเวลา</th><th>ผู้รับผิดชอบ</th><th class="num">%</th></tr></thead><tbody>${upcoming.map(t=>{const i=S.info[t.id];return `<tr style="cursor:pointer" onclick="openTask(${t.id})"><td>${i.crit?'<span class="c-red">●</span> ':''}${esc(t.name)}</td><td class="mono" style="font-size:11px">${fmtD(i.s)} – ${fmtD(i.f)}</td><td>${avatars(t.assignees)}</td><td class="num">${t.pct||0}</td></tr>`;}).join('')}</tbody></table>`:'<div class="muted">ไม่มีงานในช่วงนี้</div>'}</div>
-    <div class="card"><h3>งานที่ล่าช้า</h3>${lateT.length?`<table class="t"><thead><tr><th>งาน</th><th>แผนเสร็จ</th><th>คาดว่าเสร็จ</th><th class="num">%</th></tr></thead><tbody>${lateT.map(t=>{const i=S.info[t.id];return `<tr style="cursor:pointer" onclick="openTask(${t.id})"><td>${esc(t.name)}</td><td class="mono" style="font-size:11px">${fmtD(i.pf)}</td><td class="mono c-red" style="font-size:11px">${fmtD(i.f)}${i.as?'':' <span class="muted">(ยังไม่เริ่ม)</span>'}</td><td class="num">${t.pct||0}</td></tr>`;}).join('')}</tbody></table>`:'<div class="c-green">✓ ไม่มีงานล่าช้า</div>'}</div>
-  </div>`;
-  requestAnimationFrame(()=>drawSCurve(p,S));
-}
-function drawSCurve(p,S){
-  const c=$('scv');if(!c)return;const W=c.clientWidth||600,H=240,dpr=window.devicePixelRatio||1;
+function drawSCurve(p,S,cid){
+  const c=$(cid||'scv');if(!c)return;const W=c.clientWidth||600,H=240,dpr=window.devicePixelRatio||1;
   c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
   const T=leaves(p).filter(t=>S.info[t.id]&&!S.info[t.id].cyc);
   if(!T.length){x.fillStyle='#98a1b2';x.font='13px IBM Plex Sans Thai';x.fillText('ยังไม่มีงาน',W/2-30,H/2);return;}
@@ -722,11 +687,9 @@ function drawSCurve(p,S){
     T.forEach(t=>{const i=S.info[t.id];let f=0;if(i.dur===0)f=d>=i.ps?1:0;else if(d>=i.pf)f=1;else if(d>=i.ps)f=Math.min(1,(wdIndex(p,d)-i.es+(isWorkDay(p,d)?1:0))/i.dur);v+=weightOf(t)*f;});
     pts.push([d,v/tw*100]);}
   x.strokeStyle='#2f6fed';x.lineWidth=2;x.beginPath();pts.forEach(([d,v],i)=>i?x.lineTo(X(d),Y(v)):x.moveTo(X(d),Y(v)));x.stroke();
-  const log=(p.progressLog||[]).filter(l=>isDate(l.date)).sort((a,b)=>a.date<b.date?-1:1);
-  const st=projStats(p);const dd=p.dataDate||todayStr();
-  const act=[[d0,0],...log.map(l=>[l.date,+l.pct])];if(!log.length||log[log.length-1].date!==dd)act.push([dd,st.actual]);
+  const dd=DD(),act=actualSeries(p,S,dd);
   x.strokeStyle='#1f9d62';x.beginPath();act.forEach(([d,v],i)=>i?x.lineTo(X(d),Y(v)):x.moveTo(X(d),Y(v)));x.stroke();
-  act.slice(1).forEach(([d,v])=>{x.fillStyle='#1f9d62';x.beginPath();x.arc(X(d),Y(v),3,0,7);x.fill();});
+  if(act.length){const [d,v]=act[act.length-1];x.fillStyle='#1f9d62';x.beginPath();x.arc(X(d),Y(v),3.5,0,7);x.fill();}
   x.strokeStyle='#d98a00';x.setLineDash([4,3]);x.lineWidth=1;x.beginPath();x.moveTo(X(dd),P.t);x.lineTo(X(dd),P.t+ch);x.stroke();x.setLineDash([]);
   x.fillStyle='#98a1b2';x.font='10px IBM Plex Sans Thai';
   const ms=Math.max(1,Math.round(span/6));for(let k=0;k<=span;k+=ms){const d=addDays(d0,k);x.fillText(fmtD(d),X(d)-14,H-10);}
@@ -744,15 +707,17 @@ function collapseAll(on){const p=proj();if(!p)return;UI.collapsed=UI.collapsed||
 function visibleRows(p){const TR=tree(p);const col=new Set(((UI.collapsed||{})[p.id])||[]);const out=[];const hidden=new Set();
   TR.rows.forEach(r=>{const par=r.t.parent;if(par!=null&&(hidden.has(par)||col.has(par))){hidden.add(r.t.id);return;}out.push(r);});return out;}
 function renderGantt(){
-  const net=UI.schView==='net';$('vGantt').classList.toggle('on',!net);$('vNet').classList.toggle('on',net);
-  $('netCtl').classList.toggle('hidden',!net);$('ganttCtl').style.display=net?'none':'inline-flex';$('gwrap').classList.toggle('hidden',net);$('netwrap').classList.toggle('hidden',!net);
+  const vw=['net','dash'].includes(UI.schView)?UI.schView:'gantt',net=vw==='net',dash=vw==='dash';
+  $('vGantt').classList.toggle('on',vw==='gantt');$('vNet').classList.toggle('on',net);$('vDash').classList.toggle('on',dash);
+  $('netCtl').classList.toggle('hidden',!net);$('ganttCtl').style.display=vw==='gantt'?'inline-flex':'none';$('gwrap').classList.toggle('hidden',vw!=='gantt');$('netwrap').classList.toggle('hidden',!net);$('dashwrap').classList.toggle('hidden',!dash);
+  if(dash){const p0=proj();if(p0)$('schTitle').textContent=(p0.code?p0.code+' · ':'')+p0.name;renderPDash();return;}
   if(net){UI.net=UI.net||{lanes:true,critOnly:false,scale:1};$('nLanes').classList.toggle('on',!!UI.net.lanes);$('nCrit').classList.toggle('on',!!UI.net.critOnly);$('nScale').value=String(UI.net.scale);
     const p0=proj();if(p0)$('schTitle').textContent=(p0.code?p0.code+' · ':'')+p0.name;renderNetwork();return;}
   const p=proj();const grid=$('ggrid');$('zoomSel').value=String(UI.zoom);
   if(!p){grid.style.display='block';grid.innerHTML='';noProject(grid);return;}
   grid.style.display='grid';
   $('schTitle').textContent=(p.code?p.code+' · ':'')+p.name;
-  const S=sched(p),dd=p.dataDate||todayStr(),CW=UI.zoom;
+  const S=sched(p),dd=DD(),CW=UI.zoom;
   const rows=visibleRows(p);
   const d0=addDays(S.minD<dd?S.minD:dd,-3);let d1=addDays([S.maxD,S.forecastFinish,dd].sort().pop(),14);
   const nd=Math.max(30,diffDays(d0,d1)+1),W=nd*CW,Hh=rows.length*RH;
@@ -778,7 +743,7 @@ function renderGantt(){
       bars+=`<rect x="${bx}" y="${y+9}" width="${bw}" height="7" fill="#3c4658"/><rect x="${bx}" y="${y+9}" width="${bw*i.pct/100}" height="7" fill="#1f9d62" opacity=".85"/>`;
       bars+=`<path d="M${bx} ${y+9}h6l-6 9z" fill="#3c4658"/><path d="M${bx+bw} ${y+9}h-6l6 9z" fill="#3c4658"/>`;
       bars+=`<text x="${bx+bw+8}" y="${y+18}" font-size="11" font-weight="600" fill="#3c4658">${pct1(i.pct)}%</text>`;return;}
-    const pc=+t.pct||0;
+    const pc=tp(t);
     if(i.dur===0){const cx=X(i.ps)+CW/2;bars+=`<path d="M${cx} ${y+7}l8 8-8 8-8-8z" fill="${pc>=100?'#1f9d62':'#d98a00'}"/>`;
       bars+=`<text x="${cx+12}" y="${y+19}" font-size="11" fill="#5b6476">${esc(t.name)} · ${fmtD(i.ps)}</text>`;return;}
     const bx=X(i.ps),bw=(diffDays(i.ps,i.pf)+1)*CW;
@@ -805,11 +770,11 @@ function renderGantt(){
   const col=new Set(((UI.collapsed||{})[p.id])||[]);
   const left=rows.map(({t,level,num,kids})=>{const i=S.info[t.id]||{};const sm=isSum(t);const ind=8+level*16;
     const caret=sm?`<span class="caret" onclick="toggleCollapse(${t.id},event)">${col.has(t.id)?'▸':'▾'}</span>`:'<span class="caret"></span>';
-    const nm=`${caret}${!sm&&i.crit&&(+t.pct||0)<100?'<span class="crit">●</span> ':''}${t.wbs&&t.wbs!==num?'<span class="wbs">'+esc(t.wbs)+'</span>':''}${esc(t.name)}`;
+    const nm=`${caret}${!sm&&i.crit&&tp(t)<100?'<span class="crit">●</span> ':''}${t.wbs&&t.wbs!==num?'<span class="wbs">'+esc(t.wbs)+'</span>':''}${esc(t.name)}`;
     return `<div class="lrow${sm?' sum':''}${UI.selTask===t.id?' sel':''}" onclick="${sm?'openSummary':'openTask'}(${t.id})" title="${esc(t.name)}">
     <div class="num muted" style="text-align:left">${num}</div><div class="nm" style="padding-left:${ind}px">${nm}${sm?`<span class="addsub" title="เพิ่มงานย่อยในหัวข้อนี้" onclick="event.stopPropagation();openTask(null,${t.id})">＋</span>`:''}</div>
     <div class="num">${i.ps?(sm?i.dur:t.dur):sm?'—':t.dur}</div><div class="num">${i.s?fmtS(i.s):'—'}</div><div class="num">${i.f?fmtS(i.f):'—'}</div>
-    <div class="num">${sm?(i.empty?'—':Math.round(i.pct)):(t.pct||0)}</div><div ${sm?'':`class="asg" onclick="event.stopPropagation();openAssign(${t.id})" title="คลิกเพื่อมอบหมายผู้รับผิดชอบ"`}>${sm?'':(t.assignees.length?avatars(t.assignees,18):'<span class="muted" style="font-size:11px">＋ มอบหมาย</span>')}</div><div class="num ${i.tf<0?'c-red':''}">${sm||i.tf==null?'—':i.tf}</div></div>`;}).join('');
+    <div class="num">${sm?(i.empty?'—':Math.round(i.pct)):tp(t)}</div><div ${sm?'':`class="asg" onclick="event.stopPropagation();openAssign(${t.id})" title="คลิกเพื่อมอบหมายผู้รับผิดชอบ"`}>${sm?'':(t.assignees.length?avatars(t.assignees,18):'<span class="muted" style="font-size:11px">＋ มอบหมาย</span>')}</div><div class="num ${i.tf<0?'c-red':''}">${sm||i.tf==null?'—':i.tf}</div></div>`;}).join('');
   grid.style.gridTemplateColumns=LEFTW+'px '+W+'px';
   grid.innerHTML=`<div class="g-corner" style="height:52px"><div class="lhead"><div>#</div><div>ชื่องาน</div><div class="num">วัน</div><div class="num">เริ่ม</div><div class="num">เสร็จ</div><div class="num">%</div><div>ผู้รับผิดชอบ</div><div class="num">TF</div></div></div>
     <div class="g-head" style="position:sticky;height:52px"><div style="position:relative;width:${W}px;height:52px">${mon}${day}</div></div>
@@ -870,8 +835,10 @@ function renderTaskModal(){
     <div class="fr">
       <div class="f"><label>วันเริ่มจริง</label><input id="t_as" type="date" value="${t.actualStart}" onchange="refreshDG()"></div>
       <div class="f"><label>วันเสร็จจริง</label><input id="t_af" type="date" value="${t.actualFinish}" onchange="refreshDG()"></div>
-      <div class="f"><label>ความก้าวหน้า (%)</label><input id="t_pct" type="number" min="0" max="100" value="${t.pct}" onchange="refreshDG()"></div>
+      <div class="f"><label>ความก้าวหน้าสะสม (%)</label><input id="t_pct" type="number" min="0" max="100" value="${t.pct}" onchange="refreshDG()"${hasDP(t)?' readonly title="คำนวณจาก % รายวัน"':''}></div>
     </div>
+    <div class="sec">ความก้าวหน้ารายวัน <span class="muted">กรอก % ที่ทำได้ในแต่ละวัน — ใช้คำนวณ % สะสมและเส้น S-Curve (จริง)</span></div>
+    <div id="dpHost">${dpGrid(tmp,t)}</div>
     <div id="t_info">${infoBanner(inf)}</div>
     <div class="sec">งานก่อนหน้า (Predecessors) <span class="muted">FS = เสร็จ→เริ่ม · SS = เริ่ม→เริ่ม · FF = เสร็จ→เสร็จ · SF = เริ่ม→เสร็จ · Lag เป็นวันทำงาน</span></div>
     ${preds}${others.length?'<button class="btn s" onclick="addPred()">＋ เพิ่มงานก่อนหน้า</button>':'<span class="muted">ยังไม่มีงานอื่นให้เลือก</span>'}
@@ -892,14 +859,14 @@ function renderTaskModal(){
     <span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button>${draftIsNew?'<button class="btn" onclick="saveTask(true)">บันทึกและเพิ่มต่อ</button>':''}<button class="btn p" onclick="saveTask()">บันทึก</button></div>`,'lg',()=>{UI.selTask=null;});
 }
 function infoBanner(inf){const p=proj(),t=draft;let w='';
-  const dd0=p&&(p.dataDate||todayStr());
-  if(inf&&!inf.cyc&&t&&!t.actualStart&&(+t.pct||0)<100&&inf.s>inf.ps&&dd0>=inf.ps){
+  const dd0=p&&DD();
+  if(inf&&!inf.cyc&&t&&!t.actualStart&&tp(t)<100&&inf.s>inf.ps&&dd0>=inf.ps){
     w+=`<div class="banner warn">ทำไมวันเริ่มไม่ตรงกับแผน: แผนกำหนดเริ่ม ${fmtD(inf.ps)} แต่ ณ Data Date (${fmtD(dd0)}) งานนี้ยังไม่ได้บันทึก "วันเริ่มจริง" ระบบจึงคาดการณ์ว่าจะเริ่มได้หลัง Data Date คือ ${fmtD(inf.s)}${dd0>todayStr()?' — <b>Data Date ที่ตั้งไว้อยู่ในอนาคต</b> ถ้าไม่ได้ตั้งใจให้แก้ที่แถบด้านบนเป็นวันนี้':''} · ถ้าเริ่มงานแล้ว ให้ใส่วันเริ่มจริง</div>`;}
   if(t&&t.plannedStart&&p&&t.plannedStart<p.startDate)w+=`<div class="banner warn">⚠ วันที่วางแผนเริ่ม (${fmtD(t.plannedStart)}) อยู่ก่อนวันเริ่มโปรเจกต์ (${fmtD(p.startDate)}) — ระบบจะใช้วันเริ่มโปรเจกต์แทน ถ้าต้องการให้เริ่มก่อน ให้แก้วันเริ่มโปรเจกต์ที่ "ตั้งค่าโปรเจกต์"</div>`;
   else if(t&&t.plannedStart&&inf&&!inf.cyc&&inf.ps>t.plannedStart&&t.preds.length)w+=`<div class="banner warn">งานก่อนหน้าทำให้งานนี้เริ่มได้เร็วสุด ${fmtD(inf.ps)} ซึ่งช้ากว่าวันที่วางแผนไว้ (${fmtD(t.plannedStart)})</div>`;
   else if(t&&!t.preds.length&&inf&&!inf.cyc)w+=`<div class="muted" style="font-size:12px;margin-bottom:6px">งานนี้เป็นงานอิสระ (ไม่มีงานก่อนหน้า) — เริ่มตาม${t.plannedStart?'วันที่วางแผนเริ่ม':'วันเริ่มโปรเจกต์ (ระบุวันที่วางแผนเริ่มได้)'}</div>`;
   return w+(inf&&!inf.cyc?`<div class="banner info">กำหนดการ${draftIsNew?' (ตัวอย่างก่อนบันทึก)':'ปัจจุบัน'}: ${fmtDw(inf.s)} – ${fmtDw(inf.f)} · แผน ${fmtD(inf.ps)} – ${fmtD(inf.pf)} · Total Float ${inf.tf} วัน${inf.crit?' · <b class="c-red">อยู่บนสายงานวิกฤต</b>':''}</div>`:'');}
-function refreshDG(){captureDraft();const p=proj();const {tmp,inf}=previewInfo(p,draft);if($('dgHost'))$('dgHost').innerHTML=dailyGrid(tmp,draft,inf);if($('t_info'))$('t_info').innerHTML=infoBanner(inf);}
+function refreshDG(){captureDraft();const p=proj();const {tmp,inf}=previewInfo(p,draft);if($('dgHost'))$('dgHost').innerHTML=dailyGrid(tmp,draft,inf);if($('dpHost'))$('dpHost').innerHTML=dpGrid(tmp,draft);if($('t_info'))$('t_info').innerHTML=infoBanner(inf);}
 function captureDraft(){
   if(!$('t_name'))return;
   draft.name=$('t_name').value.trim();draft.abbr=$('t_abbr').value.trim();draft.wbs=$('t_wbs').value.trim();draft.dur=Math.max(0,parseInt($('t_dur').value)||0);
@@ -960,7 +927,7 @@ function saveTask(again){
   captureDraft();const p=proj();
   if(!draft.name){toast('กรุณาระบุชื่องาน');return;}
   draft.preds=draft.preds.filter((r,i,a)=>r.id!==draft.id&&a.findIndex(x=>x.id===r.id)===i);
-  const dd=p.dataDate||todayStr();const {inf}=previewInfo(p,draft);
+  const dd=DD();dpBeforeSave(draft);const {inf}=previewInfo(p,draft);
   if(draft.pct>0&&!draft.actualStart)draft.actualStart=inf&&inf.ps&&inf.ps<=dd?inf.ps:dd;
   if(draft.pct>=100&&!draft.actualFinish)draft.actualFinish=dd;
   if(draft.pct<100)draft.actualFinish='';
@@ -1043,29 +1010,38 @@ function openAssign(id){
 /* ═══════════════ PROGRESS UPDATE ═══════════════ */
 function openProgress(){
   const p=proj();if(!p||!leaves(p).length){toast('ยังไม่มีงานย่อย');return;}
-  const S=sched(p),dd=p.dataDate||todayStr();
+  const S=sched(p),dd=DD();
   openModal(`<div class="mh">อัปเดตความก้าวหน้า ณ ${fmtDw(dd)}<button class="x" onclick="closeModal()">×</button></div>
-  <div class="mb"><div class="banner info">กรอก % สะสมของงานย่อย — หัวข้องานใหญ่คำนวณให้อัตโนมัติ ถ้ายังไม่ได้ใส่วันเริ่มจริง ระบบจะใส่ให้ และเมื่อครบ 100% จะใส่วันเสร็จจริงเป็น Data Date</div>
-  <table class="t"><thead><tr><th>งาน</th><th class="num">แผน %</th><th style="width:90px">% สะสม</th><th>เริ่มจริง</th><th>เสร็จจริง</th></tr></thead><tbody>
+  <div class="mb"><div class="banner info">กรอก <b>% วันนี้</b> (ที่ทำได้ในวันที่ ${fmtD(dd)}) หรือแก้ <b>% สะสม</b> ก็ได้ — ระบบคิดส่วนต่างลงวันนี้ให้เอง · ยังไม่มีวันเริ่มจริงระบบใส่ให้ · ครบ 100% ใส่วันเสร็จจริงให้</div>
+  <table class="t"><thead><tr><th>งาน</th><th class="num">แผน %</th><th style="width:80px">% วันนี้</th><th style="width:80px">% สะสม</th><th>เริ่มจริง</th><th>เสร็จจริง</th></tr></thead><tbody>
   ${tree(p).rows.map(({t,level,num})=>{const i=S.info[t.id]||{};const pad='padding-left:'+(8+level*16)+'px';
-    if(isSum(t))return `<tr style="background:#f7f8fb"><td style="${pad};font-weight:700">${num} ${esc(t.name)}</td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td><td class="num" colspan="3" style="text-align:left;color:var(--ink2)">${i.pct!=null?pct1(i.pct)+'% (คำนวณ)':''}</td></tr>`;
-    return `<tr><td style="${pad}">${num} ${esc(t.name)}<div class="muted" style="font-size:11px">${i.ps?fmtD(i.ps)+' – '+fmtD(i.pf):''}</div></td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td>
-    <td><input class="inp" style="width:80px" type="number" min="0" max="100" data-id="${t.id}" data-k="pct" value="${t.pct||0}"></td>
-    <td><input class="inp" type="date" data-id="${t.id}" data-k="actualStart" value="${t.actualStart}"></td>
-    <td><input class="inp" type="date" data-id="${t.id}" data-k="actualFinish" value="${t.actualFinish}"></td></tr>`;}).join('')}
+    if(isSum(t))return `<tr style="background:#f7f8fb"><td style="${pad};font-weight:700">${num} ${esc(t.name)}</td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td><td class="num" colspan="4" style="text-align:left;color:var(--ink2)">${i.pct!=null?pct1(i.pct)+'% (คำนวณ)':''}</td></tr>`;
+    const {map,est}=dpEff(p,t,dd);const before=Object.keys(map).reduce((a,d)=>d<dd?a+(+map[d]||0):a,0),today=map[dd];
+    return `<tr data-row="${t.id}" data-before="${Math.round(before*100)/100}"><td style="${pad}">${num} ${esc(t.name)}<div class="muted" style="font-size:11px">${i.ps?fmtD(i.ps)+' – '+fmtD(i.pf):''}${est&&tp(t)>0?' · <span class="c-amber">รายวันเป็นค่าประมาณการ</span>':''}</div></td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td>
+    <td><input class="inp" style="width:70px" type="number" min="0" max="100" step="any" data-k="today" ${est?`placeholder="${today??''}"`:`value="${today??''}"`} oninput="pgLink(this)"></td>
+    <td><input class="inp" style="width:70px" type="number" min="0" max="100" step="any" data-k="cum" value="${tp(t)}" data-orig="${tp(t)}" oninput="pgLink(this)"></td>
+    <td><input class="inp" type="date" data-k="actualStart" value="${t.actualStart}"></td>
+    <td><input class="inp" type="date" data-k="actualFinish" value="${t.actualFinish}"></td></tr>`;}).join('')}
   </tbody></table></div>
   <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn g" onclick="saveProgress()">บันทึกความก้าวหน้า</button></div>`,'lg');
 }
+function pgLink(inp){const tr=inp.closest('tr'),b=+tr.dataset.before||0,td=tr.querySelector('[data-k=today]'),cu=tr.querySelector('[data-k=cum]');tr.dataset.dirty='1';
+  if(inp===td)cu.value=Math.min(100,Math.round((b+(td.value===''?0:+td.value||0))*100)/100);
+  else td.value=cu.value===''?'':Math.max(0,Math.round(((+cu.value||0)-b)*100)/100);}
 function saveProgress(){
-  const p=proj(),dd=p.dataDate||todayStr(),S=sched(p);
-  document.querySelectorAll('#mdl input[data-id]').forEach(inp=>{const t=p.tasks.find(x=>x.id===+inp.dataset.id);if(!t)return;
-    const k=inp.dataset.k;t[k]=k==='pct'?Math.min(100,Math.max(0,+inp.value||0)):inp.value;});
-  leaves(p).forEach(t=>{const i=S.info[t.id];
+  const p=proj(),dd=DD(),S=sched(p);
+  document.querySelectorAll('#mdl tr[data-row]').forEach(tr=>{const t=p.tasks.find(x=>x.id===+tr.dataset.row);if(!t)return;const g=k=>tr.querySelector(`[data-k=${k}]`).value;
+    t.actualStart=g('actualStart');t.actualFinish=g('actualFinish');
+    if(tr.dataset.dirty){const b=+tr.dataset.before||0;let v=g('today')===''?0:Math.max(0,+g('today')||0);if(b+v>100)v=Math.max(0,100-b);
+      if(!hasDP(t))t.dp=dpEstimate(p,t,dd);t.dp=Object.assign({},t.dp);
+      if(v>0||t.dp[dd]!=null)t.dp[dd]=Math.round(v*100)/100;
+      if(v>0&&(!t.actualStart||t.actualStart>dd))t.actualStart=Object.keys(t.dp).filter(d=>+t.dp[d]>0).sort()[0]||dd;
+      dpSync(t);}});
+  leaves(p).forEach(t=>{if(hasDP(t))return;const i=S.info[t.id];
     if(t.pct>0&&!t.actualStart)t.actualStart=i&&i.ps&&i.ps<=dd?i.ps:dd;
     if(t.pct>=100&&!t.actualFinish)t.actualFinish=dd;
     if(t.pct<100)t.actualFinish='';});
   p.updatedAt=Date.now();const st=projStats(p);
-  p.progressLog=(p.progressLog||[]).filter(l=>l.date!==dd);p.progressLog.push({date:dd,pct:Math.round(st.actual*10)/10});
   persistProject(p);closeModal();renderView();toast('บันทึกความก้าวหน้าแล้ว: '+pct1(st.actual)+'%');
 }
 
@@ -1110,7 +1086,7 @@ function openCell(mid,d){
   const leave=(m.leaves||[]).includes(d);
   // candidate tasks active this day (selected projects) where m not assigned
   const cands=[];avProjects().forEach(p=>{const S=sched(p);leaves(p).forEach(t=>{const i=S.info[t.id];if(!i||i.cyc||i.dur===0)return;
-    if(i.s<=d&&i.f>=d&&isWorkDay(p,d)&&!assigneesOn(t,d).includes(mid)&&(+t.pct||0)<100)cands.push({p,t});});});
+    if(i.s<=d&&i.f>=d&&isWorkDay(p,d)&&!assigneesOn(t,d).includes(mid)&&tp(t)<100)cands.push({p,t});});});
   $('drTitle').innerHTML=`${avatar(m)} ${esc(m.name)} · ${fmtDw(d)}`;
   $('drBody').innerHTML=`
     ${leave?'<div class="banner warn">วันนี้บันทึกเป็นวันลา</div>':''}
@@ -1292,7 +1268,7 @@ function openProject(id){
     <div class="f"><label>ชื่อย่อโครงการ (ใช้ลงปฏิทิน)</label><input id="p_abbr" maxlength="20" value="${esc(pdraft.abbr||'')}" placeholder="เช่น Magnolias"></div>
     <div class="f"><label>สี</label><input id="p_color" type="color" value="${pdraft.color}" style="height:34px;padding:2px"></div>
     <div class="f"><label>วันเริ่มโปรเจกต์</label><input id="p_start" type="date" value="${pdraft.startDate}"></div>
-    <div class="f"><label>Data Date</label><input id="p_dd" type="date" value="${pdraft.dataDate||''}"></div>
+
     <div class="f"><label>สถานะโครงการ</label><select id="p_st">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${(pdraft.status||'active')===k?' selected':''}>${v[0]}</option>`).join('')}</select></div></div>
   <div class="muted" style="font-size:12px;margin:-4px 0 8px">โครงการที่ "ปิดโครงการ" จะไม่ถูกนับรวมในหน้าความว่างของทีมและอัตราการใช้กำลังคน (เลือกรวมเองได้)</div>
   <div class="sec">วันทำงาน</div><div class="chk-list" id="p_wd">${[1,2,3,4,5,6,0].map(d=>`<label class="chk${wd.includes(d)?' on':''}"><input type="checkbox" value="${d}" ${wd.includes(d)?'checked':''} style="display:none" onchange="this.parentNode.classList.toggle('on',this.checked)">${TH_D[d]}</label>`).join('')}</div>
@@ -1303,7 +1279,7 @@ function openProject(id){
 function saveProject(){
   const name=$('p_name').value.trim();if(!name){toast('กรุณาระบุชื่อโปรเจกต์');return;}
   const wd=[...document.querySelectorAll('#p_wd input:checked')].map(i=>+i.value);if(!wd.length){toast('เลือกวันทำงานอย่างน้อย 1 วัน');return;}
-  const upd={name,code:$('p_code').value.trim(),abbr:$('p_abbr').value.trim(),color:$('p_color').value,startDate:$('p_start').value||todayStr(),dataDate:$('p_dd').value,workdays:wd,status:$('p_st').value,
+  const upd={name,code:$('p_code').value.trim(),abbr:$('p_abbr').value.trim(),color:$('p_color').value,startDate:$('p_start').value||todayStr(),workdays:wd,status:$('p_st').value,
     holidays:$('p_hol').value.split(/\s+/).filter(isDate)};
   if(pdraft._new){const p=sanitizeProject(Object.assign({id:pdraft.id,tasks:[],createdAt:Date.now()},upd));DB.projects.push(p);UI.activeId=p.id;saveUI();persistProject(p);}
   else{const p=DB.projects.find(x=>x.id===pdraft.id);Object.assign(p,upd);persistProject(p);}
@@ -1515,7 +1491,7 @@ const xlDate=s=>s?(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))-Date.U
 
 /* ─────────── Gantt workbook ─────────── */
 function buildXLS(p){
-  const S=sched(p),TR=tree(p),rows=TR.rows,dd=p.dataDate||todayStr(),bk=new XlsBook();
+  const S=sched(p),TR=tree(p),rows=TR.rows,dd=DD(),bk=new XlsBook();
   const B='#bfbfbf';
   const st={
     title:bk.xf({font:{size:16,bold:true,color:'#16213a'},align:'left'}),
@@ -1563,13 +1539,13 @@ function buildXLS(p){
   rows.forEach((row,ri)=>{const t=row.t,inf=S.info[t.id]||{},r=R0+ri,sm=isSum(t);
     const ind='   '.repeat(row.level);
     xput(sh,r,0,row.num,sm?st.sTxtC:st.txtC);xput(sh,r,1,t.wbs||'',sm?st.sTxtC:st.txtC);
-    xput(sh,r,2,ind+t.name,sm?st.sTxt:(inf.crit&&(+t.pct||0)<100?st.crit:st.txt));
+    xput(sh,r,2,ind+t.name,sm?st.sTxt:(inf.crit&&tp(t)<100?st.crit:st.txt));
     xput(sh,r,3,inf.cyc||inf.empty?'':(sm?inf.dur:+t.dur),sm?st.sNum:st.num);
     xput(sh,r,4,inf.s?xlDate(inf.s):'',sm?st.sDate:st.date);xput(sh,r,5,inf.f?xlDate(inf.f):'',sm?st.sDate:st.date);
-    xput(sh,r,6,inf.cyc||inf.empty?'':(sm?inf.pct:+t.pct||0)/100,sm?st.sPct:st.pct);
+    xput(sh,r,6,inf.cyc||inf.empty?'':(sm?inf.pct:tp(t))/100,sm?st.sPct:st.pct);
     xput(sh,r,7,sm?'':asgNames(t),sm?st.sTxt:st.txt);
     // bars
-    const ps=inf.ps,pf=inf.pf,pc=sm?inf.pct:+t.pct||0;
+    const ps=inf.ps,pf=inf.pf,pc=sm?inf.pct:tp(t);
     let doneEnd='';
     if(ps&&pc>0){if(pc>=100)doneEnd=pf;else if(sm){doneEnd=addDays(ps,Math.max(0,Math.round((diffDays(ps,pf)+1)*pc/100)-1));}
       else{doneEnd=wdDate(p,inf.es+Math.max(0,Math.round(inf.dur*pc/100)-1));}}
@@ -1595,7 +1571,7 @@ function buildXLS(p){
   rows.forEach((row,ri)=>{const t=row.t,inf=S.info[t.id]||{},r=3+ri,sm=isSum(t);const T=sm?st.sTxt:st.txt,D=sm?st.sDate:st.date,N=sm?st.sNum:st.num;
     const v=[row.num,t.wbs||'','   '.repeat(row.level)+t.name,sm?'หัวข้องานใหญ่':(+t.dur===0?'Milestone':'งานย่อย'),inf.empty||inf.cyc?'':(sm?inf.dur:+t.dur),
       xlDate(inf.ps),xlDate(inf.pf),xlDate(inf.s),xlDate(inf.f),xlDate(sm?inf.as:t.actualStart),xlDate(sm?inf.af:t.actualFinish),
-      inf.empty||inf.cyc?'':(sm?inf.pct:+t.pct||0)/100,sm||inf.tf==null?'':inf.tf,sm?'':inf.crit?'ใช่':'',
+      inf.empty||inf.cyc?'':(sm?inf.pct:tp(t))/100,sm||inf.tf==null?'':inf.tf,sm?'':inf.crit?'ใช่':'',
       sm?'':(t.preds||[]).map(r=>(numOf[r.id]||r.id)+r.type+(r.lag?(r.lag>0?'+':'')+r.lag+'d':'')).join(', '),
       sm?'':(t.assignees||[]).map(memberById).filter(Boolean).map(m=>m.name).join(', '),t.note||''];
     v.forEach((x,c)=>xput(s2,r,c,x,[5,6,7,8,9,10].includes(c)?D:c===11?(sm?st.sPct:st.pct):[4,12].includes(c)?N:[0,3,13].includes(c)?(sm?st.sTxtC:st.txtC):T));});
@@ -1624,7 +1600,7 @@ function doExportXLS(){const p=proj();try{const bytes=buildXLS(p);exportFile(fil
 
 /* ─────────── MS Project XML (MSPDI) ─────────── */
 function buildMSPDI(p){
-  const S=sched(p),TR=tree(p),rows=TR.rows,dd=p.dataDate||todayStr();
+  const S=sched(p),TR=tree(p),rows=TR.rows,dd=DD();
   const x=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
   const T0='T08:00:00',T1='T17:00:00',H=d=>`PT${Math.round(d*8)}H0M0S`;
   const wd=new Set(p.workdays||[1,2,3,4,5]);
@@ -1642,14 +1618,14 @@ function buildMSPDI(p){
   lv.forEach((row,k)=>{const t=row.t,i=S.info[t.id]||{},sm=isSum(t);if(i.cyc)return;
     const ms=!sm&&+t.dur===0;const s=i.s||p.startDate,f=i.f||s;
     const wdc=(a,b)=>Math.max(0,wdIndex(p,b)-wdIndex(p,a)+(isWorkDay(p,b)?1:0));const durD=sm?(i.dur||0):(ms?0:(i.as?Math.max(1,wdc(i.s,i.f)):+t.dur));
-    const pct=Math.round(sm?(i.pct||0):(+t.pct||0));
+    const pct=Math.round(sm?(i.pct||0):tp(t));
     let e=`<Task><UID>${t.id}</UID><ID>${k+1}</ID><Name>${x(t.name)}</Name><Type>1</Type><IsNull>0</IsNull><CreateDate>${todayStr()}T08:00:00</CreateDate>`;
     if(t.wbs)e+=`<WBS>${x(t.wbs)}</WBS>`;
     e+=`<OutlineNumber>${row.num}</OutlineNumber><OutlineLevel>${row.level+1}</OutlineLevel><Priority>500</Priority>`;
     e+=`<Start>${s}${T0}</Start><Finish>${ms?s+T0:f+T1}</Finish><Duration>${H(durD)}</Duration><DurationFormat>7</DurationFormat>`;
     e+=`<EffortDriven>0</EffortDriven><Recurring>0</Recurring><OverAllocated>0</OverAllocated><Estimated>0</Estimated><Milestone>${ms?1:0}</Milestone><Summary>${sm?1:0}</Summary><Critical>${i.crit?1:0}</Critical>`;
     e+=`<PercentComplete>${pct}</PercentComplete>`;
-    const as=sm?i.as:t.actualStart,af=sm?i.af:(+t.pct>=100?t.actualFinish:'');
+    const as=sm?i.as:t.actualStart,af=sm?i.af:(tp(t)>=100?t.actualFinish:'');
     if(as)e+=`<ActualStart>${as}${T0}</ActualStart>`;if(af)e+=`<ActualFinish>${af}${ms?T0:T1}</ActualFinish>`;
     if(!sm&&as&&!ms){const ad=pct>=100?durD:Math.min(durD,wdc(as,dd<as?as:dd));e+=`<ActualDuration>${H(ad)}</ActualDuration><RemainingDuration>${H(Math.max(0,durD-ad))}</RemainingDuration>`;}
     if(!sm&&t.plannedStart&&!as)e+=`<ConstraintType>4</ConstraintType><ConstraintDate>${t.plannedStart}${T0}</ConstraintDate>`;else e+=`<ConstraintType>0</ConstraintType>`;
@@ -1733,7 +1709,7 @@ async function renderReport(p,o,dpi){
   let RS=Math.max(1,(dpi||127)/25.4/K);const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);RS=Math.min(RS,Math.sqrt((isIOS?16.7e6:34e6)/(W*Hh)));
   const FONT='"IBM Plex Sans Thai",Tahoma,sans-serif';
   const fpx=pt=>pt*0.3528*K;
-  const S=sched(p),dd=p.dataDate||todayStr(),st=projStats(p),TR=tree(p);
+  const S=sched(p),dd=DD(),st=projStats(p),TR=tree(p);
   const pages=[];let cur=null;
   const newPage=()=>{const c=document.createElement('canvas');c.width=Math.round(W*RS);c.height=Math.round(Hh*RS);const x=c.getContext('2d');x.setTransform(RS,0,0,RS,0,0);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,W,Hh);
     // header
@@ -1806,12 +1782,12 @@ async function renderReport(p,o,dpi){
       let cx=M;const cell=(v,w,opt={})=>{T(x,v,opt.align==='right'?cx+w*K-1.5*K:cx+1.5*K,y+RH/2,Object.assign({size:7.5,maxW:w*K-2.5*K,bold:sm},opt));cx+=w*K;};
       colDefs.forEach(([h,w])=>{
         if(h==='#')cell(row.num,w,{color:'#5b6476'});
-        else if(h==='ชื่องาน'){const ind=(o.gSumOnly?0:row.level)*3*K;T(x,t.name,cx+1.5*K+ind,y+RH/2,{size:8,bold:sm,maxW:w*K-2.5*K-ind,color:!sm&&o.gCrit&&i.crit&&(+t.pct||0)<100?'#c0392b':'#1d2433'});cx+=w*K;}
+        else if(h==='ชื่องาน'){const ind=(o.gSumOnly?0:row.level)*3*K;T(x,t.name,cx+1.5*K+ind,y+RH/2,{size:8,bold:sm,maxW:w*K-2.5*K-ind,color:!sm&&o.gCrit&&i.crit&&tp(t)<100?'#c0392b':'#1d2433'});cx+=w*K;}
         else if(h==='WBS')cell(t.wbs||'',w);
         else if(h==='วัน')cell(i.empty||i.cyc?'':(sm?i.dur:t.dur),w,{align:'right'});
         else if(h==='เริ่ม')cell(i.s?fmtD(i.s):'',w);
         else if(h==='เสร็จ')cell(i.f?fmtD(i.f):'',w);
-        else if(h==='%')cell(i.empty||i.cyc?'':(sm?Math.round(i.pct):(t.pct||0))+'%',w,{align:'right'});
+        else if(h==='%')cell(i.empty||i.cyc?'':(sm?Math.round(i.pct):tp(t))+'%',w,{align:'right'});
         else if(h==='ผู้รับผิดชอบ')cell(sm?'':assignStr(t),w,{bold:false,size:7});
       });
       if(i.cyc||i.empty||!i.ps)return cur.y+=RH;
@@ -1820,9 +1796,9 @@ async function renderReport(p,o,dpi){
         if(stroke){x.strokeStyle=stroke;x.lineWidth=0.2*K;if(dash)x.setLineDash(dash);x.strokeRect(xa,yy,xb-xa,h);x.setLineDash([]);}};
       if(sm){const xa=clipX(X(i.s)),xb=clipX(X(addDays(i.f,1)));if(xb>xa){x.fillStyle='#3c4658';x.fillRect(xa,y+RH*0.35,xb-xa,RH*0.28);x.fillStyle='#1f9d62';x.fillRect(xa,y+RH*0.35,(xb-xa)*i.pct/100,RH*0.28);
         x.fillStyle='#3c4658';[[xa,1],[xb,-1]].forEach(([px,dr])=>{if(px>GX&&px<GX+GW){x.beginPath();x.moveTo(px,y+RH*0.35);x.lineTo(px+dr*1.4*K,y+RH*0.35);x.lineTo(px,y+RH*0.82);x.fill();}});}}
-      else if(+t.dur===0){const cx2=X(i.ps)+ppd/2;if(cx2>=GX&&cx2<=GX+GW){x.fillStyle=(+t.pct||0)>=100?'#1f9d62':'#d98a00';x.beginPath();x.moveTo(cx2,y+RH*0.15);x.lineTo(cx2+RH*0.32,y+RH*0.5);x.lineTo(cx2,y+RH*0.85);x.lineTo(cx2-RH*0.32,y+RH*0.5);x.fill();
+      else if(+t.dur===0){const cx2=X(i.ps)+ppd/2;if(cx2>=GX&&cx2<=GX+GW){x.fillStyle=tp(t)>=100?'#1f9d62':'#d98a00';x.beginPath();x.moveTo(cx2,y+RH*0.15);x.lineTo(cx2+RH*0.32,y+RH*0.5);x.lineTo(cx2,y+RH*0.85);x.lineTo(cx2-RH*0.32,y+RH*0.5);x.fill();
         T(x,fmtD(i.ps),cx2+RH*0.45,y+RH/2,{size:6.5,color:'#5b6476'});}}
-      else{const cr=o.gCrit&&i.crit;const pc=+t.pct||0;
+      else{const cr=o.gCrit&&i.crit;const pc=tp(t);
         bar(i.ps,i.pf,y+RH*0.18,RH*0.36,cr?'#f6b3ba':'#b9cff7');
         if(pc>0){const xa=clipX(X(i.ps)),xb=clipX(X(addDays(i.pf,1)));x.fillStyle=cr?'#d64352':'#3f72de';x.fillRect(xa,y+RH*0.18,Math.max(0,(X(addDays(i.pf,1))-X(i.ps))*pc/100-(xa-X(i.ps))),RH*0.36);}
         if(o.gActual){if(i.as){const ae=i.af||(dd>=i.as?dd:i.as);bar(i.as,ae,y+RH*0.62,RH*0.18,'#1f9d62');}
@@ -1851,7 +1827,7 @@ async function renderReport(p,o,dpi){
       ...(o.tPlan?[['เริ่ม (แผน)',17,r=>fmtD((S.info[r.t.id]||{}).ps)],['เสร็จ (แผน)',17,r=>fmtD((S.info[r.t.id]||{}).pf)]]:[]),
       ...(o.tCur?[['เริ่ม (ปัจจุบัน)',18,r=>fmtD((S.info[r.t.id]||{}).s)],['เสร็จ (ปัจจุบัน)',18,r=>fmtD((S.info[r.t.id]||{}).f)]]:[]),
       ...(o.tAct?[['เริ่มจริง',17,r=>isSum(r.t)?fmtD((S.info[r.t.id]||{}).as):fmtD(r.t.actualStart)],['เสร็จจริง',17,r=>isSum(r.t)?fmtD((S.info[r.t.id]||{}).af):fmtD(r.t.actualFinish)]]:[]),
-      ...(o.tPct?[['%',13,r=>{const i=S.info[r.t.id]||{};return i.empty?'':(isSum(r.t)?pct1(i.pct):(r.t.pct||0))+'%';},'right']]:[]),
+      ...(o.tPct?[['%',13,r=>{const i=S.info[r.t.id]||{};return i.empty?'':(isSum(r.t)?pct1(i.pct):tp(r.t))+'%';},'right']]:[]),
       ...(o.tTF?[['TF',9,r=>isSum(r.t)?'':(S.info[r.t.id]||{}).tf??'','right']]:[]),
       ...(o.tPred?[['งานก่อนหน้า',22,r=>isSum(r.t)?'':(r.t.preds||[]).map(q=>(numOf[q.id]||q.id)+q.type+(q.lag?(q.lag>0?'+':'')+q.lag+'d':'')).join(', ')]]:[]),
       ...(o.tAsg?[['ผู้รับผิดชอบ',34,r=>isSum(r.t)?'':assignStr(r.t)]]:[])];
@@ -1862,7 +1838,7 @@ async function renderReport(p,o,dpi){
     TR.rows.forEach((r,ri)=>{if(cur.y+RH>BOT){newPage();secTitle('รายการงาน (ต่อ)');head();}
       const {x}=cur,sm=isSum(r.t),i=S.info[r.t.id]||{};box(x,M,cur.y,CW,RH,sm?'#eef1f6':(ri%2?'#fbfbfd':'#fff'),null);
       x.strokeStyle='#e3e6eb';x.lineWidth=0.15*K;x.beginPath();x.moveTo(M,cur.y+RH);x.lineTo(M+CW,cur.y+RH);x.stroke();
-      let cx=M;cols.forEach(([h,w,fn,al],ci)=>{const ind=ci===1?r.level*3*K:0;const v=fn(r);const red=ci===1&&!sm&&i.crit&&(+r.t.pct||0)<100;
+      let cx=M;cols.forEach(([h,w,fn,al],ci)=>{const ind=ci===1?r.level*3*K:0;const v=fn(r);const red=ci===1&&!sm&&i.crit&&tp(r.t)<100;
         T(x,v==='—'?'':v,al==='right'?cx+w*K-1.5*K:cx+1.5*K+ind,cur.y+RH/2,{size:7.5,bold:sm,align:al||'left',maxW:w*K-2.5*K-ind,color:red?'#c0392b':'#1d2433'});cx+=w*K;});
       cur.y+=RH;});
     cur.y+=4*K;
@@ -1920,10 +1896,9 @@ function drawSCurvePDF(x,p,S,X0,Y0,w,h,K,FONT,fpx){
   const pts=[];const step=Math.max(1,Math.ceil(span/80));for(let k=0;k<=span;k+=step){const d=addDays(d0,k);let v=0;
     LV.forEach(t=>{const i=S.info[t.id];let f=0;if(i.dur===0)f=d>=i.ps?1:0;else if(d>=i.pf)f=1;else if(d>=i.ps)f=Math.min(1,(wdIndex(p,d)-i.es+(isWorkDay(p,d)?1:0))/i.dur);v+=weightOf(t)*f;});pts.push([d,v/tw*100]);}
   x.strokeStyle='#2f6fed';x.lineWidth=0.5*K;x.beginPath();pts.forEach(([d,v],i)=>i?x.lineTo(X(d),Y(v)):x.moveTo(X(d),Y(v)));x.stroke();
-  const dd=p.dataDate||todayStr(),st=projStats(p);const log=(p.progressLog||[]).filter(l=>isDate(l.date)).sort((a,b)=>a.date<b.date?-1:1);
-  const act=[[d0,0],...log.map(l=>[l.date,+l.pct])];if(!log.length||log[log.length-1].date!==dd)act.push([dd,st.actual]);
+  const dd=DD(),act=actualSeries(p,S,dd);
   x.strokeStyle='#1f9d62';x.beginPath();act.forEach(([d,v],i)=>i?x.lineTo(X(d),Y(v)):x.moveTo(X(d),Y(v)));x.stroke();
-  act.slice(1).forEach(([d,v])=>{x.fillStyle='#1f9d62';x.beginPath();x.arc(X(d),Y(v),0.7*K,0,7);x.fill();});
+  if(act.length){const [d,v]=act[act.length-1];x.fillStyle='#1f9d62';x.beginPath();x.arc(X(d),Y(v),0.9*K,0,7);x.fill();}
   x.strokeStyle='#d98a00';x.setLineDash([1*K,0.7*K]);x.lineWidth=0.25*K;x.beginPath();x.moveTo(X(dd),Y0+P.t);x.lineTo(X(dd),Y0+P.t+ch);x.stroke();x.setLineDash([]);
   const ms=Math.max(1,Math.round(span/6));for(let k=0;k<=span;k+=ms)T(fmtD(addDays(d0,k)),X(addDays(d0,k)),Y0+h-4.5*K,{size:6.5,align:'center'});
   x.fillStyle='#2f6fed';x.fillRect(X0+w-48*K,Y0+3.6*K,5*K,1.2*K);T('แผน',X0+w-42*K,Y0+4.2*K,{size:7});
@@ -2130,7 +2105,7 @@ function calEvents(p,o){ // o:{from,to,taskId,members:Set|null,ot:boolean}
   const S=sched(p),TR=tree(p),num={},parentName={};TR.rows.forEach(r=>{num[r.t.id]=r.num;});
   p.tasks.forEach(t=>{if(t.parent!=null){const pr=p.tasks.find(x=>x.id===t.parent);if(pr)parentName[t.id]=pr.name;}});
   const ev=[];
-  leaves(p).forEach(t=>{if(o.taskId!=null&&t.id!==o.taskId)return;const inf=S.info[t.id];if(!inf||inf.cyc||(+t.pct||0)>=100)return;
+  leaves(p).forEach(t=>{if(o.taskId!=null&&t.id!==o.taskId)return;const inf=S.info[t.id];if(!inf||inf.cyc||tp(t)>=100)return;
     taskWorkDates(p,inf).forEach(d=>{if(d<o.from||d>o.to)return;
       const groups={};
       assigneesOn(t,d).forEach(mid=>{const m=memberById(mid);if(!m||(o.members&&!o.members.has(mid)))return;if((m.leaves||[]).includes(d))return;
@@ -2282,7 +2257,7 @@ function netLayout(p,o){
 }
 function netDates(p,i){const ls=i.ls!=null?wdDate(p,i.ls):'';const lf=i.ls!=null?(i.dur>0?wdDate(p,i.ls+i.dur-1):ls):'';return {es:i.s,ef:i.f,ls,lf};}
 function netBoxSVG(p,n,sel){
-  const {t,i,x,y}=n,W=NET.W,H=NET.H,d=netDates(p,i),pc=+t.pct||0;
+  const {t,i,x,y}=n,W=NET.W,H=NET.H,d=netDates(p,i),pc=tp(t);
   const crit=i.crit&&pc<100,done=pc>=100,run=pc>0&&!done;
   const stroke=crit?'#d93a4a':done?'#1f9d62':'#5d8ff2',head=crit?'#fde8ea':done?'#e5f6ec':run?'#e7efff':'#f4f6fa';
   const nm=String(t.abbr||t.name);const nmT=nm.length>24?nm.slice(0,23)+'…':nm;
@@ -2345,7 +2320,7 @@ function drawNetCanvas(x,p,N,ox,oy,s,o){ // shared by PNG export and PDF report
     x.strokeStyle=e.crit?'#d93a4a':'#9aa6bd';x.lineWidth=(e.crit?2.2:1.2)*s;x.beginPath();x.moveTo(ox+x1*s,oy+y1*s);x.bezierCurveTo(ox+c1*s,oy+y1*s,ox+c2*s,oy+y2*s,ox+x2*s,oy+y2*s);x.stroke();
     const dir=te?-1:1;x.fillStyle=x.strokeStyle;x.beginPath();x.moveTo(ox+x2*s,oy+y2*s);x.lineTo(ox+(x2-dir*8)*s,oy+(y2-4)*s);x.lineTo(ox+(x2-dir*8)*s,oy+(y2+4)*s);x.fill();
     const lab=r.type!=='FS'||r.lag?r.type+(r.lag?(r.lag>0?'+':'')+r.lag:''):'';if(lab){const mx=(x1+x2)/2,my=(y1+y2)/2;rr(mx-17,my-9,34,15,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#d0d5dd';x.lineWidth=1*s;x.stroke();T(lab,mx,my+2,9.5,'#3c4658',{mono:true,align:'center'});}});
-  N.nodes.forEach(n=>{const {t,i}=n,W=NET.W,H=NET.H,X=n.x,Y=n.y,d=netDates(p,i),pc=+t.pct||0,crit=i.crit&&pc<100,done=pc>=100,run=pc>0&&!done;
+  N.nodes.forEach(n=>{const {t,i}=n,W=NET.W,H=NET.H,X=n.x,Y=n.y,d=netDates(p,i),pc=tp(t),crit=i.crit&&pc<100,done=pc>=100,run=pc>0&&!done;
     const stroke=crit?'#d93a4a':done?'#1f9d62':'#5d8ff2',head=crit?'#fde8ea':done?'#e5f6ec':run?'#e7efff':'#f4f6fa';
     rr(X,Y,W,H,6);x.fillStyle='#fff';x.fill();x.save();x.clip();x.fillStyle=head;x.fillRect(ox+X*s,oy+Y*s,W*s,24*s);x.restore();
     rr(X,Y,W,H,6);x.strokeStyle=stroke;x.lineWidth=(crit?2.2:1.3)*s;x.stroke();
@@ -2357,6 +2332,207 @@ function drawNetCanvas(x,p,N,ox,oy,s,o){ // shared by PNG export and PDF report
     T('ระยะ '+i.dur+' วัน',X+8,Y+78,10,'#1d2433');T('TF '+(i.tf??'—'),X+W/2-6,Y+78,10,(i.tf??0)<=0?'#d93a4a':'#1d2433',{bold:true});T(pc+'%',X+W-8,Y+78,10,done?'#1f9d62':'#2f6fed',{bold:true,align:'right'});
     rr(X+8,Y+H-18,W-16,4,2);x.fillStyle='#eceef2';x.fill();if(pc){rr(X+8,Y+H-18,(W-16)*pc/100,4,2);x.fillStyle=done?'#1f9d62':crit?'#e35d6c':'#5d8ff2';x.fill();}
     const asg=(t.assignees||[]).map(memberById).filter(Boolean).map(abbrOf).join(', ');T(asg.length>34?asg.slice(0,33)+'…':asg,X+8,Y+H-4,9,'#5b6476');});
+}
+
+/* ═══════════════ DATA DATE (อัตโนมัติ = วันปัจจุบัน · ย้อนหลังได้เฉพาะหน้าจอนี้) ═══════════════ */
+const DD_KEY='prim_dd';
+function DD(){try{const v=sessionStorage.getItem(DD_KEY);if(isDate(v))return v;}catch(e){}return todayStr();}
+function ddManual(){try{return isDate(sessionStorage.getItem(DD_KEY));}catch(e){return false;}}
+function setDD(v){try{if(!v||v===todayStr())sessionStorage.removeItem(DD_KEY);else sessionStorage.setItem(DD_KEY,v);}catch(e){}
+  schCache.clear();renderAll();
+  if(v&&v>todayStr())toast('⚠ Data Date ('+fmtD(v)+') อยู่ในอนาคต — งานที่ยังไม่มีวันเริ่มจริงจะถูกเลื่อนไปหลังวันนั้น');}
+function renderDDChip(){const c=$('ddChip');if(!c)return;const m=ddManual();
+  c.className='ddchip'+(m?' man':'');c.innerHTML=m?'กำหนดเอง <b onclick="setDD(\'\')" title="กลับเป็นวันปัจจุบัน">↺</b>':'อัตโนมัติ';
+  c.title=m?'Data Date ที่เลือกมีผลเฉพาะหน้าจอนี้ (ปิดเบราว์เซอร์แล้วจะกลับเป็นวันปัจจุบัน)':'Data Date = วันปัจจุบัน และขยับตามวันจริงทุกวัน';}
+
+/* ═══════════════ % ความก้าวหน้ารายวัน (t.dp = {วันที่: % ที่ทำได้ในวันนั้น}) ═══════════════ */
+function sanDP(o){if(!o||typeof o!=='object')return undefined;const r={};Object.keys(o).forEach(k=>{if(isDate(k)&&isFinite(+o[k]))r[k]=Math.max(0,+o[k]);});return Object.keys(r).length?r:undefined;}
+const hasDP=t=>!!(t&&t.dp&&Object.keys(t.dp).length);
+const dpSum=(t,upto)=>Object.keys(t.dp||{}).reduce((s,d)=>(!upto||d<=upto)?s+(+t.dp[d]||0):s,0);
+function pctAt(t,dd){return hasDP(t)?Math.min(100,Math.round(dpSum(t,dd)*10)/10):(+t.pct||0);}
+const tp=t=>pctAt(t,DD());
+function dpEstimate(p,t,dd){ // งานเดิมที่มีแค่ % สะสม → เฉลี่ยเท่ากันทุกวันทำงาน (ประมาณการ)
+  const pc=+t.pct||0;if(!(pc>0))return {};
+  const a=t.actualStart||dd;let b=(pc>=100&&t.actualFinish)?t.actualFinish:dd;if(b<a)b=a;
+  let ds=dateRange(a,b).filter(d=>isWorkDay(p,d));if(!ds.length)ds=[b];
+  const o={};let s=0;ds.forEach((d,i)=>{const v=i===ds.length-1?Math.round((pc-s)*100)/100:Math.round(pc/ds.length*100)/100;o[d]=v;s+=v;});return o;}
+function dpEff(p,t,dd){return hasDP(t)?{map:t.dp,est:false}:{map:dpEstimate(p,t,dd),est:true};}
+function dpSync(t){ // % สะสม / วันเริ่มจริง / วันเสร็จจริง ตามข้อมูลรายวัน
+  if(!t.dp)return;const ks=Object.keys(t.dp).sort();if(!ks.length){delete t.dp;return;}
+  let c=0,hit='';ks.forEach(k=>{c+=+t.dp[k]||0;if(!hit&&c>=99.995)hit=k;});
+  t.pct=Math.min(100,Math.round(c*10)/10);
+  const first=ks.find(k=>+t.dp[k]>0);if(first&&(!t.actualStart||first<t.actualStart))t.actualStart=first;
+  t.actualFinish=hit||'';}
+function dpRange(p,t,dd){ // ช่องรายวัน: วันทำงานตั้งแต่วันเริ่มจริง → วันเสร็จจริง (หรือ Data Date) + วันที่เพิ่มเอง
+  if(!t.actualStart)return [];let b=t.actualFinish||dd;if(b<t.actualStart)b=t.actualStart;
+  const s=new Set(dateRange(t.actualStart,b).filter(d=>isWorkDay(p,d)));Object.keys(t.dp||{}).forEach(d=>s.add(d));return [...s].sort();}
+function dpGrid(p,t){
+  const dd=DD();
+  if(!t.actualStart)return `<div style="display:flex;gap:8px;align-items:center"><button class="btn s g" onclick="dpStart()">▶ เริ่มงานวันที่ ${fmtD(dd)}</button><span class="muted" style="font-size:12px">หรือกรอก "วันเริ่มจริง" ด้านบน — ระบบจะสร้างช่องรายวันให้จนถึง Data Date</span></div>`;
+  const ds=dpRange(p,t,dd);if(!ds.length)return '';
+  const {map,est}=dpEff(p,t,dd);let cum=0;const out=ds.filter(d=>d<t.actualStart||(t.actualFinish&&d>t.actualFinish&&(+map[d]||0)>0));
+  const head=ds.map(d=>{const dt=pd(d);const off=!isWorkDay(p,d);return `<th title="${fmtDw(d)}" style="${d>dd?'color:var(--ink3)':''}${off?';background:#fff4e0':''}">${dt.getDate()}<br><span style="font-size:9px">${TH_D[dt.getDay()]}</span></th>`;}).join('');
+  const inp=ds.map(d=>{const v=map[d];const fut=d>dd;
+    return `<td class="dpc${fut?' fut':''}"><input type="number" min="0" max="100" step="any" ${est?`placeholder="${v!=null?v:''}"`:`value="${v!=null?v:''}"`} onchange="dpSet('${d}',this.value)" title="${fmtDw(d)}${fut?' · หลัง Data Date (ยังไม่นำมาคำนวณ)':''}"></td>`;}).join('');
+  const cr=ds.map(d=>{if(d<=dd)cum+=+map[d]||0;return `<td class="mono" style="font-size:10px;color:${d>dd?'var(--ink3)':cum>=99.995?'var(--green)':'var(--ink2)'}">${d>dd?'':Math.round(Math.min(100,cum))}</td>`;}).join('');
+  return `<div class="dg-wrap"><table class="dg dpg"><thead><tr><th class="mcol">${TH_MF[pd(ds[0]).getMonth()]} ${pd(ds[0]).getFullYear()+543}</th>${head}</tr></thead>
+    <tbody><tr><td class="mcol">% ที่ทำได้ในวัน${est?' <span class="pill amber">ประมาณการ</span>':''}</td>${inp}</tr><tr><td class="mcol muted">% สะสม</td>${cr}</tr></tbody></table></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px;flex-wrap:wrap">
+      <span class="muted">${est?'ค่าในช่องเป็นการเฉลี่ยจาก % สะสมเดิม — กรอกช่องใดก็ได้ ระบบจะบันทึกเป็นข้อมูลจริงทั้งชุด':'ครบ 100% ระบบใส่วันเสร็จจริงให้อัตโนมัติ · เว้นว่าง = ไม่มีความก้าวหน้าวันนั้น'}</span><span class="sp" style="flex:1"></span>
+      <span class="muted">ทำงานวันหยุด:</span><input type="date" id="dpAdd" class="inp" style="width:140px"><button class="btn s" onclick="dpAddDay()">＋ เพิ่มวัน</button></div>
+    ${out.length?`<div class="banner warn" style="margin-top:6px">มีข้อมูล ${out.length} วันอยู่นอกช่วงวันเริ่ม–วันเสร็จจริง — จะถูกลบเมื่อบันทึก</div>`:''}`;
+}
+function dpMaterialize(t){if(hasDP(t))return;const p=proj();t.dp=dpEstimate(p,t,DD());}
+function dpSet(d,v){captureDraft();dpMaterialize(draft);draft.dp=Object.assign({},draft.dp);
+  if(v===''||v==null)delete draft.dp[d];
+  else{let n=Math.max(0,+v||0);const other=dpSum(draft)-(+draft.dp[d]||0);if(other+n>100.005){n=Math.max(0,Math.round((100-other)*100)/100);toast('รวมเกิน 100% — ปรับวันนี้เป็น '+n+'%');}draft.dp[d]=Math.round(n*100)/100;}
+  dpSync(draft);dpFields();refreshDG();}
+function dpStart(){captureDraft();draft.actualStart=DD();dpFields();refreshDG();}
+function dpAddDay(){const d=$('dpAdd')&&$('dpAdd').value;if(!isDate(d)){toast('เลือกวันที่ก่อน');return;}
+  captureDraft();if(draft.actualStart&&d<draft.actualStart){toast('วันที่อยู่ก่อนวันเริ่มจริง');return;}
+  dpMaterialize(draft);draft.dp=Object.assign({},draft.dp);if(draft.dp[d]==null)draft.dp[d]=0;refreshDG();}
+function dpFields(){if(!$('t_pct'))return;$('t_as').value=draft.actualStart||'';$('t_af').value=draft.actualFinish||'';
+  const r=hasDP(draft);$('t_pct').value=r?draft.pct:draft.pct;$('t_pct').readOnly=r;$('t_pct').title=r?'คำนวณจาก % รายวัน':'';}
+function dpBeforeSave(t){if(!hasDP(t))return;
+  Object.keys(t.dp).forEach(d=>{if((t.actualStart&&d<t.actualStart)||(t.actualFinish&&d>t.actualFinish&&!(+t.dp[d]>0)))delete t.dp[d];});dpSync(t);}
+
+/* ═══════════════ ชุดข้อมูลแผน / จริง (ใช้ร่วมกัน: S-Curve, Dashboard, รายงาน) ═══════════════ */
+function curveBase(p,S){const LV=leaves(p).filter(t=>S.info[t.id]&&!S.info[t.id].cyc);return {LV,tw:LV.reduce((s,t)=>s+weightOf(t),0)||1};}
+function planPct(p,S,B,d){let v=0;B.LV.forEach(t=>{const i=S.info[t.id];let f=0;if(i.dur===0)f=d>=i.ps?1:0;else if(d>=i.pf)f=1;else if(d>=i.ps)f=Math.min(1,(wdIndex(p,d)-i.es+(isWorkDay(p,d)?1:0))/i.dur);v+=weightOf(t)*f;});return v/B.tw*100;}
+function actualSeries(p,S,dd){ // [[วันที่, % จริงสะสม]] รายวัน ตั้งแต่วันเริ่มโปรเจกต์ถึง Data Date
+  const B=curveBase(p,S),inc={};
+  B.LV.forEach(t=>{const W=weightOf(t),{map}=dpEff(p,t,dd);let c=0;
+    Object.keys(map).sort().forEach(d=>{if(d>dd)return;let v=+map[d]||0;if(c+v>100)v=100-c;c+=v;const k=d<p.startDate?p.startDate:d;inc[k]=(inc[k]||0)+W*v/100;});});
+  let c=0;return dateRange(p.startDate,dd<p.startDate?p.startDate:dd).map(d=>{c+=inc[d]||0;return [d,Math.min(100,c/B.tw*100)];});
+}
+function earnedSched(p,S,st){ // Earned Schedule: ES, SPI(t), วันแล้วเสร็จตามแนวโน้ม
+  const B=curveBase(p,S),dd=DD(),PD=S.R.pf,A=st.actual;
+  const AT=Math.max(0,wdIndex(p,dd)+(isWorkDay(p,dd)&&dd>=p.startDate?1:0));
+  const P=n=>n<=0?0:planPct(p,S,B,wdDate(p,n-1));
+  let ES=0;if(A>0){let n=0;while(n<PD&&P(n+1)<=A+1e-9)n++;const a=P(n),b=P(n+1);ES=n+(n<PD&&b>a?Math.min(1,(A-a)/(b-a)):0);}
+  const spit=AT>0?ES/AT:null;let fin=null;
+  if(A>=99.995)fin=S.forecastFinish;else if(spit&&spit>0.05)fin=wdDate(p,Math.max(0,Math.ceil(PD/spit)-1));
+  return {ES,AT,sv:ES-AT,spit,fin};
+}
+
+/* ═══════════════ DASHBOARD ของโครงการ (ปุ่มที่ 3 ในหน้าแผนงาน) ═══════════════ */
+function goDash(pid){UI.activeId=pid;UI.schView='dash';saveUI();if(location.hash!=='#schedule')location.hash='#schedule';else renderAll();renderTop();}
+function dashOpt(k,v){UI[k]=v;saveUI();renderPDash();}
+const tLink=(t,crit)=>`<a class="tl" onclick="openTask(${t.id})">${crit?'<span style="color:var(--red)" title="งานวิกฤต">●</span> ':''}${esc(t.name)}</a>`;
+function renderPDash(){
+  const el=$('dashwrap');const p=proj();if(!p){el.innerHTML='';noProject(el);return;}
+  const st=projStats(p),S=st.S,dd=DD(),E=earnedSched(p,S,st),LV=leaves(p);
+  const fin=UI.dashFin||'all',per=UI.dashPer||'week';
+  const spiC=v=>v==null?'':v>=1?'c-green':v>=0.9?'c-amber':'c-red';
+  const wd=(a,b)=>wdIndex(p,b)-wdIndex(p,a); // ต่างกันกี่วันทำงาน
+  const cpmDelay=wd(S.projFinish,S.forecastFinish),spiDelay=E.fin?wd(S.projFinish,E.fin):null;
+  const dTxt=n=>n==null?'':n>0?`<span class="c-red">ช้ากว่าแผน ${n} วัน</span>`:n<0?`<span class="c-green">เร็วกว่าแผน ${-n} วัน</span>`:'<span class="c-green">ตรงตามแผน</span>';
+  const finRows=[['base','ตามแผน (Baseline)',S.projFinish,'',''],['cpm','คาดการณ์ตาม CPM',S.forecastFinish,dTxt(cpmDelay),'คำนวณ CPM ใหม่จากวันเริ่มจริง, % ที่ทำแล้ว และ Data Date'],
+    ['spi','คาดการณ์ตามแนวโน้มผลงาน SPI(t)',E.fin,E.fin?dTxt(spiDelay):'—','ถ้าทีมทำงานด้วยอัตราเท่าที่ผ่านมา (Earned Schedule: แผน ÷ SPI(t))']];
+  const finShow=finRows.filter(r=>fin==='all'||r[0]===fin);
+  const sv=Math.round(E.sv*10)/10;
+  // งานตามสถานะ
+  const done=[],run=[],late0=[],critUp=[];
+  LV.forEach(t=>{const i=S.info[t.id];if(!i||i.cyc)return;const pc=tp(t);
+    if(pc>=100)done.push(t);else if(t.actualStart||pc>0)run.push(t);else if(i.ps<=dd)late0.push(t);
+    if(i.crit&&pc<100&&!t.actualStart&&i.ps>dd&&i.s>dd&&i.s<=addDays(dd,14))critUp.push(t);});
+  const by=k=>(a,b)=>S.info[a.id][k]<S.info[b.id][k]?-1:1;
+  done.sort((a,b)=>(a.actualFinish||'')>(b.actualFinish||'')?-1:1);run.sort(by('f'));late0.sort(by('ps'));critUp.sort(by('s'));
+  const list=(title,cls,n,head,rows)=>`<div class="card"><h3>${title} <span class="pill ${cls}">${n}</span></h3>${n?`<div style="max-height:320px;overflow:auto"><table class="t"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="muted">— ไม่มี —</div>'}</div>`;
+  const dd2=n=>n>0?`<span class="c-red">+${n}</span>`:n<0?`<span class="c-green">${n}</span>`:'0';
+  el.innerHTML=`
+  ${ddManual()?`<div class="banner warn">กำลังดูข้อมูล ณ ${fmtDw(dd)} (กำหนดเอง) — <a onclick="setDD('')" style="cursor:pointer;text-decoration:underline">กลับเป็นวันปัจจุบัน</a></div>`:''}
+  <div class="grid g4" style="margin-bottom:12px">
+    <div class="card kpi"><div class="k">ความก้าวหน้า จริง / แผน</div><div class="v"><span class="c-blue">${pct1(st.actual)}%</span> <span style="font-size:16px;color:var(--ink3)">/ ${pct1(st.plan)}%</span></div><div class="prog" style="margin-top:6px"><i style="width:${st.actual}%;background:var(--blue)"></i></div><div class="s">ณ Data Date ${fmtDw(dd)}</div></div>
+    <div class="card kpi"><div class="k">SPI (จริง ÷ แผน)</div><div class="v ${spiC(st.spi)}">${st.spi==null?'—':st.spi.toFixed(2)}</div><div class="s">SPI(t) ตามเวลา ${E.spit==null?'—':E.spit.toFixed(2)}</div></div>
+    <div class="card kpi"><div class="k">ล่าช้า / เร็วกว่าแผน (เทียบเป็นวัน)</div><div class="v ${sv<0?'c-red':'c-green'}">${sv<0?'ช้า '+(-sv):sv>0?'เร็ว '+sv:'0'} <span style="font-size:14px">วันทำงาน</span></div><div class="s">ผลงานจริงตอนนี้ ตามแผนควรทำได้ตั้งแต่วันทำงานที่ ${Math.round(E.ES*10)/10} (ผ่านมาแล้ว ${E.AT} วัน)</div></div>
+    <div class="card kpi"><div class="k">งานวิกฤตที่ยังไม่เสร็จ</div><div class="v c-red">${st.crit}</div><div class="s">งานล่าช้า ${st.late} งาน · จากงานย่อย ${LV.length} งาน</div></div>
+  </div>
+  <div class="card" style="margin-bottom:12px"><h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">วันแล้วเสร็จของโครงการ<span class="sp" style="flex:1"></span>
+    <span class="segbtn">${[['base','ตามแผน'],['cpm','CPM'],['spi','แนวโน้ม SPI(t)'],['all','ทั้งหมด']].map(([k,l])=>`<button class="${fin===k?'on':''}" onclick="dashOpt('dashFin','${k}')">${l}</button>`).join('')}</span></h3>
+    <div class="grid" style="grid-template-columns:repeat(${finShow.length},1fr);gap:10px">${finShow.map(([k,l,d,x,h])=>`<div style="padding:10px;border:1px solid var(--line);border-radius:8px${k==='base'?'':';background:#fafbfc'}"><div class="muted" style="font-size:12px">${l}</div><div style="font-size:${finShow.length>1?20:26}px;font-weight:700;margin:2px 0">${d?fmtDw(d):'—'}</div><div style="font-size:12px">${x}</div>${h?`<div class="muted" style="font-size:11px;margin-top:2px">${h}</div>`:''}</div>`).join('')}</div></div>
+  <div class="grid g2" style="margin-bottom:12px">
+    <div class="card"><h3 style="display:flex;align-items:center;gap:8px">ความล่าช้า / เร็วกว่าแผน (%)<span class="sp" style="flex:1"></span>
+      <span class="segbtn">${[['day','รายวัน'],['week','รายสัปดาห์'],['month','รายเดือน']].map(([k,l])=>`<button class="${per===k?'on':''}" onclick="dashOpt('dashPer','${k}')">${l}</button>`).join('')}</span></h3>
+      <canvas id="varc" height="230" style="width:100%"></canvas><div id="vartab"></div></div>
+    <div class="card"><h3>S-Curve — แผน vs จริง</h3><canvas id="scv2" height="230" style="width:100%"></canvas>
+      <div class="muted" style="font-size:11px;margin-top:4px">เส้นจริงคำนวณจาก % รายวันของงานย่อย (งานที่มีแค่ % สะสม ใช้ค่าเฉลี่ยประมาณการ)</div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin-bottom:12px">
+    ${list('✅ เสร็จแล้ว','green',done.length,'<th>งาน</th><th>เสร็จจริง</th><th class="num" title="เทียบวันเสร็จตามแผน (วันทำงาน) · + = ช้า">ช้า/เร็ว</th>',
+      done.map(t=>{const i=S.info[t.id];const af=t.actualFinish||i.f;return `<tr><td>${tLink(t)}</td><td>${fmtD(af)}</td><td class="num">${dd2(wd(i.pf,af))}</td></tr>`;}).join(''))}
+    ${list('🔄 กำลังดำเนินการ','blue',run.length,'<th>งาน</th><th class="num">จริง / แผน</th><th>คาดว่าเสร็จ</th>',
+      run.map(t=>{const i=S.info[t.id];const over=dd>i.pf;return `<tr${over?' style="background:#fff1f2"':''}><td>${tLink(t,i.crit)}</td><td class="num">${pct1(tp(t))} / ${Math.round(i.planFrac*100)}%</td><td class="${over||i.f>i.pf?'c-red':''}">${fmtD(i.f)}${over?' <span class="pill red">เลยกำหนด</span>':''}</td></tr>`;}).join(''))}
+    ${list('⛔ ถึงกำหนดแล้วแต่ยังไม่เริ่ม','red',late0.length,'<th>งาน</th><th>แผนเริ่ม</th><th class="num">เลยมา (วัน)</th>',
+      late0.map(t=>{const i=S.info[t.id];return `<tr><td>${tLink(t,i.crit)}</td><td>${fmtD(i.ps)}</td><td class="num c-red">${Math.max(0,wd(i.ps,dd)+(isWorkDay(p,dd)?1:0))}</td></tr>`;}).join(''))}
+  </div>
+  <div class="card"><h3>งานวิกฤตที่จะเริ่มใน 14 วันข้างหน้า <span class="pill red">${critUp.length}</span></h3>${critUp.length?`<table class="t"><thead><tr><th>งาน</th><th>เริ่ม (คาดการณ์)</th><th>เสร็จ</th><th>ผู้รับผิดชอบ</th></tr></thead><tbody>${critUp.map(t=>{const i=S.info[t.id];return `<tr><td>${tLink(t,true)}</td><td>${fmtDw(i.s)}</td><td>${fmtD(i.f)}</td><td>${avatars(t.assignees,20)}</td></tr>`;}).join('')}</tbody></table>`:'<div class="muted">— ไม่มี —</div>'}</div>`;
+  requestAnimationFrame(()=>{drawSCurve(p,S,'scv2');drawVariance(p,S,per);});
+}
+function varPeriods(p,S,per){ // [{a,b,lbl,pi,ai,pc,ac}] ตั้งแต่วันเริ่มโปรเจกต์ถึง Data Date
+  const dd=DD();if(dd<p.startDate)return [];const B=curveBase(p,S),AS=actualSeries(p,S,dd),Am={};AS.forEach(([d,v])=>Am[d]=v);
+  const ends=[];dateRange(p.startDate,dd).forEach(d=>{const dt=pd(d);let e=false;
+    if(per==='day')e=isWorkDay(p,d);else if(per==='week')e=dt.getDay()===0;else e=pd(addDays(d,1)).getDate()===1;
+    if(e||d===dd)ends.push(d);});
+  const out=[];let prev=null,pp=0,pa=0;
+  ends.forEach(b=>{const a=prev?addDays(prev,1):p.startDate;const pc=planPct(p,S,B,b),ac=Am[b]||0;
+    const lbl=per==='day'?fmtD(b):per==='week'?fmtD(a)+'–'+fmtD(b):TH_MF[pd(b).getMonth()]+' '+(pd(b).getFullYear()+543);
+    out.push({a,b,lbl,pi:pc-pp,ai:ac-pa,pc,ac});prev=b;pp=pc;pa=ac;});
+  return out;
+}
+function drawVariance(p,S,per){
+  const c=$('varc');if(!c)return;const R=varPeriods(p,S,per);const r1=v=>(Math.round(v*10)/10).toFixed(1);
+  const sg=v=>{const s=r1(v);return v>0.05?`<span class="c-green">+${s}</span>`:v<-0.05?`<span class="c-red">${s}</span>`:s;};
+  $('vartab').innerHTML=R.length?`<div style="max-height:220px;overflow:auto;margin-top:8px"><table class="t"><thead><tr><th>ช่วง</th><th class="num">แผน</th><th class="num">ทำได้จริง</th><th class="num">ส่วนต่าง</th><th class="num">แผนสะสม</th><th class="num">จริงสะสม</th><th class="num">ส่วนต่างสะสม</th></tr></thead><tbody>${R.slice().reverse().map(r=>`<tr><td>${r.lbl}</td><td class="num">${r1(r.pi)}</td><td class="num">${r1(r.ai)}</td><td class="num">${sg(r.ai-r.pi)}</td><td class="num">${r1(r.pc)}</td><td class="num">${r1(r.ac)}</td><td class="num"><b>${sg(r.ac-r.pc)}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">ยังไม่ถึงวันเริ่มโปรเจกต์</div>';
+  const W=c.clientWidth||600,H=230,dpr=window.devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,H);
+  const V=R.slice(-(per==='day'?40:per==='week'?26:24));if(!V.length)return;
+  const vals=V.flatMap(r=>[r.ai-r.pi,r.ac-r.pc]);let m=Math.max(1,...vals.map(Math.abs));m=Math.ceil(m/(m>20?10:m>5?5:1))*(m>20?10:m>5?5:1);
+  const P={l:40,r:10,t:22,b:30},cw=W-P.l-P.r,ch=H-P.t-P.b,Y=v=>P.t+ch/2-v/m*ch/2,bw=cw/V.length;
+  x.font='10px IBM Plex Mono';x.fillStyle='#98a1b2';x.strokeStyle='#eef0f3';
+  [-m,-m/2,0,m/2,m].forEach(v=>{x.beginPath();x.moveTo(P.l,Y(v));x.lineTo(W-P.r,Y(v));x.strokeStyle=v===0?'#c3c9d4':'#eef0f3';x.stroke();x.fillText((v>0?'+':'')+(Math.round(v*10)/10),2,Y(v)+3);});
+  V.forEach((r,i)=>{const v=r.ai-r.pi,X0=P.l+i*bw+bw*0.18,w=bw*0.64;x.fillStyle=v>=0?'#7cc9a0':'#f08b96';x.fillRect(X0,Math.min(Y(0),Y(v)),w,Math.max(1,Math.abs(Y(v)-Y(0))));});
+  x.strokeStyle='#16213a';x.lineWidth=2;x.beginPath();V.forEach((r,i)=>{const X=P.l+i*bw+bw/2;i?x.lineTo(X,Y(r.ac-r.pc)):x.moveTo(X,Y(r.ac-r.pc));});x.stroke();
+  V.forEach((r,i)=>{x.fillStyle='#16213a';x.beginPath();x.arc(P.l+i*bw+bw/2,Y(r.ac-r.pc),2.5,0,7);x.fill();});
+  x.fillStyle='#98a1b2';x.font='10px IBM Plex Sans Thai';const sk=Math.max(1,Math.ceil(V.length/8));
+  V.forEach((r,i)=>{if(i%sk&&i!==V.length-1)return;const t=per==='month'?r.lbl:fmtD(r.b);x.textAlign='center';x.fillText(t,P.l+i*bw+bw/2,H-12);});x.textAlign='left';
+  x.fillStyle='#7cc9a0';x.fillRect(P.l,4,10,8);x.fillStyle='#f08b96';x.fillRect(P.l+11,4,10,8);x.fillStyle='#5b6476';x.fillText('ส่วนต่างในช่วง (เขียว = เร็วกว่า · แดง = ช้ากว่า)',P.l+26,12);
+  x.fillStyle='#16213a';x.fillRect(P.l+290,7,14,2.5);x.fillStyle='#5b6476';x.fillText('ส่วนต่างสะสม',P.l+308,12);
+}
+
+/* ═══════════════ ภาพรวมบริษัท (ทุกโครงการ) ═══════════════ */
+function renderDash(){
+  const el=$('v-dashboard');if(!DB.projects.length){noProject(el);return;}
+  const dd=DD();const order={active:0,planning:1,onhold:2,closed:3};
+  const PS=DB.projects.slice().sort((a,b)=>(order[a.status]-order[b.status])||(a.code||a.name).localeCompare(b.code||b.name)).map(p=>{const st=projStats(p),S=st.S;return {p,st,S,delay:wdIndex(p,S.forecastFinish)-wdIndex(p,S.projFinish)};});
+  const open=PS.filter(x=>x.p.status!=='closed');
+  const nLate=open.filter(x=>x.delay>0).length,tLate=open.reduce((s,x)=>s+x.st.late,0),tCrit=open.reduce((s,x)=>s+x.st.crit,0);
+  const from=dd,to=addDays(dd,13),days=dateRange(from,to);const L=buildLoad(open.map(x=>x.p),from,to);
+  const MS=(DB.members||[]).filter(m=>L[m.id]||open.some(x=>projTeam(x.p).some(y=>y.m.id===m.id)));
+  const clashM=MS.filter(m=>days.some(d=>slotClash((L[m.id]||{})[d])));
+  const spiC=v=>v==null?'':v>=1?'c-green':v>=0.9?'c-amber':'c-red';
+  el.innerHTML=`
+  ${ddManual()?`<div class="banner warn">กำลังดูข้อมูล ณ ${fmtDw(dd)} (กำหนดเอง) — <a onclick="setDD('')" style="cursor:pointer;text-decoration:underline">กลับเป็นวันปัจจุบัน</a></div>`:''}
+  ${clashM.length?`<div class="banner warn">⚠ บุคลากรที่มีงานชนช่วงเวลาเดียวกันใน 14 วันข้างหน้า: ${clashM.map(m=>esc(m.name)).join(', ')} — ตรวจสอบที่หน้า "ความว่างของทีม"</div>`:''}
+  <div class="bar"><h2>ภาพรวมบริษัท</h2><span class="muted">ข้อมูล ณ ${fmtDw(dd)}</span></div>
+  <div class="grid g4" style="margin-bottom:12px">
+    <div class="card kpi"><div class="k">โครงการที่ยังไม่ปิด</div><div class="v c-blue">${open.length}</div><div class="s">${['active','planning','onhold'].map(s=>STATUS[s][0]+' '+open.filter(x=>x.p.status===s).length).join(' · ')}</div></div>
+    <div class="card kpi"><div class="k">โครงการที่คาดว่าเสร็จช้ากว่าแผน</div><div class="v ${nLate?'c-red':'c-green'}">${nLate}</div><div class="s">ตามการคำนวณ CPM</div></div>
+    <div class="card kpi"><div class="k">งานล่าช้า / งานวิกฤตที่ยังไม่เสร็จ</div><div class="v"><span class="c-amber">${tLate}</span> / <span class="c-red">${tCrit}</span></div><div class="s">รวมทุกโครงการที่ยังไม่ปิด</div></div>
+    <div class="card kpi"><div class="k">บุคลากรงานชน (14 วัน)</div><div class="v ${clashM.length?'c-red':'c-green'}">${clashM.length}</div><div class="s">จากบุคลากรที่มีงาน ${MS.length} คน</div></div>
+  </div>
+  <div class="card" style="margin-bottom:12px"><h3>สถานะทุกโครงการ <span class="muted" style="font-weight:400;font-size:12px">— คลิกเพื่อเปิด Dashboard ของโครงการ</span></h3>
+    <div style="overflow:auto"><table class="t"><thead><tr><th>โครงการ</th><th>สถานะ</th><th style="width:150px">ความก้าวหน้า จริง / แผน</th><th class="num">SPI</th><th>เสร็จตามแผน</th><th>คาดการณ์ (CPM)</th><th class="num">ช้า/เร็ว (วัน)</th><th class="num">งานล่าช้า</th><th class="num">งานวิกฤต</th></tr></thead><tbody>
+    ${PS.map(({p,st,S,delay})=>`<tr style="cursor:pointer${p.status==='closed'?';opacity:.55':''}" onclick="goDash('${esc(p.id)}')"><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${p.color}"></span> <b>${esc(p.code||'')}</b> ${esc(p.name)}</td>
+      <td><span class="pill ${STATUS[p.status][1]}">${STATUS[p.status][0]}</span></td>
+      <td><div style="display:flex;align-items:center;gap:6px"><div class="prog" style="flex:1;position:relative;overflow:visible"><i style="width:${st.actual}%;background:var(--blue)"></i><span style="position:absolute;top:-2px;bottom:-2px;left:${Math.min(100,st.plan)}%;width:2px;background:#d98a00"></span></div><span class="mono" style="font-size:11px">${Math.round(st.actual)}/${Math.round(st.plan)}</span></div></td>
+      <td class="num ${spiC(st.spi)}">${st.spi==null?'—':st.spi.toFixed(2)}</td><td>${fmtD(S.projFinish)}</td><td class="${delay>0?'c-red':''}">${fmtD(S.forecastFinish)}</td>
+      <td class="num">${delay>0?`<span class="c-red">+${delay}</span>`:delay<0?`<span class="c-green">${delay}</span>`:'0'}</td><td class="num">${st.late||''}</td><td class="num">${st.crit||''}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h3>ภาระงานบุคลากร 14 วันข้างหน้า (ทุกโครงการ)</h3>
+    ${MS.length?`<table class="t"><thead><tr><th>บุคลากร</th><th style="width:60%">${fmtD(from)} – ${fmtD(to)}</th><th class="num">วันมีงาน</th></tr></thead><tbody>${MS.map(m=>{const D=L[m.id]||{};const busy=days.filter(d=>(D[d]||[]).length).length;
+      return `<tr><td>${avatar(m)} ${esc(m.name)}</td><td><div style="display:flex;gap:2px">${days.map(d=>{const a=D[d]||[],lv=(m.leaves||[]).includes(d),cl=slotClash(a);
+        const tip=fmtDw(d)+(lv?' · ลา':'')+a.map(x=>' · '+(x.p.code||x.p.name)+': '+x.t.name+' ('+slotTxt(x.slots||[])+')').join('');
+        return `<span title="${esc(tip)}" style="flex:1;height:14px;border-radius:2px;background:${lv?'#d5d8de':cl?'#f08b96':a.length?'#8fb1f7':'#e9f6ee'}"></span>`;}).join('')}</div></td><td class="num">${busy}/${days.length}</td></tr>`;}).join('')}</tbody></table>
+      <div class="legend" style="margin-top:8px"><span><i style="background:#8fb1f7"></i>มีงาน</span><span><i style="background:#f08b96"></i>งานชนช่วงเวลา</span><span><i style="background:#d5d8de"></i>ลา</span><span><i style="background:#e9f6ee"></i>ว่าง</span></div>`:'<div class="muted">ยังไม่มีบุคลากรที่ถูกมอบหมายงาน</div>'}</div>`;
 }
 
 initStore();

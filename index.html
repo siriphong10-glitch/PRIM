@@ -247,7 +247,7 @@ canvas{display:block;width:100%}
 <body>
 <div id="top">
   <div class="t1">
-    <div class="brand" title="Project &amp; Resource Integrated Management">PRIM<small class="tag">Project &amp; Resource Integrated Management</small><small>rev 26.11.26</small></div>
+    <div class="brand" title="Project &amp; Resource Integrated Management">PRIM<small class="tag">Project &amp; Resource Integrated Management</small><small>rev 26.11.26b</small></div>
     <a class="t1btn" id="projBtn" href="#projects" title="รายชื่อโปรเจกต์ทั้งหมด — เลือกเปิด สร้าง นำเข้า/ส่งออก">▦ <span>โปรเจกต์ทั้งหมด</span></a>
     <div class="t1r">
       <span id="syncChip" class="loc" title="กำลังโหลด…" aria-label="กำลังโหลด…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg><i></i></span>
@@ -402,7 +402,7 @@ function dateRange(a,b){const out=[];if(!a||!b||a>b)return out;let c=a,g=0;while
 let DB={projects:[],members:[]};
 let UI={view:'dashboard',activeId:null,avSel:null,hideSun:false,zoom:24,selTask:null,collapsed:{},rpt:null};
 try{const u=JSON.parse(localStorage.getItem('siriprim_ui')||'{}');Object.assign(UI,u);}catch(e){}
-function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,pView:UI.pView,pSort:UI.pSort,pGrpOff:UI.pGrpOff,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
+function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,pView:UI.pView,pSort:UI.pSort,pGrpOff:UI.pGrpOff,img:UI.img,ttl:UI.ttl,ttlHist:UI.ttlHist,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
 const proj=()=>DB.projects.find(p=>p.id===UI.activeId)||DB.projects[0]||null;
 const memberById=id=>DB.members.find(m=>m.id===id);
 const isActiveM=m=>m&&m.active!==false;
@@ -1490,6 +1490,9 @@ function openExport(){
     <div class="xcard"><div class="ic" style="background:#c0392b">PDF</div><div class="tx"><b>รายงานแผนงานโครงการ (.pdf)</b>
       <div>เลือกได้ว่าจะแสดงส่วนใดบ้าง: สรุปภาพรวม, S-Curve, Gantt Chart, ตารางรายการงาน, ผู้รับผิดชอบรายวัน, หมายเหตุ, ช่องลงนาม · กำหนดขนาดกระดาษและคอลัมน์ได้ พร้อมดูตัวอย่างก่อนดาวน์โหลด</div></div>
       <button class="btn p" onclick="openReport()">ตั้งค่า…</button></div>
+    <div class="xcard"><div class="ic" style="background:#7a4fe0">PNG</div><div class="tx"><b>รูปภาพ (.png) — Gantt Chart / แผนภาพงาน (Box)</b>
+      <div>ชื่อโครงการอยู่กึ่งกลางหัวภาพ พร้อมสรุปแผน (วันเริ่ม–เสร็จ คาดการณ์ ความก้าวหน้า) · ปรับความกว้างได้สูงสุด 1024 px · ความคมชัด 220 / 300 / 400 dpi (ฝังค่า dpi ในไฟล์ วางใน Word/PowerPoint ได้ขนาดตรง) · ดูตัวอย่างก่อนดาวน์โหลด</div></div>
+      <button class="btn p" onclick="openImgExport()">ตั้งค่า…</button></div>
   </div>`,'');
 }
 const fileBase=p=>(p.code||p.name||'project').replace(/[\\/:*?"<>|]+/g,'_').slice(0,60);
@@ -1761,6 +1764,104 @@ function buildMSPDI(p){
 }
 function doExportMSP(){const p=proj();try{exportFile(fileBase(p)+'_MSProject.xml',buildMSPDI(p));}catch(e){console.error(e);toast('สร้างไฟล์ไม่สำเร็จ: '+e.message);}}
 
+/* ─────────── ชื่อรายงาน/หัวภาพ: จำแยกตามโปรเจกต์ + ชื่อแนะนำ ─────────── */
+function ttlDef(p,kind){return kind==='img'?p.name:'แผนงานโครงการ '+p.name;}
+function ttlGet(p,kind){const t=((UI.ttl||{})[p.id]||{})[kind];return t&&t.trim()?t:ttlDef(p,kind);}
+function ttlSet(p,kind,v){UI.ttl=UI.ttl||{};UI.ttl[p.id]=UI.ttl[p.id]||{};UI.ttl[p.id][kind]=(v||'').trim();saveUI();}
+function ttlRemember(p,v){v=(v||'').trim();if(!v)return;UI.ttlHist=UI.ttlHist||{};const h=(UI.ttlHist[p.id]||[]).filter(x=>x!==v);h.unshift(v);UI.ttlHist[p.id]=h.slice(0,6);saveUI();}
+function ttlSugg(p){const L=['แผนงานโครงการ '+p.name,p.code?p.code+' '+p.name:'',p.name,'รายงานความก้าวหน้า '+p.name+' ณ วันที่ '+fmtD(DD()),
+  'แผนงานและความก้าวหน้า '+p.name+(p.code?' ('+p.code+')':''),...((UI.ttlHist||{})[p.id]||[])];return [...new Set(L.filter(Boolean))];}
+function ttlField(id,p,kind,attrs){return `<div style="display:flex;gap:4px"><input id="${id}" ${attrs||''} value="${esc(ttlGet(p,kind))}" style="flex:1;min-width:0">
+  <button type="button" class="btn" title="เลือกจากชื่อแนะนำ" onclick="openTtlMenu(event,'${id}')">▾</button>
+  <button type="button" class="btn" title="กลับเป็นชื่อแนะนำ" onclick="ttlPick('${id}',${JSON.stringify(ttlDef(p,kind)).replace(/"/g,'&quot;')})">↺</button></div>`;}
+function ttlPick(id,v){const el=$(id);if(!el)return;el.value=v;closePMenu();el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+function openTtlMenu(ev,id){ev.stopPropagation();closePMenu();const p=proj();if(!p)return;const L=ttlSugg(p);window.__ttl=L;
+  const m=document.createElement('div');m.id='pMenu';m.className='pmenu';m.style.maxWidth='520px';
+  m.innerHTML='<div class="muted" style="font-size:11px;padding:4px 10px">ชื่อแนะนำ / ชื่อที่เคยใช้กับโปรเจกต์นี้</div>'+L.map((t,i)=>`<button onclick="ttlPick('${id}',window.__ttl[${i}])">${esc(t)}</button>`).join('');
+  document.body.appendChild(m);const r=$(id).getBoundingClientRect();m.style.top=Math.min(r.bottom+4,innerHeight-m.offsetHeight-8)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';}
+
+/* ─────────── ส่งออกรูปภาพ (Gantt Chart / แผนภาพงาน) ─────────── */
+const IMG_DEF={kind:'gantt',w:1024,dpi:300,gDur:false,gDates:true,gPct:true,gAsg:false,gLinks:true,gActual:true,gCrit:true,gSumOnly:false,lanes:true,critOnly:false};
+function imgOpts(){return Object.assign({},IMG_DEF,UI.img||{});}
+function imgHeader(x,p,o,W,M,Y,pt){ // หัวภาพ: ชื่อโครงการกึ่งกลาง + สรุปแผนชิดซ้าย — คืนค่าความสูงที่ใช้
+  const F='"IBM Plex Sans Thai",Tahoma,sans-serif';const S=sched(p),st=projStats(p),dd=DD();let y=Y;const maxW=W-2*M;
+  x.textBaseline='alphabetic';x.textAlign='center';x.fillStyle='#16213a';x.font=`700 ${pt(15)}px ${F}`;
+  let t=o.title||p.name;if(x.measureText(t).width>maxW){while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);t+='…';}
+  y+=pt(15);x.fillText(t,W/2,y);x.textAlign='left';y+=pt(7);
+  const delay=S.projFinish&&S.forecastFinish?diffDays(S.projFinish,S.forecastFinish):0;
+  const lines=[[['รหัสโครงการ ',p.code||'—'],['ข้อมูล ณ วันที่ ',fmtD(dd)+' (Data Date)'],['สถานะ ',STATUS[p.status||'active'][0]]],
+    [['วันเริ่ม ',fmtD(p.startDate)],['แล้วเสร็จตามแผน ',fmtD(S.projFinish)],['คาดการณ์แล้วเสร็จ ',fmtD(S.forecastFinish)+(delay>0?` (ล่าช้า ${delay} วัน)`:delay<0?` (เร็วกว่าแผน ${-delay} วัน)`:''),delay>0?'#c0392b':null]],
+    [['ความก้าวหน้า จริง ',pct1(st.actual)+'% / แผน '+pct1(st.plan)+'%'],['SPI ',st.spi==null?'—':st.spi.toFixed(2)],['จำนวนงาน ',leaves(p).length+' งาน'],['งานวิกฤต / ล่าช้า ',st.crit+' / '+st.late]]];
+  const sep='   ·   ',fs=pt(8.5),lh=pt(12);
+  lines.forEach(L=>{y+=lh;let cx=M;L.forEach(([a,b,col],k)=>{x.font=`400 ${fs}px ${F}`;const wa=x.measureText(a).width,ws=k?x.measureText(sep).width:0;x.font=`600 ${fs}px ${F}`;const wb=x.measureText(b).width;
+      if(k&&cx+ws+wa+wb>W-M){y+=lh;cx=M;}else if(k){x.font=`400 ${fs}px ${F}`;x.fillStyle='#b0b7c4';x.fillText(sep,cx,y);cx+=ws;}
+      x.font=`400 ${fs}px ${F}`;x.fillStyle='#5b6476';x.fillText(a,cx,y);cx+=wa;x.font=`600 ${fs}px ${F}`;x.fillStyle=col||'#1d2433';x.fillText(b,cx,y);cx+=wb;});});
+  y+=pt(7);x.strokeStyle='#16213a';x.lineWidth=pt(0.7);x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=pt(7);
+  return y-Y;}
+function cropCanvas(c,h){if(h>=c.height)return c;const n=document.createElement('canvas');n.width=c.width;n.height=Math.max(1,h);n.getContext('2d').drawImage(c,0,0);c.width=c.height=0;return n;}
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+async function pngWithDpi(canvas,dpi){ // ฝังค่า dpi (pHYs) ให้ Word/PowerPoint วางภาพที่ขนาดจริง
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const src=new Uint8Array(await blob.arrayBuffer());
+  const ppm=Math.round(dpi/0.0254),ch=new Uint8Array(21),dv=new DataView(ch.buffer);dv.setUint32(0,9);ch.set([112,72,89,115],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);ch[16]=1;dv.setUint32(17,crc32(ch.subarray(4,17)));
+  const at=33;const out=new Uint8Array(src.length+21);out.set(src.subarray(0,at));out.set(ch,at);out.set(src.subarray(at),at+21);return out;}
+async function renderImage(p,io,dpi){
+  try{await Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 20px "IBM Plex Sans Thai"','กขค')));}catch(e){}
+  if(io.kind==='gantt'){let n=tree(p).rows.length;if(io.gSumOnly)n=tree(p).rows.filter(r=>isSum(r.t)).length;
+    const o=Object.assign({},RPT_DEF,{secSummary:false,secSCurve:false,secGantt:true,secNet:false,secTable:false,secDaily:false,secNotes:false,secSign:false,gWbs:false,gRange:'all',
+      gDur:io.gDur,gDates:io.gDates,gPct:io.gPct,gAsg:io.gAsg,gLinks:io.gLinks,gActual:io.gActual,gCrit:io.gCrit,gSumOnly:io.gSumOnly,title:io.title,img:{w:io.w,hMm:75+n*6.2}});
+    return (await renderReport(p,o,dpi))[0];}
+  // แผนภาพงาน (Box): หน่วยตรรกะ = px ที่ 96 dpi
+  const nopt={lanes:!!io.lanes,critOnly:!!io.critOnly};const N=netLayout(p,nopt);if(!N.nodes.length)throw new Error('ไม่มีงานให้แสดงในแผนภาพงาน');
+  const pt=v=>v*96/72,W=io.w,M=19,CW=W-2*M,sc=Math.min(1.2,CW/N.W),H=220+N.H*sc+40;
+  let R=dpi/96;R=Math.min(R,Math.sqrt(34e6/(W*H)));
+  const c=document.createElement('canvas');c.width=Math.round(W*R);c.height=Math.round(H*R);const x=c.getContext('2d');x.setTransform(R,0,0,R,0,0);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  let y=M;y+=imgHeader(x,p,io,W,M,y,pt);
+  x.save();drawNetCanvas(x,p,N,M+Math.max(0,(CW-N.W*sc)/2),y,sc,nopt);x.restore();y+=N.H*sc+pt(6);
+  x.font=`400 ${pt(7.5)}px "IBM Plex Sans Thai",Tahoma,sans-serif`;x.fillStyle='#5b6476';x.textAlign='left';x.textBaseline='alphabetic';
+  x.fillText('กรอบแดง = งานวิกฤต · ES/EF = วันเริ่ม/เสร็จเร็วสุด · LS/LF = วันเริ่ม/เสร็จช้าสุด · TF = Total Float (วัน)',M,y+pt(7));y+=pt(10)+M*0.6;
+  return cropCanvas(c,Math.ceil(y*R));}
+function openImgExport(){
+  const p=proj();if(!p||!p.tasks.length){toast('ยังไม่มีงานให้ส่งออก');return;}const io=imgOpts();
+  const ck=(k,l)=>`<label><input type="checkbox" data-i="${k}" ${io[k]?'checked':''}> ${l}</label>`;
+  openModal(`<div class="mh">ส่งออกรูปภาพ (.png) — ${esc(p.code||p.name)}<button class="x" onclick="closeModal()">×</button></div>
+  <div class="mb" id="imgForm">
+    <div class="fr"><div class="f"><label>ชนิดภาพ</label><span class="vtog"><button type="button" id="ikG" onclick="imgKind('gantt')">▤ Gantt Chart</button><button type="button" id="ikN" onclick="imgKind('net')">⧉ แผนภาพงาน (Box)</button></span></div>
+      <div class="f" style="grid-column:span 2"><label>ชื่อบนหัวภาพ</label>${ttlField('imgTitle',p,'img')}</div></div>
+    <div class="fr"><div class="f" style="grid-column:span 2"><label>ความกว้างภาพ <span class="muted">(สูงสุด 1024 px · ความสูงปรับตามจำนวนงานอัตโนมัติ)</span></label>
+        <div style="display:flex;gap:8px;align-items:center"><input type="range" id="imgWr" min="480" max="1024" step="8" value="${io.w}" style="flex:1"><input type="number" id="imgW" min="480" max="1024" step="8" value="${io.w}" style="width:80px"> <span class="muted">px</span></div></div>
+      <div class="f"><label>ความคมชัด</label><select id="imgDpi">${[220,300,400].map(d=>`<option value="${d}"${+io.dpi===d?' selected':''}>${d} dpi</option>`).join('')}</select></div></div>
+    <div id="imgOptG"><div class="sec">รายละเอียด Gantt Chart</div><div class="optg">${ck('gDates','คอลัมน์วันเริ่ม–เสร็จ')}${ck('gPct','คอลัมน์ % ก้าวหน้า')}${ck('gDur','คอลัมน์ระยะเวลา')}${ck('gAsg','คอลัมน์ผู้รับผิดชอบ')}
+      ${ck('gLinks','เส้นความสัมพันธ์งาน')}${ck('gActual','แถบงานจริง / คาดการณ์')}${ck('gCrit','เน้นงานวิกฤตเป็นสีแดง')}${ck('gSumOnly','แสดงเฉพาะหัวข้องานใหญ่')}</div></div>
+    <div id="imgOptN"><div class="sec">รายละเอียดแผนภาพงาน</div><div class="optg">${ck('lanes','แบ่งตามหัวข้องานใหญ่')}${ck('critOnly','เฉพาะสายงานวิกฤต')}</div></div>
+    <div class="sec">ตัวอย่าง <span class="muted" id="imgInfo"></span></div>
+    <div id="imgPrev" style="background:#eef0f4;border-radius:8px;padding:10px;overflow:auto;max-height:46vh;text-align:center"></div>
+  </div>
+  <div class="mf"><button class="btn" onclick="openExport()">← กลับ</button><span class="sp"></span><button class="btn" onclick="closeModal()">ปิด</button><button class="btn p" id="imgDl" onclick="downloadImg()">ดาวน์โหลด PNG</button></div>`,'lg');
+  const f=$('imgForm');
+  $('imgWr').oninput=()=>{$('imgW').value=$('imgWr').value;imgChanged();};
+  $('imgW').onchange=()=>{let v=Math.round(+$('imgW').value||1024);v=Math.max(480,Math.min(1024,v));$('imgW').value=v;$('imgWr').value=v;imgChanged();};
+  $('imgDpi').onchange=imgChanged;f.querySelectorAll('[data-i]').forEach(el=>el.onchange=imgChanged);$('imgTitle').oninput=imgChanged;
+  imgKind(io.kind,true);imgChanged();}
+function readImgForm(){const p=proj(),io=imgOpts();io.w=Math.max(480,Math.min(1024,+$('imgW').value||1024));io.dpi=+$('imgDpi').value||300;
+  document.querySelectorAll('#imgForm [data-i]').forEach(el=>io[el.dataset.i]=el.checked);
+  const st=Object.assign({},io);UI.img=st;io.title=$('imgTitle').value.trim()||ttlDef(p,'img');ttlSet(p,'img',$('imgTitle').value);saveUI();return io;}
+function imgKind(k,silent){UI.img=Object.assign(imgOpts(),{kind:k});$('ikG').classList.toggle('on',k==='gantt');$('ikN').classList.toggle('on',k==='net');
+  $('imgOptG').classList.toggle('hidden',k!=='gantt');$('imgOptN').classList.toggle('hidden',k!=='net');if(!silent)imgChanged();}
+let imgT=null,imgSeq=0;
+function imgChanged(){clearTimeout(imgT);if($('imgInfo'))$('imgInfo').textContent='กำลังสร้างตัวอย่าง…';imgT=setTimeout(previewImg,250);}
+async function previewImg(){const p=proj();if(!p||!$('imgPrev'))return;const io=readImgForm();const my=++imgSeq;
+  try{const c=await renderImage(p,io,96);if(my!==imgSeq||!$('imgPrev'))return;
+    c.style.width=Math.min(io.w,$('imgPrev').clientWidth-20)+'px';c.style.height='auto';c.style.background='#fff';c.style.boxShadow='0 2px 8px rgba(0,0,0,.15)';
+    $('imgPrev').innerHTML='';$('imgPrev').appendChild(c);const k=io.dpi/96,hp=Math.round(c.height);
+    $('imgInfo').textContent=`ภาพ ${io.w} × ${hp} px → ไฟล์จริง ${io.dpi} dpi ≈ ${Math.round(io.w*k)} × ${Math.round(hp*k)} px · วางใน Word/PowerPoint กว้างประมาณ ${(io.w/96*2.54).toFixed(1)} ซม.`;}
+  catch(e){console.error(e);if($('imgInfo'))$('imgInfo').textContent='สร้างตัวอย่างไม่สำเร็จ: '+e.message;}}
+async function downloadImg(){const p=proj();const io=readImgForm();const b=$('imgDl');if(b){b.disabled=true;b.textContent='กำลังสร้างไฟล์…';}
+  try{const c=await renderImage(p,io,io.dpi);const u=await pngWithDpi(c,io.dpi);c.width=c.height=0;ttlRemember(p,io.title);
+    await exportFile(fileBase(p)+(io.kind==='gantt'?'_GanttChart':'_แผนภาพงาน')+'_'+io.dpi+'dpi.png',u);}
+  catch(e){console.error(e);toast('สร้างรูปภาพไม่สำเร็จ: '+e.message);}
+  if(b){b.disabled=false;b.textContent='ดาวน์โหลด PNG';}}
+
 /* ─────────── PDF REPORT ─────────── */
 const RPT_DEF={paper:'A4',orient:'landscape',dpi:'300',company:'บริษัท เพอร์ฟอร์มแมกซ์ บิวดิ้ง เซอร์วิซ จำกัด',title:'',preparer:'',checker:'',approver:'',
   secSummary:true,secSCurve:true,secGantt:true,secNet:false,secTable:true,secDaily:false,secNotes:false,secSign:true,
@@ -1768,11 +1869,11 @@ const RPT_DEF={paper:'A4',orient:'landscape',dpi:'300',company:'บริษั�
   tPlan:true,tCur:true,tAct:true,tPct:true,tTF:false,tPred:true,tAsg:true};
 function rptOpts(){return Object.assign({},RPT_DEF,UI.rpt||{});}
 function openReport(){
-  const p=proj();const o=rptOpts();if(!o.title)o.title='แผนงานโครงการ '+p.name;
+  const p=proj();const o=rptOpts();o.title=ttlGet(p,'rpt');
   const ck=(k,l)=>`<label><input type="checkbox" data-k="${k}" ${o[k]?'checked':''}> ${l}</label>`;
   openModal(`<div class="mh">รายงาน PDF — แผนงานโครงการ<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb" id="rptForm">
-    <div class="fr"><div class="f" style="grid-column:span 2"><label>ชื่อรายงาน</label><input data-k="title" value="${esc(o.title)}"></div>
+    <div class="fr"><div class="f" style="grid-column:span 2"><label>ชื่อรายงาน <span class="muted">(พิมพ์แก้ได้ · ▾ เลือกชื่อแนะนำ · ↺ กลับเป็นค่าเริ่มต้น)</span></label>${ttlField('rptTitle',p,'rpt','data-k="title"')}</div>
       <div class="f"><label>ชื่อหน่วยงาน/บริษัท (หัวกระดาษ)</label><input data-k="company" value="${esc(o.company)}"></div></div>
     <div class="fr"><div class="f"><label>กระดาษ</label><select data-k="paper"><option${o.paper==='A4'?' selected':''}>A4</option><option${o.paper==='A3'?' selected':''}>A3</option></select></div>
       <div class="f"><label>ความละเอียด (DPI)</label><select data-k="dpi">${[['150','150 dpi — ไฟล์เล็ก ใช้ดูบนจอ'],['200','200 dpi — มาตรฐาน'],['300','300 dpi — คุณภาพงานพิมพ์'],['400','400 dpi — ละเอียดสูงสุด (ไฟล์ใหญ่)']].map(([v,l])=>`<option value="${v}"${String(o.dpi)===v?' selected':''}>${l}</option>`).join('')}</select></div>
@@ -1793,7 +1894,8 @@ function openReport(){
   </div>
   <div class="mf"><button class="btn" onclick="closeModal()">ปิด</button><span class="sp"></span><button class="btn" onclick="previewReport()">สร้างตัวอย่าง</button><button class="btn p" onclick="downloadReport()">ดาวน์โหลด PDF</button></div>`,'lg');
 }
-function readRptForm(){const o=rptOpts();document.querySelectorAll('#rptForm [data-k]').forEach(el=>{o[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;});UI.rpt=o;saveUI();return o;}
+function readRptForm(){const p=proj(),o=rptOpts();document.querySelectorAll('#rptForm [data-k]').forEach(el=>{o[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;});
+  ttlSet(p,'rpt',o.title);o.title=(o.title||'').trim()||ttlDef(p,'rpt');const g=Object.assign({},o);delete g.title;UI.rpt=g;saveUI();return o;}
 let rptPages=[];
 async function previewReport(){const p=proj(),o=readRptForm();$('rptInfo').textContent='กำลังสร้าง…';
   try{rptPages=await renderReport(p,o,150);}catch(e){console.error(e);$('rptInfo').textContent='สร้างไม่สำเร็จ: '+e.message;return;}
@@ -1801,21 +1903,23 @@ async function previewReport(){const p=proj(),o=readRptForm();$('rptInfo').textC
   $('rptInfo').textContent=rptPages.length+' หน้า · คลิกที่หน้าเพื่อขยาย/ย่อ';}
 async function downloadReport(){const p=proj(),o=readRptForm();
   if($('rptInfo'))$('rptInfo').textContent='กำลังสร้างไฟล์ '+(o.dpi||300)+' dpi…';await new Promise(r=>setTimeout(r,30));
-  try{const pages=await renderReport(p,o,+o.dpi||300);const pdf=makePDF(pages,o,p);pages.forEach(c=>{c.width=c.height=0;});exportFile(fileBase(p)+'_แผนงาน.pdf',pdf);
+  try{const pages=await renderReport(p,o,+o.dpi||300);const pdf=makePDF(pages,o,p);pages.forEach(c=>{c.width=c.height=0;});ttlRemember(p,o.title);exportFile(fileBase(p)+'_แผนงาน.pdf',pdf);
     if($('rptInfo'))$('rptInfo').textContent=pages.length+' หน้า — สร้างไฟล์แล้ว';}catch(e){console.error(e);toast('สร้าง PDF ไม่สำเร็จ: '+e.message);}}
 
 async function renderReport(p,o,dpi){
   try{await Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 20px "IBM Plex Sans Thai"','กขค')));}catch(e){}
   const K=5; // px per mm
   let [Wm,Hm]=o.paper==='A3'?[420,297]:[297,210];if(o.orient==='portrait')[Wm,Hm]=[Hm,Wm];
-  const W=Wm*K,Hh=Hm*K,M=12*K,TOP=24*K,BOT=Hh-14*K,CW=W-2*M;
+  const IMG=o.img||null;if(IMG){Wm=IMG.w*25.4/96;Hm=IMG.hMm;} // โหมดรูปภาพ: หน้าเดียว กว้างตาม px ที่เลือก แล้วตัดความสูงส่วนเกินทิ้ง
+  const W=Wm*K,Hh=Hm*K,M=(IMG?5:12)*K,TOP=(IMG?5:24)*K,BOT=Hh-(IMG?3:14)*K,CW=W-2*M;
   // วาดด้วยหน่วยตรรกะ K px/mm แล้วขยายด้วย scale ตาม DPI ที่เลือก (iPhone/iPad จำกัดที่ ~16.7 ล้านพิกเซลต่อหน้า)
-  let RS=Math.max(1,(dpi||127)/25.4/K);const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);RS=Math.min(RS,Math.sqrt((isIOS?16.7e6:34e6)/(W*Hh)));
+  let RS=IMG?(dpi||300)/25.4/K:Math.max(1,(dpi||127)/25.4/K);const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);RS=Math.min(RS,Math.sqrt((isIOS?16.7e6:34e6)/(W*Hh)));
   const FONT='"IBM Plex Sans Thai",Tahoma,sans-serif';
   const fpx=pt=>pt*0.3528*K;
   const S=sched(p),dd=DD(),st=projStats(p),TR=tree(p);
   const pages=[];let cur=null;
   const newPage=()=>{const c=document.createElement('canvas');c.width=Math.round(W*RS);c.height=Math.round(Hh*RS);const x=c.getContext('2d');x.setTransform(RS,0,0,RS,0,0);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,W,Hh);
+    if(IMG){cur={c,x,y:TOP};pages.push(cur);cur.y+=imgHeader(x,p,o,W,M,TOP,fpx);return cur;}
     // header
     x.fillStyle='#16213a';x.font=`600 ${fpx(10)}px ${FONT}`;x.textBaseline='alphabetic';x.textAlign='left';x.fillText(o.company||'',M,14*K);
     x.textAlign='right';x.fillStyle='#5b6476';x.font=`400 ${fpx(9)}px ${FONT}`;x.fillText(o.title||'',W-M,14*K);
@@ -1830,7 +1934,7 @@ async function renderReport(p,o,dpi){
   const assignStr=t=>{const ids=new Set(t.assignees);Object.values(t.daily||{}).forEach(a=>a.forEach(i=>ids.add(i)));return [...ids].map(memberById).filter(Boolean).map(m=>m.name).join(', ');};
   newPage();
   /* ── cover / summary ── */
-  {const {x}=cur;T(x,o.title||('แผนงานโครงการ '+p.name),M,cur.y+5*K,{size:20,bold:true,color:'#16213a',maxW:CW});cur.y+=11*K;
+  if(!IMG){const {x}=cur;T(x,o.title||('แผนงานโครงการ '+p.name),M,cur.y+5*K,{size:20,bold:true,color:'#16213a',maxW:CW});cur.y+=11*K;
    T(x,`${p.code?'รหัสโครงการ '+p.code+'  ·  ':''}ข้อมูล ณ วันที่ ${fmtDw(dd)} (Data Date)`,M,cur.y+2*K,{size:10,color:'#5b6476'});cur.y+=8*K;}
   if(o.secSummary||o.secSCurve){
     const half=o.secSummary&&o.secSCurve&&o.orient==='landscape';const bh=70*K;need(bh+4*K);const y0=cur.y,{x}=cur;
@@ -1866,7 +1970,7 @@ async function renderReport(p,o,dpi){
       if(ppd>=3.2*K){dateRange(g0,g1).forEach(dd2=>{T(x,pd(dd2).getDate(),X(dd2)+ppd/2,y+HD*0.75,{size:6,color:isWorkDay(p,dd2)?'#cfd8ea':'#7f8aa3',align:'center'});});}
       else if(ppd*7>=6*K){dateRange(g0,g1).filter(d2=>pd(d2).getDay()===1).forEach(d2=>T(x,pd(d2).getDate(),X(d2)+1*K,y+HD*0.75,{size:6,color:'#cfd8ea'}));}
       cur.y+=HD;};
-    if(cur.y>Hh*0.45)newPage();secTitle('Gantt Chart'+(o.gSumOnly?' (หัวข้องานใหญ่)':''));drawHead();
+    if(!IMG){if(cur.y>Hh*0.45)newPage();secTitle('Gantt Chart'+(o.gSumOnly?' (หัวข้องานใหญ่)':''));}drawHead();
     let pageRows=[];const rowY={};
     const flushLinks=()=>{if(!o.gLinks)return;const {x}=cur;pageRows.forEach(({t})=>{if(isSum(t))return;const i=S.info[t.id];if(!i||i.cyc)return;(t.preds||[]).forEach(r=>{const pi=S.info[r.id];if(!pi||rowY[r.id]==null||rowY[t.id]==null)return;
       const fe=r.type==='FS'||r.type==='FF',te=r.type==='FF'||r.type==='SF';const x1=fe?X(addDays(pi.pf,1)):X(pi.ps),x2=te?X(addDays(i.pf,1)):X(i.ps),y1=rowY[r.id]+RH*0.4,y2=rowY[t.id]+RH*0.4;
@@ -1980,6 +2084,7 @@ async function renderReport(p,o,dpi){
       T(x,'ลงชื่อ',X0,y+15*K,{size:9,color:'#5b6476'});T(x,'('+(n||'                                        ')+')',X0+w/2,y+21*K,{size:9,align:'center'});
       T(x,r,X0+w/2,y+27*K,{size:9,bold:true,align:'center'});T(x,'วันที่ ......../......../........',X0+w/2,y+33*K,{size:8.5,color:'#5b6476',align:'center'});});
     cur.y+=40*K;}
+  if(IMG){const c0=pages[0].c,h=Math.min(c0.height,Math.ceil((cur.y+M)*RS));return [cropCanvas(c0,h)];}
   // footers
   pages.forEach((pg,i)=>{const {x}=pg;x.strokeStyle='#d0d5dd';x.lineWidth=0.2*K;x.beginPath();x.moveTo(M,Hh-10*K);x.lineTo(W-M,Hh-10*K);x.stroke();
     T(x,`${p.name}${p.code?' ('+p.code+')':''} · พิมพ์เมื่อ ${fmtD(todayStr())} · PRIM — Project & Resource Integrated Management`,M,Hh-6.5*K,{size:7,color:'#98a1b2',maxW:CW*0.7});

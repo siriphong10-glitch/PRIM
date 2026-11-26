@@ -24,23 +24,63 @@ body{font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--bg
 button,input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none!important}
 
-/* top bar */
-#top{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;padding:0 16px;height:52px;flex-shrink:0}
+/* top bar — 3 ชั้น: (1) โปรแกรม/โปรเจกต์ทั้งหมด/บัญชี (2) ชื่อโปรเจกต์/Data Date (3) เมนูของโปรเจกต์ */
+#top{flex-shrink:0;color:#fff;box-shadow:0 1px 0 var(--line)}
+.t1{display:flex;align-items:center;gap:12px;background:var(--navy);padding:0 16px;height:44px}
 .brand{font-weight:700;font-size:17px;letter-spacing:.02em;white-space:nowrap}
 .brand b{color:#7fa8ff}
 .brand{display:flex;align-items:baseline;gap:8px;color:#fff}.brand small{font-family:var(--mono);font-size:10px;color:#7f8fb0;font-weight:400}
 .brand .tag{font-family:var(--sans);font-size:11px;color:#9fb0d0;letter-spacing:.02em;border-left:1px solid #33456d;padding-left:8px}
-@media(max-width:1480px){.brand .tag{display:none}}
-.top-r label{white-space:nowrap}
-#nav{display:flex;gap:2px;height:100%;overflow-x:auto}
-#nav a{display:flex;align-items:center;padding:0 13px;color:#b9c3d8;text-decoration:none;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap}
-#nav a:hover{color:#fff}
-#nav a.on{color:#fff;border-bottom-color:#7fa8ff}
-.top-r{margin-left:auto;display:flex;align-items:center;gap:8px}
-.top-r select,.top-r input{background:#22304f;border:1px solid #33456d;color:#fff;border-radius:6px;padding:5px 8px;max-width:220px}
-.top-r label{font-size:11px;color:#9fb0d0}
-#syncChip{font-size:11px;padding:3px 9px;border-radius:20px;background:#22304f;color:#b9c3d8;white-space:nowrap}
-#syncChip.ok{color:#8fe3b5}#syncChip.busy{color:#ffd27a}#syncChip.err{color:#ff9aa5}
+@media(max-width:1100px){.brand .tag{display:none}}
+.t1btn{display:flex;align-items:center;gap:6px;color:#d6deef;text-decoration:none;font-weight:500;padding:5px 12px;border-radius:6px;border:1px solid #33456d;background:#1d2a47;white-space:nowrap}
+.t1btn:hover{background:#26365a;color:#fff}
+.t1btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.t1r{margin-left:auto;display:flex;align-items:center;gap:8px}
+#syncChip{position:relative;display:flex;align-items:center;justify-content:center;width:32px;height:28px;border-radius:6px;background:#22304f;color:#b9c3d8;cursor:default}
+#syncChip svg{width:19px;height:19px}
+#syncChip i{position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-radius:50%;background:#98a1b2;border:2px solid #22304f}
+#syncChip.ok i{background:#3ccf86}#syncChip.busy i{background:#ffc247;animation:syncP 1s ease-in-out infinite}#syncChip.err i{background:#ff6b7a}#syncChip.loc svg{opacity:.6}
+@keyframes syncP{50%{opacity:.25}}
+.t2{display:flex;align-items:center;gap:12px;background:#1d2a47;padding:0 16px;min-height:46px;border-top:1px solid #26365a}
+#projHead{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#projHead .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+#projHead .nm{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#projHead .cd{font-family:var(--mono);font-size:12px;color:#9fb0d0;white-space:nowrap}
+#projHead .none{color:#9fb0d0}#projHead .none a{color:#9cc0ff}
+.top-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-r input{background:#22304f;border:1px solid #33456d;color:#fff;border-radius:6px;padding:5px 8px;color-scheme:dark}
+.top-r label{font-size:11px;color:#9fb0d0;white-space:nowrap}
+#nav{display:flex;align-items:stretch;gap:2px;background:var(--panel);padding:0 10px;height:40px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
+#nav a{display:flex;align-items:center;gap:6px;padding:0 12px;color:var(--ink2);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer;user-select:none}
+#nav a:hover{color:var(--ink);background:#f6f7f9}
+#nav a.on{color:var(--blue);border-bottom-color:var(--blue)}
+#nav a.dis{color:var(--ink3);pointer-events:none}
+#nav .navsep{width:1px;background:var(--line2);margin:9px 8px;flex-shrink:0}
+#nav .navgrp{display:flex;align-items:center;font-size:11px;color:var(--ink3);padding:0 4px 0 2px;white-space:nowrap}
+@media(max-width:700px){.t1,.t2{padding:0 10px}.t1btn span{display:none}.t2{flex-wrap:wrap;padding-top:6px;padding-bottom:6px;gap:6px}#projHead{flex-basis:100%}#userChip span{display:none}}
+/* หน้าโปรเจกต์ทั้งหมด — มุมมองรายการ */
+.vtog{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
+.vtog button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-weight:500;color:var(--ink2)}
+.vtog button+button{border-left:1px solid var(--line2)}
+.vtog button.on{background:var(--blue-l);color:var(--blue)}
+.plist{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:auto}
+.plist table{width:100%;border-collapse:collapse;font-size:13px}
+.plist th{position:sticky;top:0;background:#fafbfc;text-align:left;font-weight:500;color:var(--ink2);font-size:12px;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.plist th:hover{background:#f0f2f5}.plist th.nos{cursor:default}.plist th.nos:hover{background:#fafbfc}
+.plist th .ar{color:var(--blue);font-size:10px;margin-left:3px}
+.plist td{padding:6px 10px;border-bottom:1px solid #f0f2f5;white-space:nowrap}
+.plist tr.pr{cursor:default}.plist tr.pr:hover td{background:#f4f8ff}
+.plist tr.pr.act td{background:#eef4ff}
+.plist tr.grp td{background:#fff;color:var(--blue);font-weight:600;font-size:12px;padding:10px 10px 4px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.plist tr.grp td .c{color:var(--ink3);font-weight:400}
+.plist .pnm{display:flex;align-items:center;gap:8px;max-width:380px}
+.plist .pnm b{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.plist .sw{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.plist .mp{display:flex;align-items:center;gap:6px}.plist .mp .prog{width:70px;flex-shrink:0}
+.plist .num{font-family:var(--mono);font-size:12px}
+.pmenu{position:fixed;z-index:300;background:#fff;border:1px solid var(--line2);border-radius:8px;box-shadow:0 8px 24px rgba(20,30,50,.16);padding:4px;min-width:170px}
+.pmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:5px;cursor:pointer}
+.pmenu button:hover{background:#f2f5fa}.pmenu button.d{color:var(--red)}.pmenu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 
 /* main */
 #main{flex:1;overflow:hidden;display:flex;flex-direction:column}
@@ -206,20 +246,30 @@ canvas{display:block;width:100%}
 </head>
 <body>
 <div id="top">
-  <div class="brand" title="Project & Resource Integrated Management">PRIM<small class="tag">Project &amp; Resource Integrated Management</small><small>rev 08.11.26</small></div>
+  <div class="t1">
+    <div class="brand" title="Project &amp; Resource Integrated Management">PRIM<small class="tag">Project &amp; Resource Integrated Management</small><small>rev 26.11.26</small></div>
+    <a class="t1btn" id="projBtn" href="#projects" title="รายชื่อโปรเจกต์ทั้งหมด — เลือกเปิด สร้าง นำเข้า/ส่งออก">▦ <span>โปรเจกต์ทั้งหมด</span></a>
+    <div class="t1r">
+      <span id="syncChip" class="loc" title="กำลังโหลด…" aria-label="กำลังโหลด…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg><i></i></span>
+    </div>
+  </div>
+  <div class="t2">
+    <div id="projHead"></div>
+    <div class="top-r">
+      <label for="ddInp">Data Date</label>
+      <input type="date" id="ddInp" title="วันที่ข้อมูล (Data Date) — ค่าปกติ = วันปัจจุบัน"><span id="ddChip" class="ddchip"></span>
+    </div>
+  </div>
   <nav id="nav">
     <a href="#dashboard" data-v="dashboard">ภาพรวม</a>
-    <a href="#schedule" data-v="schedule">แผนงาน</a>
+    <a href="#schedule" data-v="schedule" class="pj">แผนงาน</a>
+    <a data-act="team" class="pj" onclick="openProjTeam()" title="เลือกคนจากบุคลากรส่วนกลางเข้าทีมโครงการ">ทีมโครงการ</a>
+    <a data-act="export" class="pj" onclick="openExport()" title="ส่งออก Excel / MS Project / รายงาน PDF">ส่งออก / รายงาน</a>
+    <a data-act="settings" class="pj" onclick="if(proj())openProject(proj().id)" title="ชื่อ รหัส สี วันทำงาน วันหยุด">ตั้งค่าโปรเจกต์</a>
+    <span class="navsep"></span><span class="navgrp">ส่วนกลาง</span>
     <a href="#availability" data-v="availability">ความว่างของทีม</a>
     <a href="#team" data-v="team">บุคลากร</a>
-    <a href="#projects" data-v="projects">โปรเจกต์</a>
   </nav>
-  <div class="top-r">
-    <select id="projSel" title="โปรเจกต์ที่กำลังทำงาน"></select>
-    <label for="ddInp">Data Date</label>
-    <input type="date" id="ddInp" title="วันที่ข้อมูล (Data Date) — ค่าปกติ = วันปัจจุบัน"><span id="ddChip" class="ddchip"></span>
-    <span id="syncChip">กำลังโหลด…</span>
-  </div>
 </div>
 
 <div id="main">
@@ -352,7 +402,7 @@ function dateRange(a,b){const out=[];if(!a||!b||a>b)return out;let c=a,g=0;while
 let DB={projects:[],members:[]};
 let UI={view:'dashboard',activeId:null,avSel:null,hideSun:false,zoom:24,selTask:null,collapsed:{},rpt:null};
 try{const u=JSON.parse(localStorage.getItem('siriprim_ui')||'{}');Object.assign(UI,u);}catch(e){}
-function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
+function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,pView:UI.pView,pSort:UI.pSort,pGrpOff:UI.pGrpOff,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
 const proj=()=>DB.projects.find(p=>p.id===UI.activeId)||DB.projects[0]||null;
 const memberById=id=>DB.members.find(m=>m.id===id);
 const isActiveM=m=>m&&m.active!==false;
@@ -372,13 +422,14 @@ function poolPicker(p,onPick,label){ // <select> of active pool members not yet 
 /* ═══════════════ STORAGE (cloud db → localStorage fallback) ═══════════════ */
 const Store={mode:'local',db:null,dl:null,inFrame:false,timers:new Map(),pending:new Map(),writing:new Set(),dirty:new Set(),deleted:new Set(),readonly:false,loaded:false};
 const LKEY='siriprim_v5';
+function syncState(cls,txt){const c=$('syncChip');if(!c)return;c.className=cls;c.title=txt;c.setAttribute('aria-label',txt);}
 function setSync(){
-  const c=$('syncChip');
   if(Store.mode==='db'||Store.mode==='gs'){
-    if(Store.readonly){c.textContent='☁ อ่านอย่างเดียว';c.className='err';return;}
-    if(Store.offline){c.textContent='☁ ขาดการเชื่อมต่อ';c.className='err';return;}
-    const busy=Store.dirty.size>0;c.textContent=busy?'☁ กำลังบันทึก…':(Store.mode==='gs'?'☁ Google Sheets':'☁ ซิงก์แล้ว');c.className=busy?'busy':'ok';
-  }else{c.textContent='💾 บันทึกในเครื่องนี้';c.className='';}
+    const where=Store.mode==='gs'?'ฐานข้อมูลกลาง Google Sheets':'คลาวด์ของหน้านี้';
+    if(Store.readonly){syncState('err','อ่านอย่างเดียว — '+where);return;}
+    if(Store.offline){syncState('err','ขาดการเชื่อมต่อ — '+where);return;}
+    const busy=Store.dirty.size>0;syncState(busy?'busy':'ok',busy?'กำลังบันทึก… ('+where+')':'ซิงก์แล้ว — '+where);
+  }else syncState('loc','บันทึกในเบราว์เซอร์เครื่องนี้เท่านั้น (ยังไม่เชื่อมต่อฐานข้อมูลกลาง)');
 }
 function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(DB));}catch(e){}}
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LKEY)||'null');if(d&&Array.isArray(d.projects))return d;}catch(e){}return null;}
@@ -454,7 +505,7 @@ async function initStore(){
   if(db){
     Store.db=db;Store.mode='db';
     let gotP=false,gotT=false;
-    const timer=setTimeout(()=>{if(!Store.loaded){Store.loaded=true;$('syncChip').textContent='☁ ยังเชื่อมต่อไม่ได้';$('syncChip').className='err';renderAll();}},10000);
+    const timer=setTimeout(()=>{if(!Store.loaded){Store.loaded=true;syncState('err','ยังเชื่อมต่อฐานข้อมูลไม่ได้');renderAll();}},10000);
     const done=()=>{if(gotP&&gotT&&!Store.loaded){Store.loaded=true;clearTimeout(timer);afterLoad();}};
     db.collection('projects').onSnapshot(snap=>{
       const cur=new Map(DB.projects.map(p=>[p.id,p]));const next=[];
@@ -647,21 +698,24 @@ function buildLoad(projects,from,to){
 /* ═══════════════ ROUTING / RENDER ═══════════════ */
 const VIEWS=['dashboard','schedule','availability','team','projects'];
 function route(){const h=(location.hash||'').slice(1);UI.view=VIEWS.includes(h)?h:'dashboard';
-  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===UI.view));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',!!a.dataset.v&&a.dataset.v===UI.view));
+  $('projBtn').classList.toggle('on',UI.view==='projects');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+UI.view));
   closeDrawer();renderView();}
 window.addEventListener('hashchange',route);
 function renderTop(){
-  const sel=$('projSel');
-  sel.innerHTML=DB.projects.length?DB.projects.map(p=>`<option value="${esc(p.id)}"${p.id===UI.activeId?' selected':''}>${esc(p.code?p.code+' · ':'')}${esc(p.name)}</option>`).join(''):'<option>— ยังไม่มีโปรเจกต์ —</option>';
-  const p=proj();$('ddInp').value=DD();$('ddInp').disabled=!p;renderDDChip();
+  const p=proj(),h=$('projHead');
+  h.innerHTML=p?`<span class="dot" style="background:${p.color}"></span><span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>${p.code?`<span class="cd">${esc(p.code)}</span>`:''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>`
+    :`<span class="none">${DB.projects.length?'ยังไม่ได้เลือกโปรเจกต์ — ':'ยังไม่มีโปรเจกต์ — '}<a href="#projects">${DB.projects.length?'เลือกจากโปรเจกต์ทั้งหมด':'สร้างโปรเจกต์'}</a></span>`;
+  document.querySelectorAll('#nav a.pj').forEach(a=>a.classList.toggle('dis',!p));
+  $('ddInp').value=DD();$('ddInp').disabled=!p;renderDDChip();
 }
 function renderAll(){if(!Store.loaded)return;if(!DB.projects.some(p=>p.id===UI.activeId))UI.activeId=DB.projects[0]?DB.projects[0].id:null;renderTop();renderView();setSync();}
 function renderView(){
   if(!Store.loaded)return;
+  renderTop();
   ({dashboard:renderDash,schedule:renderGantt,availability:renderAv,team:renderTeam,projects:renderProjects})[UI.view]();
 }
-$('projSel').onchange=e=>{UI.activeId=e.target.value;saveUI();renderAll();};
 $('ddInp').onchange=e=>setDD(e.target.value);
 
 function noProject(el){
@@ -1233,8 +1287,13 @@ function openProjTeam(pid){
 }
 /* ═══════════════ PROJECTS ═══════════════ */
 function renderProjects(){
-  const el=$('v-projects');
-  el.innerHTML=`<div class="bar"><h2>โปรเจกต์ทั้งหมด</h2><span class="sp"></span>
+  const el=$('v-projects');const v=UI.pView==='list'?'list':'card';
+  el.innerHTML=`<div class="bar"><h2>โปรเจกต์ทั้งหมด</h2>
+    <input class="inp" id="pQ" placeholder="ค้นหาชื่อ / รหัสโปรเจกต์" value="${esc(UI.pQ||'')}" style="width:220px">
+    <span class="vtog" title="รูปแบบการแสดงผล"><button class="${v==='card'?'on':''}" onclick="setPView('card')">▦ การ์ด</button><button class="${v==='list'?'on':''}" onclick="setPView('list')">☰ รายการ</button></span>
+    <span class="sp"></span>
+    <button class="btn" onclick="location.hash='#availability'" title="ดูว่าใครว่าง/ไม่ว่างวันไหน รวมทุกโปรเจกต์">📅 ความว่างของทีม</button>
+    <button class="btn" onclick="location.hash='#team'" title="บุคลากรส่วนกลางของบริษัท">👥 บุคลากร</button>
     <button class="btn p" onclick="openProject()">＋ สร้างโปรเจกต์</button>
     <button class="btn" onclick="$('fileImp').click()" title="นำเข้าไฟล์ .json ที่ส่งออกจากโปรแกรมนี้ — โปรเจกต์จะถูกรวมเข้ามา และจับคู่ทีมงานด้วยชื่อ">↑ นำเข้า / รวมไฟล์</button>
     <button class="btn" onclick="exportAll()">↓ ส่งออกทั้งหมด</button>
@@ -1242,7 +1301,22 @@ function renderProjects(){
   ${Store.mode==='gs'?`<div class="banner info">ข้อมูลเก็บในฐานข้อมูลกลาง Google Sheets — ทุกคนที่เข้าสู่ระบบเห็นข้อมูลชุดเดียวกัน (อัปเดตอัตโนมัติทุก 20 วินาที) <button class="btn s" onclick="openGsSetup()">ตั้งค่าการเชื่อมต่อ</button></div>`:Store.mode==='local'&&!Store.inFrame?`<div class="banner warn">ตอนนี้ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น <button class="btn s p" onclick="openGsSetup()">เชื่อมต่อฐานข้อมูลกลาง (Google Sheets)</button></div>`:''}
   ${Store.mode==='gs'||(Store.mode==='local'&&!Store.inFrame)?'':Store.mode==='db'?'<div class="banner info">ข้อมูลเก็บบนคลาวด์ของหน้านี้ — ถ้าแชร์หน้านี้ให้ทีมในสิทธิ์ Contributor ทุกคนจะเห็นและแก้ข้อมูลชุดเดียวกัน และหน้า "ความว่างของทีม" จะรวมโปรเจกต์ของทุกคนให้อัตโนมัติ</div>':'<div class="banner warn">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น — กด "ส่งออกทั้งหมด" เพื่อสำรองข้อมูลเป็นระยะ</div>'}
   ${localMigrateBanner()}
-  ${DB.projects.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">${DB.projects.map(p=>{const st=projStats(p);return `<div class="card pcard" style="border-top-color:${p.color}">
+  <div id="plBody"></div>`;
+  if(!DB.projects.length){$('plBody').remove();const d=document.createElement('div');el.appendChild(d);noProject(d);return;}
+  $('pQ').oninput=e=>{UI.pQ=e.target.value;drawProjList();};
+  drawProjList();
+}
+function setPView(v){UI.pView=v;saveUI();renderProjects();}
+const PCOLS=[ // [key, หัวคอลัมน์, ค่าที่ใช้เรียง]
+  ['name','ชื่อโปรเจกต์',r=>r.p.name],['code','รหัส',r=>r.p.code||''],['status','สถานะ',r=>Object.keys(STATUS).indexOf(r.p.status||'active')],
+  ['prog','ความก้าวหน้า จริง / แผน',r=>r.st.actual],['start','วันเริ่ม',r=>r.p.startDate||''],['fin','คาดการณ์เสร็จ',r=>r.st.S.forecastFinish||''],
+  ['delay','ล่าช้า (วัน)',r=>r.delay],['tasks','งาน',r=>r.n],['team','ทีม',r=>r.tm.length]];
+function projRows(){const q=(UI.pQ||'').trim().toLowerCase();
+  return DB.projects.filter(p=>!q||((p.name||'')+' '+(p.code||'')+' '+(p.abbr||'')).toLowerCase().includes(q)).map(p=>{const st=projStats(p);
+    const pf=st.S.projFinish,ff=st.S.forecastFinish;return {p,st,n:leaves(p).length,tm:projTeam(p),delay:pf&&ff?diffDays(pf,ff):0};});}
+function drawProjList(){const box=$('plBody');if(!box)return;const R=projRows();
+  if(!R.length){box.innerHTML='<div class="card empty muted">ไม่พบโปรเจกต์ที่ตรงกับคำค้นหา</div>';return;}
+  if(UI.pView!=='list'){box.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">${R.map(({p,st})=>`<div class="card pcard" style="border-top-color:${p.color}">
     <div style="display:flex;align-items:center;gap:6px"><b style="font-size:15px">${esc(p.name)}</b><span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>${p.id===UI.activeId?'<span class="pill gray">เปิดอยู่</span>':''}</div>
     <div class="muted">${esc(p.code||'—')} · ${leaves(p).length} งาน · เริ่ม ${fmtD(p.startDate)} · เสร็จ ${fmtD(st.S.forecastFinish)}</div>
     <div style="display:flex;justify-content:space-between;font-size:12px"><span>ความก้าวหน้า ${pct1(st.actual)}%</span><span class="muted">แผน ${pct1(st.plan)}%</span></div>
@@ -1250,13 +1324,43 @@ function renderProjects(){
     <div style="display:flex;align-items:center;gap:6px;font-size:12px"><span class="muted">ทีม</span>${(()=>{const tm=projTeam(p);return tm.length?avatars(tm.map(x=>x.m.id),20)+` <span class="muted">${tm.length} คน</span>`:'<span class="muted">ยังไม่มี</span>';})()}</div>
     <div class="acts"><button class="btn s" onclick="openProjTeam('${esc(p.id)}')">👥 ทีม</button><button class="btn s p" onclick="useProject('${esc(p.id)}')">เปิด</button><button class="btn s" onclick="openProject('${esc(p.id)}')">ตั้งค่า</button>
     <button class="btn s" onclick="dupProject('${esc(p.id)}')">ทำสำเนา</button><button class="btn s" onclick="exportProject('${esc(p.id)}')">ส่งออก</button>
-    <button class="btn s d" onclick="delProject('${esc(p.id)}')">ลบ</button></div></div>`;}).join('')}</div>`:''}`;
-  if(!DB.projects.length){const d=document.createElement('div');el.appendChild(d);noProject(d);}
+    <button class="btn s d" onclick="delProject('${esc(p.id)}')">ลบ</button></div></div>`).join('')}</div>`;return;}
+  // มุมมองรายการ (คล้าย Details ของ Windows): เรียงตามคอลัมน์ + จัดกลุ่มตามสถานะ
+  const so=UI.pSort||{k:'name',d:1};const col=PCOLS.find(c=>c[0]===so.k)||PCOLS[0];
+  R.sort((a,b)=>{const x=col[2](a),y=col[2](b);return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'th',{numeric:true}))*so.d;});
+  const off=UI.pGrpOff||{};
+  const head=`<tr><th class="nos" style="width:28px"></th>${PCOLS.map(([k,l])=>`<th onclick="sortProj('${k}')">${l}${so.k===k?`<span class="ar">${so.d>0?'▲':'▼'}</span>`:''}</th>`).join('')}<th class="nos" style="width:90px"></th></tr>`;
+  const row=({p,st,n,tm,delay})=>{const ac=p.id===UI.activeId;
+    return `<tr class="pr${ac?' act':''}" ondblclick="useProject('${esc(p.id)}')" title="ดับเบิลคลิกเพื่อเปิดโปรเจกต์">
+    <td><span class="sw" style="background:${p.color};display:block"></span></td>
+    <td><div class="pnm"><b title="${esc(p.name)}">${esc(p.name)}</b>${ac?'<span class="pill gray">เปิดอยู่</span>':''}</div></td>
+    <td class="num">${esc(p.code||'—')}</td>
+    <td><span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span></td>
+    <td><div class="mp"><div class="prog"><i style="width:${st.actual}%;background:${p.color}"></i></div><span class="num">${pct1(st.actual)}% <span class="muted">/ ${pct1(st.plan)}%</span></span></div></td>
+    <td class="num">${fmtD(p.startDate)}</td><td class="num">${fmtD(st.S.forecastFinish)}</td>
+    <td class="num" style="${delay>0?'color:var(--red);font-weight:600':''}">${delay>0?'+'+delay:delay<0?delay:'—'}</td>
+    <td class="num">${n}</td>
+    <td>${tm.length?avatars(tm.slice(0,4).map(x=>x.m.id),20)+` <span class="muted">${tm.length}</span>`:'<span class="muted">—</span>'}</td>
+    <td style="text-align:right"><button class="btn s p" onclick="useProject('${esc(p.id)}')">เปิด</button> <button class="btn s" onclick="openPMenu(event,'${esc(p.id)}')" title="คำสั่งเพิ่มเติม">⋯</button></td></tr>`;};
+  let body='';
+  Object.keys(STATUS).forEach(k=>{const g=R.filter(r=>(r.p.status||'active')===k);if(!g.length)return;
+    body+=`<tr class="grp" onclick="togPGrp('${k}')"><td colspan="${PCOLS.length+2}">${off[k]?'▸':'▾'} ${STATUS[k][0]} <span class="c">(${g.length})</span></td></tr>`+(off[k]?'':g.map(row).join(''));});
+  box.innerHTML=`<div class="plist"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
+function sortProj(k){const so=UI.pSort||{k:'name',d:1};UI.pSort=so.k===k?{k,d:-so.d}:{k,d:1};saveUI();drawProjList();}
+function togPGrp(k){UI.pGrpOff=UI.pGrpOff||{};UI.pGrpOff[k]=!UI.pGrpOff[k];saveUI();drawProjList();}
+function closePMenu(){const m=$('pMenu');if(m)m.remove();}
+function openPMenu(ev,id){ev.stopPropagation();closePMenu();const m=document.createElement('div');m.id='pMenu';m.className='pmenu';
+  m.innerHTML=`<button onclick="useProject('${id}')">เปิดโปรเจกต์</button><button onclick="closePMenu();openProjTeam('${id}')">👥 ทีมโครงการ</button><button onclick="closePMenu();openProject('${id}')">⚙ ตั้งค่า</button><hr>
+    <button onclick="closePMenu();dupProject('${id}')">ทำสำเนา</button><button onclick="closePMenu();exportProject('${id}')">↓ ส่งออก (.json)</button><hr><button class="d" onclick="closePMenu();delProject('${id}')">ลบโปรเจกต์</button>`;
+  document.body.appendChild(m);const r=ev.currentTarget.getBoundingClientRect();
+  m.style.top=Math.min(r.bottom+4,innerHeight-m.offsetHeight-8)+'px';m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';}
+document.addEventListener('click',e=>{const m=$('pMenu');if(m&&!m.contains(e.target))closePMenu();});
+window.addEventListener('hashchange',closePMenu);
 function localMigrateBanner(){if(Store.mode==='local')return '';const d=loadLocal();if(!d||!(d.projects||[]).length)return '';
   return `<div class="banner warn">พบข้อมูลเดิมในเบราว์เซอร์นี้ ${d.projects.length} โปรเจกต์ <button class="btn s" onclick="migrateLocal()">รวมขึ้นคลาวด์</button></div>`;}
 function migrateLocal(){const d=loadLocal();if(!d)return;mergeData(d);try{localStorage.removeItem(LKEY);}catch(e){}renderView();}
-function useProject(id){UI.activeId=id;saveUI();renderTop();location.hash='#schedule';}
+function useProject(id){UI.activeId=id;saveUI();closePMenu();if(location.hash==='#schedule')renderAll();else location.hash='#schedule';}
 let pdraft=null;
 function openProject(id){
   const p=id?DB.projects.find(x=>x.id===id):null;
@@ -2020,7 +2124,7 @@ async function gsCheckPending(){if(!GS.user||GS.user.role!=='admin')return;
   try{const j=await gsCall({action:'pendingCount'});GS.pending=j.count||0;renderUserChip();if(GS.pending)toast('มีคำขอสมัครใช้งานรออนุมัติ '+GS.pending+' รายการ — คลิกชื่อมุมขวาบน → จัดการผู้ใช้งาน');}catch(e){}}
 function gsHideLogin(){const el=$('loginOv');if(el)el.classList.add('hidden');}
 const ROLE_TH={admin:'ผู้ดูแลระบบ',editor:'แก้ไขได้',viewer:'ดูอย่างเดียว'};
-function renderUserChip(){let c=$('userChip');if(!c){c=document.createElement('button');c.id='userChip';c.onclick=openUserMenu;$('syncChip').after(c);}
+function renderUserChip(){let c=$('userChip');if(!c){c=document.createElement('button');c.id='userChip';c.onclick=openUserMenu;$('syncChip').after(c);c.title='บัญชีผู้ใช้ — เปลี่ยนรหัสผ่าน / ออกจากระบบ';}
   c.innerHTML=GS.user?`${avatar({name:GS.user.displayName||GS.user.username,color:'#2f6fed'},22)} <span>${esc(GS.user.displayName||GS.user.username)}</span>${GS.pending?`<span class="pill red" title="คำขอสมัครรออนุมัติ">${GS.pending}</span>`:''}`:'';}
 function openUserMenu(){const u=GS.user;if(!u)return;
   openModal(`<div class="mh">${esc(u.displayName||u.username)} <span class="pill blue" style="margin-left:8px">${ROLE_TH[u.role]||u.role}</span><button class="x" onclick="closeModal()">×</button></div>

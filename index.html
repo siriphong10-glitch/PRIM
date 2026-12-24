@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 #nav a.dis{color:var(--ink3);pointer-events:none}
 #nav .navsep{width:1px;background:var(--line2);margin:9px 8px;flex-shrink:0}
 #nav .navgrp{display:flex;align-items:center;font-size:11px;color:var(--ink3);padding:0 4px 0 2px;white-space:nowrap}
-@media(max-width:700px){.t1,.t2{padding:0 10px}.t1btn span{display:none}.t2{flex-wrap:wrap;padding-top:6px;padding-bottom:6px;gap:6px}#projHead{flex-basis:100%}#userChip span{display:none}}
+@media(max-width:700px){.t1,.t2{padding:0 10px}.t1btn span{display:none}.t2{flex-wrap:wrap;padding-top:6px;padding-bottom:6px;gap:6px}#projHead{flex-basis:100%}#userChip>span:not(.av):not(.pill){display:none}}
 /* หน้าโปรเจกต์ทั้งหมด — มุมมองรายการ */
 .vtog{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
 .vtog button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-weight:500;color:var(--ink2)}
@@ -242,12 +242,26 @@ canvas{display:block;width:100%}
 .lv-chips span{background:var(--gray-l);border-radius:4px;padding:2px 6px;font-size:11px;cursor:pointer}
 .lv-chips span:hover{background:var(--red-l);color:var(--red)}
 @media(max-width:700px){.brand small{display:none}.top-r label{display:none}}
+body.no-full .need-full,body.no-plan .need-plan,body.no-lead .need-lead,body.no-gs .gs-only{display:none!important}
+body.no-plan .addsub{display:none}
+/* งานของฉัน */
+.my{max-width:1080px;margin:0 auto}
+.my .hd{display:flex;align-items:flex-end;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}.my .hd h2{font-size:19px;font-weight:600}
+.my-sec{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin:18px 0 8px}
+.mt{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-bottom:8px}
+.mt .bd{flex:1;min-width:0}.mt .nm{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.mt .meta{font-size:12px;color:var(--ink2);margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 10px}
+.mt .pr{width:120px;font-size:12px}.mt .pr .mono{display:block;text-align:right;margin-bottom:3px}
+.mt .ac{display:flex;gap:6px}
+.sugg{border:1px dashed var(--blue);background:var(--blue-l);color:var(--blue);border-radius:14px;padding:2px 9px;font-size:11.5px;cursor:pointer;margin-top:4px}
+.plog{font-size:12px;border-top:1px solid var(--line);padding:6px 0}
+@media(max-width:700px){.mt{flex-wrap:wrap}.mt .bd{flex-basis:100%}.mt .pr{flex:1}.my .btn{min-height:38px}#mdl{max-width:100%}}
 </style>
 </head>
 <body>
 <div id="top">
   <div class="t1">
-    <div class="brand" title="Project &amp; Resource Integrated Management">PRIM<small class="tag">Project &amp; Resource Integrated Management</small><small>rev 26.11.26b</small></div>
+    <div class="brand" title="Project &amp; Resource Integrated Management">PRIM<small class="tag">Project &amp; Resource Integrated Management</small><small>rev 24.12.26</small></div>
     <a class="t1btn" id="projBtn" href="#projects" title="รายชื่อโปรเจกต์ทั้งหมด — เลือกเปิด สร้าง นำเข้า/ส่งออก">▦ <span>โปรเจกต์ทั้งหมด</span></a>
     <div class="t1r">
       <span id="syncChip" class="loc" title="กำลังโหลด…" aria-label="กำลังโหลด…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg><i></i></span>
@@ -261,18 +275,22 @@ canvas{display:block;width:100%}
     </div>
   </div>
   <nav id="nav">
-    <a href="#dashboard" data-v="dashboard">ภาพรวม</a>
+    <a href="#my" data-v="my" class="gs-only">งานของฉัน</a>
+    <a href="#dashboard" data-v="dashboard" class="need-full">ภาพรวม</a>
     <a href="#schedule" data-v="schedule" class="pj">แผนงาน</a>
-    <a data-act="team" class="pj" onclick="openProjTeam()" title="เลือกคนจากบุคลากรส่วนกลางเข้าทีมโครงการ">ทีมโครงการ</a>
+    <a data-act="team" class="pj need-plan" onclick="openProjTeam()" title="เลือกคนจากบุคลากรส่วนกลางเข้าทีมโครงการ">ทีมโครงการ</a>
     <a data-act="export" class="pj" onclick="openExport()" title="ส่งออก Excel / MS Project / รายงาน PDF">ส่งออก / รายงาน</a>
-    <a data-act="settings" class="pj" onclick="if(proj())openProject(proj().id)" title="ชื่อ รหัส สี วันทำงาน วันหยุด">ตั้งค่าโปรเจกต์</a>
-    <span class="navsep"></span><span class="navgrp">ส่วนกลาง</span>
-    <a href="#availability" data-v="availability">ความว่างของทีม</a>
-    <a href="#team" data-v="team">บุคลากร</a>
+    <a data-act="settings" class="pj need-plan" onclick="if(proj())openProject(proj().id)" title="ชื่อ รหัส สี วันทำงาน วันหยุด">ตั้งค่าโปรเจกต์</a>
+    <span class="navsep need-lead"></span><span class="navgrp need-lead">ส่วนกลาง</span>
+    <a href="#availability" data-v="availability" class="need-lead">ความว่างของทีม</a>
+    <a href="#team" data-v="team" class="need-full">บุคลากร</a>
   </nav>
 </div>
 
 <div id="main">
+  <!-- MY WORK -->
+  <section class="view" id="v-my"></section>
+
   <!-- DASHBOARD -->
   <section class="view" id="v-dashboard"></section>
 
@@ -280,11 +298,11 @@ canvas{display:block;width:100%}
   <section class="view" id="v-schedule">
     <div class="bar">
       <h2 id="schTitle">แผนงาน</h2>
-      <button class="btn p" onclick="openSummary()">＋ หัวข้องานใหญ่</button>
-      <button class="btn p" onclick="openTask()">＋ งานย่อย</button>
-      <button class="btn" onclick="openProgress()">⟳ อัปเดตความก้าวหน้า</button>
-      <button class="btn" onclick="openProjTeam()">👥 ทีมโครงการ</button>
-      <button class="btn" onclick="openCalendar()" title="ตรวจรายการแล้วลงนัดในปฏิทิน Google">📅 ลงปฏิทิน</button>
+      <button class="btn p need-plan" onclick="openSummary()">＋ หัวข้องานใหญ่</button>
+      <button class="btn p need-plan" onclick="openTask()">＋ งานย่อย</button>
+      <button class="btn need-plan" onclick="openProgress()">⟳ อัปเดตความก้าวหน้า</button>
+      <button class="btn need-plan" onclick="openProjTeam()">👥 ทีมโครงการ</button>
+      <button class="btn need-plan" onclick="openCalendar()" title="ตรวจรายการแล้วลงนัดในปฏิทิน Google">📅 ลงปฏิทิน</button>
       <button class="btn" onclick="collapseAll(true)" title="ย่อทุกหัวข้อ">⊟</button><button class="btn" onclick="collapseAll(false)" title="ขยายทุกหัวข้อ">⊞</button>
       <button class="btn g" onclick="openExport()">↓ ส่งออกแผนงาน</button>
       <span class="sp"></span>
@@ -448,11 +466,12 @@ async function flush(path){
     else await Store.db.doc(path).set(JSON.parse(JSON.stringify(data)));
   }catch(e){
     const code=e&&e.code;
-    if(code==='invalid_argument'){Store.readonly=true;toast('บันทึกไม่ได้: บัญชีนี้มีสิทธิ์อ่านอย่างเดียว');}
+    if(code==='forbidden'){toast('ไม่มีสิทธิ์บันทึกรายการนี้ — โหลดข้อมูลล่าสุดกลับมาแล้ว');GS.scope='';GS.last=0;setTimeout(gsPull,50);}
+    else if(code==='invalid_argument'){Store.readonly=true;toast('บันทึกไม่ได้: บัญชีนี้มีสิทธิ์อ่านอย่างเดียว');}
     else if(code==='quota_exceeded'){toast('พื้นที่จัดเก็บเต็ม — กรุณาลบโปรเจกต์ที่ไม่ใช้');}
     else if(code==='not_logged_in'){Store.pending.set(path,g);gsShowLogin('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง — การแก้ไขล่าสุดจะบันทึกหลังเข้าสู่ระบบ');}
     else if(code==='unavailable'&&!Store.pending.has(path)){Store.pending.set(path,g);setTimeout(()=>flush(path),1500+Math.random()*1500);}
-    else toast('บันทึกไม่สำเร็จ ('+(code||'error')+')');
+    else toast('บันทึกไม่สำเร็จ ('+(e&&e.message||code||'error')+')');
   }finally{
     Store.writing.delete(path);
     if(Store.pending.has(path)&&!Store.timers.get(path+'#r')){flush(path);}
@@ -461,12 +480,14 @@ async function flush(path){
   }
 }
 function persistProject(p){
+  if(!canPlan(p)){toast('คุณไม่มีสิทธิ์แก้แผนของโครงการนี้');return;}
   p.updatedAt=Date.now();
   if(Store.mode==='db'||Store.mode==='gs'){if(Store.readonly)return;const id=p.id;queueWrite('projects/'+id,()=>{const x=DB.projects.find(q=>q.id===id);return x||null;});}
   else saveLocal();
   setSync();
 }
 function persistTeam(){
+  if(!isFull())return;
   if(Store.mode==='db'||Store.mode==='gs'){if(Store.readonly)return;queueWrite('team/main',()=>({members:DB.members,updatedAt:Date.now()}));}
   else saveLocal();
 }
@@ -481,13 +502,14 @@ function sanitizeProject(p){
     holidays:Array.isArray(p.holidays)?p.holidays.filter(isDate):[],
     tasks:Array.isArray(p.tasks)?p.tasks:[],progressLog:Array.isArray(p.progressLog)?p.progressLog:[],
     nextTask:+p.nextTask||1,createdAt:+p.createdAt||Date.now(),updatedAt:+p.updatedAt||Date.now(),owner:p.owner||'',
-    status:['planning','active','onhold','closed'].includes(p.status)?p.status:'active',team:Array.isArray(p.team)?p.team.filter(x=>x&&x.id).map(x=>({id:String(x.id),role:String(x.role||'')})):null};
+    status:['planning','active','onhold','closed'].includes(p.status)?p.status:'active',team:Array.isArray(p.team)?p.team.filter(x=>x&&x.id).map(x=>Object.assign({id:String(x.id),role:String(x.role||'')},x.lead===true?{lead:true}:{})):null};
+  if(p.shadow)q.shadow=true;
   q.tasks=q.tasks.filter(t=>t&&typeof t==='object').map(t=>({id:+t.id,abbr:String(t.abbr||''),type:t.type==='summary'?'summary':'task',parent:t.parent==null||t.parent===''?null:+t.parent,name:String(t.name||''),wbs:String(t.wbs||''),dur:Math.max(0,+t.dur||0),
     plannedStart:isDate(t.plannedStart)?t.plannedStart:'',actualStart:isDate(t.actualStart)?t.actualStart:'',actualFinish:isDate(t.actualFinish)?t.actualFinish:'',
     pct:Math.min(100,Math.max(0,+t.pct||0)),weight:t.weight===''||t.weight==null?'':+t.weight,note:String(t.note||''),
     preds:Array.isArray(t.preds)?t.preds.map(r=>({id:+r.id,type:['FS','SS','FF','SF'].includes(r.type)?r.type:'FS',lag:+r.lag||0})):[],
     assignees:Array.isArray(t.assignees)?t.assignees.map(String):[],daily:t.daily&&typeof t.daily==='object'?t.daily:{},
-    slots:Array.isArray(t.slots)?t.slots.filter(k=>SLOT_KEYS.includes(k)):['AM','PM'],pslots:t.pslots&&typeof t.pslots==='object'?t.pslots:{},dp:sanDP(t.dp)}));
+    slots:Array.isArray(t.slots)?t.slots.filter(k=>SLOT_KEYS.includes(k)):['AM','PM'],pslots:t.pslots&&typeof t.pslots==='object'?t.pslots:{},dp:sanDP(t.dp),plog:Array.isArray(t.plog)&&t.plog.length?t.plog:undefined}));
   q.nextTask=Math.max(q.nextTask,...q.tasks.map(t=>t.id+1),1);
   if(!q.team){const ids=new Set();q.tasks.forEach(t=>{(t.assignees||[]).forEach(i=>ids.add(i));Object.values(t.daily||{}).forEach(a=>Array.isArray(a)&&a.forEach(i=>ids.add(i)));});q.team=[...ids].map(id=>({id,role:''}));}
   const sumIds=new Set(q.tasks.filter(isSum).map(t=>t.id));
@@ -536,7 +558,7 @@ async function initStore(){
 }
 function afterLoad(){
   if(!DB.projects.some(p=>p.id===UI.activeId))UI.activeId=DB.projects[0]?DB.projects[0].id:null;
-  renderAll();
+  route();renderAll();
 }
 
 /* ═══════════════ CALENDAR (working days per project) ═══════════════ */
@@ -696,8 +718,10 @@ function buildLoad(projects,from,to){
 }
 
 /* ═══════════════ ROUTING / RENDER ═══════════════ */
-const VIEWS=['dashboard','schedule','availability','team','projects'];
-function route(){const h=(location.hash||'').slice(1);UI.view=VIEWS.includes(h)?h:'dashboard';
+const VIEWS=['my','dashboard','schedule','availability','team','projects'];
+function viewOK(v){if(v==='my')return Store.mode==='gs';if(v==='dashboard'||v==='team')return isFull();if(v==='availability')return isFull()||DB.projects.some(canPlan);return true;}
+const homeView=()=>Store.mode==='gs'&&(!isFull())?'my':'dashboard';
+function route(){const h=(location.hash||'').slice(1);UI.view=VIEWS.includes(h)&&(!Store.loaded||viewOK(h))?h:homeView();applyPerm();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',!!a.dataset.v&&a.dataset.v===UI.view));
   $('projBtn').classList.toggle('on',UI.view==='projects');
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+UI.view));
@@ -706,19 +730,21 @@ window.addEventListener('hashchange',route);
 function renderTop(){
   const p=proj(),h=$('projHead');
   h.innerHTML=p?`<span class="dot" style="background:${p.color}"></span><span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>${p.code?`<span class="cd">${esc(p.code)}</span>`:''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>`
-    :`<span class="none">${DB.projects.length?'ยังไม่ได้เลือกโปรเจกต์ — ':'ยังไม่มีโปรเจกต์ — '}<a href="#projects">${DB.projects.length?'เลือกจากโปรเจกต์ทั้งหมด':'สร้างโปรเจกต์'}</a></span>`;
+    :`<span class="none">${DB.projects.length?'ยังไม่ได้เลือกโปรเจกต์ — ':'ยังไม่มีโปรเจกต์'+(isFull()?' — ':'')}<a href="#projects">${DB.projects.length?'เลือกจากโปรเจกต์ทั้งหมด':isFull()?'สร้างโปรเจกต์':''}</a></span>`;
   document.querySelectorAll('#nav a.pj').forEach(a=>a.classList.toggle('dis',!p));
-  $('ddInp').value=DD();$('ddInp').disabled=!p;renderDDChip();
+  $('ddInp').value=DD();$('ddInp').disabled=!p;renderDDChip();applyPerm();
 }
 function renderAll(){if(!Store.loaded)return;if(!DB.projects.some(p=>p.id===UI.activeId))UI.activeId=DB.projects[0]?DB.projects[0].id:null;renderTop();renderView();setSync();}
 function renderView(){
   if(!Store.loaded)return;
   renderTop();
-  ({dashboard:renderDash,schedule:renderGantt,availability:renderAv,team:renderTeam,projects:renderProjects})[UI.view]();
+  if(!viewOK(UI.view)){route();return;}
+  ({my:renderMy,dashboard:renderDash,schedule:renderGantt,availability:renderAv,team:renderTeam,projects:renderProjects})[UI.view]();
 }
 $('ddInp').onchange=e=>setDD(e.target.value);
 
 function noProject(el){
+  if(!isFull()){el.innerHTML='<div class="card empty">'+(meM()?'ยังไม่มีโครงการที่คุณอยู่ในทีม — เมื่อผู้จัดการเพิ่มชื่อคุณเข้าทีม โครงการจะแสดงที่นี่':LINK_WAIT)+'</div>';return;}
   el.innerHTML=`<div class="card empty"><div style="font-size:16px;font-weight:600;margin-bottom:6px">ยังไม่มีโปรเจกต์</div>
   <div style="margin-bottom:14px">เริ่มสร้างโปรเจกต์ใหม่ หรือโหลดข้อมูลตัวอย่างเพื่อทดลองใช้งาน (2 โปรเจกต์ที่ใช้ทีมร่วมกัน)</div>
   <button class="btn p" onclick="openProject()">＋ สร้างโปรเจกต์</button> <button class="btn" onclick="loadDemo()">โหลดข้อมูลตัวอย่าง</button>
@@ -828,7 +854,7 @@ function renderGantt(){
     return `<div class="lrow${sm?' sum':''}${UI.selTask===t.id?' sel':''}" onclick="${sm?'openSummary':'openTask'}(${t.id})" title="${esc(t.name)}">
     <div class="num muted" style="text-align:left">${num}</div><div class="nm" style="padding-left:${ind}px">${nm}${sm?`<span class="addsub" title="เพิ่มงานย่อยในหัวข้อนี้" onclick="event.stopPropagation();openTask(null,${t.id})">＋</span>`:''}</div>
     <div class="num">${i.ps?(sm?i.dur:t.dur):sm?'—':t.dur}</div><div class="num">${i.s?fmtS(i.s):'—'}</div><div class="num">${i.f?fmtS(i.f):'—'}</div>
-    <div class="num">${sm?(i.empty?'—':Math.round(i.pct)):tp(t)}</div><div ${sm?'':`class="asg" onclick="event.stopPropagation();openAssign(${t.id})" title="คลิกเพื่อมอบหมายผู้รับผิดชอบ"`}>${sm?'':(t.assignees.length?avatars(t.assignees,18):'<span class="muted" style="font-size:11px">＋ มอบหมาย</span>')}</div><div class="num ${i.tf<0?'c-red':''}">${sm||i.tf==null?'—':i.tf}</div></div>`;}).join('');
+    <div class="num">${sm?(i.empty?'—':Math.round(i.pct)):tp(t)}</div><div ${sm?'':`class="asg" onclick="event.stopPropagation();openAssign(${t.id})" title="คลิกเพื่อมอบหมายผู้รับผิดชอบ"`}>${sm?'':(t.assignees.length?avatars(t.assignees,18):canPlan(p)?'<span class="muted" style="font-size:11px">＋ มอบหมาย</span>':'<span class="muted">—</span>')}</div><div class="num ${i.tf<0?'c-red':''}">${sm||i.tf==null?'—':i.tf}</div></div>`;}).join('');
   grid.style.gridTemplateColumns=LEFTW+'px '+W+'px';
   grid.innerHTML=`<div class="g-corner" style="height:52px"><div class="lhead"><div>#</div><div>ชื่องาน</div><div class="num">วัน</div><div class="num">เริ่ม</div><div class="num">เสร็จ</div><div class="num">%</div><div>ผู้รับผิดชอบ</div><div class="num">TF</div></div></div>
     <div class="g-head" style="position:sticky;height:52px"><div style="position:relative;width:${W}px;height:52px">${mon}${day}</div></div>
@@ -850,12 +876,13 @@ function askConfirm(msg,okText,cb){
 }
 
 /* ═══════════════ TASK MODAL (งานย่อย + ผู้รับผิดชอบรายวัน) ═══════════════ */
-let draft=null,draftIsNew=false;
+let draft=null,draftIsNew=false,draftBase=null;
 function lastSummaryId(p){const s=p.tasks.filter(isSum);return s.length?s[s.length-1].id:null;}
 function openTask(id,parentId){
   const p=proj();if(!p){toast('กรุณาสร้างโปรเจกต์ก่อน');return;}
   const t=id!=null?p.tasks.find(x=>x.id===id):null;
-  if(t&&isSum(t)){openSummary(id);return;}
+  if(!canPlan(p)){if(t&&!isSum(t))openTaskView(p.id,t.id);return;}
+  if(t&&isSum(t)){openSummary(id);return;}draftBase=t?clone(t):null;
   draftIsNew=!t;UI.selTask=t?t.id:null;
   const par=parentId!==undefined?parentId:(UI.lastParent!==undefined&&p.tasks.some(x=>x.id===UI.lastParent&&isSum(x))?UI.lastParent:lastSummaryId(p));
   draft=t?clone(t):{id:p.nextTask,type:'task',parent:par??null,name:'',wbs:'',dur:5,plannedStart:'',actualStart:'',actualFinish:'',pct:0,weight:'',note:'',preds:[],assignees:[],daily:{},slots:['AM','PM'],pslots:{}};
@@ -988,7 +1015,7 @@ function saveTask(again){
   const par=draft.parent;
   [...draft.assignees,...Object.values(draft.daily||{}).flat()].forEach(id=>ensureInTeam(p,id));
   if(draftIsNew){p.tasks.push(draft);p.nextTask=draft.id+1;normalizeOrder(p);}
-  else{const k=p.tasks.findIndex(x=>x.id===draft.id);const oldPar=p.tasks[k].parent;draft.parent=oldPar;p.tasks[k]=draft;if((oldPar??null)!==(par??null))setParent(p,draft.id,par);}
+  else{const k=p.tasks.findIndex(x=>x.id===draft.id);const oldPar=p.tasks[k].parent;draft.parent=oldPar;const cur=p.tasks[k];if(draftBase&&!eqJ(cur,draftBase))draft=mergeTask(Object.assign({},draftBase,{parent:oldPar}),draft,cur);p.tasks[k]=draft;if((oldPar??null)!==(par??null))setParent(p,draft.id,par);}
   UI.lastParent=par;
   const R=computeCPM(p);
   persistProject(p);closeModal();renderView();
@@ -1006,7 +1033,7 @@ function moveTask(id,dir){const p=proj();captureDraft();const keep=clone(draft);
 /* ═══════════════ SUMMARY (หัวข้องานใหญ่) MODAL ═══════════════ */
 let sdraft=null;
 function openSummary(id){
-  const p=proj();if(!p){toast('กรุณาสร้างโปรเจกต์ก่อน');return;}
+  const p=proj();if(!p){toast('กรุณาสร้างโปรเจกต์ก่อน');return;}if(!canPlan(p)){if(id!=null)toggleCollapse(id);return;}
   const t=id!=null?p.tasks.find(x=>x.id===id):null;
   sdraft=t?clone(t):{id:p.nextTask,type:'summary',parent:null,name:'',wbs:'',dur:0,plannedStart:'',actualStart:'',actualFinish:'',pct:0,weight:'',note:'',preds:[],assignees:[],daily:{}};
   sdraft._new=!t;UI.selTask=t?t.id:null;
@@ -1050,7 +1077,7 @@ function deleteSummary(id){
 
 /* ═══════════════ QUICK ASSIGN ═══════════════ */
 function openAssign(id){
-  const p=proj();const t=p.tasks.find(x=>x.id===id);if(!t||isSum(t))return;
+  const p=proj();const t=p.tasks.find(x=>x.id===id);if(!t||isSum(t))return;if(!canPlan(p)){openTaskView(p.id,id);return;}
   const sel=new Set(t.assignees);
   const draw=()=>{const tm=projTeam(p).map(x=>x.m);[...sel].forEach(id=>{if(!tm.some(m=>m.id===id)){const m=memberById(id);if(m)tm.push(m);}});$('qaList').innerHTML=tm.map(m=>`<span class="chk${sel.has(m.id)?' on':''}" data-m="${esc(m.id)}"><span class="dot" style="background:${m.color}"></span>${esc(m.name)}<span class="muted" style="font-size:11px">${esc(m.role||'')}</span></span>`).join('')||'<span class="muted">ยังไม่มีทีมงาน</span>';
     $('qaList').querySelectorAll('.chk').forEach(el=>el.onclick=()=>{const m=el.dataset.m;sel.has(m)?sel.delete(m):sel.add(m);draw();});};
@@ -1063,7 +1090,7 @@ function openAssign(id){
 
 /* ═══════════════ PROGRESS UPDATE ═══════════════ */
 function openProgress(){
-  const p=proj();if(!p||!leaves(p).length){toast('ยังไม่มีงานย่อย');return;}
+  const p=proj();if(!p||!leaves(p).length){toast('ยังไม่มีงานย่อย');return;}if(!planOK(p))return;
   const S=sched(p),dd=DD();
   openModal(`<div class="mh">อัปเดตความก้าวหน้า ณ ${fmtDw(dd)}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb"><div class="banner info">กรอก <b>% วันนี้</b> (ที่ทำได้ในวันที่ ${fmtD(dd)}) หรือแก้ <b>% สะสม</b> ก็ได้ — ระบบคิดส่วนต่างลงวันนี้ให้เอง · ยังไม่มีวันเริ่มจริงระบบใส่ให้ · ครบ 100% ใส่วันเสร็จจริงให้</div>
@@ -1085,7 +1112,7 @@ function pgLink(inp){const tr=inp.closest('tr'),b=+tr.dataset.before||0,td=tr.qu
 function saveProgress(){
   const p=proj(),dd=DD(),S=sched(p);
   document.querySelectorAll('#mdl tr[data-row]').forEach(tr=>{const t=p.tasks.find(x=>x.id===+tr.dataset.row);if(!t)return;const g=k=>tr.querySelector(`[data-k=${k}]`).value;
-    t.actualStart=g('actualStart');t.actualFinish=g('actualFinish');
+    ['actualStart','actualFinish'].forEach(k=>{const el=tr.querySelector(`[data-k=${k}]`);if(el.value!==el.defaultValue)t[k]=el.value;});
     if(tr.dataset.dirty){const b=+tr.dataset.before||0;let v=g('today')===''?0:Math.max(0,+g('today')||0);if(b+v>100)v=Math.max(0,100-b);
       if(!hasDP(t))t.dp=dpEstimate(p,t,dd);t.dp=Object.assign({},t.dp);
       if(v>0||t.dp[dd]!=null)t.dp[dd]=Math.round(v*100)/100;
@@ -1103,6 +1130,7 @@ function saveProgress(){
 function avProjects(){if(!Array.isArray(UI.avSel))return DB.projects.filter(p=>p.status!=='closed');return DB.projects.filter(p=>UI.avSel.includes(p.id));}
 function avAll(on){UI.avSel=on?null:[];saveUI();renderAv();}
 function toggleAvProj(id){let s=avProjects().map(p=>p.id);const k=s.indexOf(id);k>=0?s.splice(k,1):s.push(id);UI.avSel=s;saveUI();renderAv();}
+const avAllP=()=>[...avProjects(),...SHADOW];
 function shiftAv(n){$('avFrom').value=addDays($('avFrom').value,n);$('avTo').value=addDays($('avTo').value,n);renderAv();}
 $('avFrom').onchange=$('avTo').onchange=()=>renderAv();
 $('hideSunChk').onclick=e=>{e.preventDefault();UI.hideSun=!UI.hideSun;saveUI();renderAv();};
@@ -1113,8 +1141,8 @@ function renderAv(){
   const avOn=new Set(avProjects().map(p=>p.id));$('avProjList').innerHTML=DB.projects.map(p=>{const on=avOn.has(p.id);return `<span class="chk${on?' on':''}" onclick="toggleAvProj('${esc(p.id)}')" title="${esc(p.name)} · ${STATUS[p.status||'active'][0]}"><span class="dot" style="background:${p.color}"></span>${esc(p.code||p.name)}${p.status==='closed'?' <span class="muted" style="font-size:10px">(ปิดแล้ว)</span>':''}</span>`;}).join('')||'<span class="muted">ยังไม่มีโปรเจกต์</span>';
   if(!$('ffFrom').value){$('ffFrom').value=todayStr();$('ffTo').value=addDays(todayStr(),6);}
   const dates=avDates(),host=$('avGrid');
-  if(!DB.members.length){host.innerHTML='<div class="empty">ยังไม่มีทีมงาน — เพิ่มรายชื่อที่แท็บ "ทีมงาน" แล้วมอบหมายงานในแผนงาน</div>';$('avSummary').innerHTML='';return;}
-  const L=buildLoad(avProjects(),dates[0],dates[dates.length-1]);const td=todayStr();
+  if(!DB.members.length){host.innerHTML='<div class="empty">ยังไม่มีบุคลากร — เพิ่มรายชื่อที่แท็บ "บุคลากร" แล้วมอบหมายงานในแผนงาน</div>';$('avSummary').innerHTML='';return;}
+  const L=buildLoad(avAllP(),dates[0],dates[dates.length-1]);const td=todayStr();
   // month header
   let mh='',i=0;while(i<dates.length){const m=dates[i].slice(0,7);let n=0;while(i+n<dates.length&&dates[i+n].slice(0,7)===m)n++;const dt=pd(dates[i]);mh+=`<th colspan="${n}" style="text-align:left;padding-left:6px">${TH_MF[dt.getMonth()]} ${dt.getFullYear()+543}</th>`;i+=n;}
   const dh=dates.map(d=>{const dt=pd(d),we=dt.getDay()===0||dt.getDay()===6;return `<th class="${we?'wkend':''}${d===td?' today':''}">${dt.getDate()}<br><span style="font-size:9px">${TH_D[dt.getDay()]}</span></th>`;}).join('');
@@ -1136,23 +1164,23 @@ function renderAv(){
 }
 function openCell(mid,d){
   const m=memberById(mid);if(!m)return;
-  const items=((buildLoad(avProjects(),d,d)[mid]||{})[d])||[];
+  const items=((buildLoad(avAllP(),d,d)[mid]||{})[d])||[];
   const leave=(m.leaves||[]).includes(d);
   // candidate tasks active this day (selected projects) where m not assigned
   const cands=[];avProjects().forEach(p=>{const S=sched(p);leaves(p).forEach(t=>{const i=S.info[t.id];if(!i||i.cyc||i.dur===0)return;
-    if(i.s<=d&&i.f>=d&&isWorkDay(p,d)&&!assigneesOn(t,d).includes(mid)&&tp(t)<100)cands.push({p,t});});});
+    if(canPlan(p)&&i.s<=d&&i.f>=d&&isWorkDay(p,d)&&!assigneesOn(t,d).includes(mid)&&tp(t)<100)cands.push({p,t});});});
   $('drTitle').innerHTML=`${avatar(m)} ${esc(m.name)} · ${fmtDw(d)}`;
   $('drBody').innerHTML=`
     ${leave?'<div class="banner warn">วันนี้บันทึกเป็นวันลา</div>':''}
     <div class="sec">งานในวันนี้ (${items.length})</div>
     ${items.length?items.map(x=>`<div class="titem"><span class="pc" style="background:${x.p.color}"></span><div style="flex:1"><div style="font-weight:500">${esc(x.t.name)}</div><div class="muted" style="font-size:11px">${esc(x.p.code||x.p.name)} · ${slotRange(x.slots)}</div></div>
-      <button class="btn s" onclick="cellUnassign('${esc(x.p.id)}',${x.t.id},'${esc(mid)}','${d}')">ถอดออกวันนี้</button></div>`).join(''):'<div class="c-green" style="margin-bottom:8px">✓ ว่างทั้งวัน</div>'}
+      ${!x.p.shadow&&canPlan(x.p)?`<button class="btn s" onclick="cellUnassign('${esc(x.p.id)}',${x.t.id},'${esc(mid)}','${d}')">ถอดออกวันนี้</button>`:''}</div>`).join(''):'<div class="c-green" style="margin-bottom:8px">✓ ว่างทั้งวัน</div>'}
     <div class="sec">มอบหมายงานเพิ่มในวันนี้</div>
     ${cands.length?`<select class="sel" id="cellCand" style="width:100%;margin-bottom:6px">${cands.map((x,k)=>`<option value="${k}">${esc((x.p.code||x.p.name)+' · '+x.t.name)}</option>`).join('')}</select>
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn p" onclick="cellAssign('${esc(mid)}','${d}',false)">มอบหมายวันนี้</button><button class="btn" onclick="cellAssign('${esc(mid)}','${d}',true)">มอบหมายทั้งงาน (ผู้รับผิดชอบหลัก)</button></div>`
       :'<div class="muted">ไม่มีงานที่กำลังดำเนินการในวันนี้ (ในโปรเจกต์ที่เลือก)</div>'}
-    <div class="sec">วันลา</div>
-    <button class="btn ${leave?'':'d'}" onclick="toggleLeave('${esc(mid)}','${d}')">${leave?'ยกเลิกวันลา':'บันทึกเป็นวันลา'}</button>`;
+    <div class="sec need-full">วันลา</div>
+    <button class="btn need-full ${leave?'':'d'}" onclick="toggleLeave('${esc(mid)}','${d}')">${leave?'ยกเลิกวันลา':'บันทึกเป็นวันลา'}</button>`;
   $('drawer')._cands=cands;$('drawer').classList.add('open');
 }
 function closeDrawer(){$('drawer').classList.remove('open');}
@@ -1163,17 +1191,17 @@ function cellAssign(mid,d,whole){const c=$('drawer')._cands[+$('cellCand').value
   if(whole){if(!t.assignees.includes(mid))t.assignees.push(mid);Object.keys(t.daily||{}).forEach(k=>{if(k>=d&&!t.daily[k].includes(mid))t.daily[k].push(mid);});}
   else setDayAssign(p,t,d,[...assigneesOn(t,d),mid]);
   persistProject(p);renderAv();openCell(mid,d);toast('มอบหมายแล้ว');}
-function toggleLeave(mid,d){const m=memberById(mid);m.leaves=m.leaves||[];const k=m.leaves.indexOf(d);k>=0?m.leaves.splice(k,1):m.leaves.push(d);m.leaves.sort();persistTeam();renderAv();openCell(mid,d);}
+function toggleLeave(mid,d){if(!fullOK())return;const m=memberById(mid);m.leaves=m.leaves||[];const k=m.leaves.indexOf(d);k>=0?m.leaves.splice(k,1):m.leaves.push(d);m.leaves.sort();persistTeam();renderAv();openCell(mid,d);}
 function findFree(){
   const a=$('ffFrom').value,b=$('ffTo').value;if(!a||!b||a>b){toast('ช่วงวันที่ไม่ถูกต้อง');return;}
-  const ds=dateRange(a,b).filter(d=>pd(d).getDay()!==0);const L=buildLoad(avProjects(),a,b);
+  const ds=dateRange(a,b).filter(d=>pd(d).getDay()!==0);const L=buildLoad(avAllP(),a,b);
   const res=DB.members.map(m=>{const fr=ds.filter(d=>!(m.leaves||[]).includes(d)&&!((L[m.id]||{})[d]||[]).length);return {m,fr};}).sort((x,y)=>y.fr.length-x.fr.length);
   $('ffOut').innerHTML=`<div class="muted" style="margin-bottom:6px">${fmtD(a)} – ${fmtD(b)} · ${ds.length} วัน (ไม่นับวันอาทิตย์)</div>`+res.map(({m,fr})=>`<div class="mrow">${avatar(m)}<div style="flex:1"><b>${esc(m.name)}</b> <span class="muted">${esc(m.role||'')}</span>
     <div class="muted" style="font-size:11px">${fr.length===ds.length?'ว่างทุกวัน':fr.length?'ว่าง: '+fr.map(fmtD).join(', '):'ไม่ว่างเลย'}</div></div>
     <span class="pill ${fr.length===ds.length?'green':fr.length?'amber':'red'}">${fr.length}/${ds.length}</span></div>`).join('');
 }
 function exportAvCSV(){
-  const dates=avDates();const L=buildLoad(avProjects(),dates[0],dates[dates.length-1]);
+  const dates=avDates();const L=buildLoad(avAllP(),dates[0],dates[dates.length-1]);
   const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
   let csv='﻿'+['ทีมงาน','ตำแหน่ง',...dates].map(q).join(',')+'\n';
   DB.members.forEach(m=>{csv+=[m.name,m.role||'',...dates.map(d=>(m.leaves||[]).includes(d)?'ลา':(((L[m.id]||{})[d])||[]).map(x=>(x.p.code||x.p.name)+':'+x.t.name).join(' | ')||'ว่าง')].map(q).join(',')+'\n';});
@@ -1208,16 +1236,16 @@ function renderTeam(){
   </div>
   ${list.length?`<div class="card"><table class="t"><thead><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>แผนก</th><th>ติดต่อ</th><th>สังกัดโครงการ</th><th style="width:170px">ใช้กำลังคน 4 สัปดาห์</th><th>วันลาที่จะถึง</th><th></th></tr></thead><tbody>
   ${list.map(m=>{const on=isActiveM(m);const u=on?U.get(m.id):null;const lv=(m.leaves||[]).filter(d=>d>=td).slice(0,4);const ps=memberProjects(m.id);
-    return `<tr style="${on?'':'opacity:.5'}"><td>${avatar(m)} <b>${esc(m.name)}</b>${m.abbr?` <span class="pill gray mono">${esc(m.abbr)}</span>`:''}${on?'':' <span class="pill gray">ไม่ปฏิบัติงาน</span>'}</td><td>${esc(m.role||'—')}</td><td>${esc(m.dept||'—')}</td>
+    return `<tr style="${on?'':'opacity:.5'}"><td>${avatar(m)} <b>${esc(m.name)}</b>${m.abbr?` <span class="pill gray mono">${esc(m.abbr)}</span>`:''}${on?'':' <span class="pill gray">ไม่ปฏิบัติงาน</span>'}${linkBadge(m)}</td><td>${esc(m.role||'—')}</td><td>${esc(m.dept||'—')}</td>
     <td style="font-size:12px">${esc(m.phone||'')}${m.phone&&m.email?'<br>':''}${esc(m.email||'')}${!m.phone&&!m.email?'<span class="muted">—</span>':''}</td>
     <td>${ps.length?ps.map(p=>`<span class="pill" style="background:${p.color}22;color:${p.color};margin:1px" title="${esc(p.name)}${projRole(p,m.id)?' · '+esc(projRole(p,m.id)):''}">${esc(p.code||p.name)}</span>`).join(''):'<span class="muted">—</span>'}</td>
     <td>${u?`<div style="display:flex;align-items:center;gap:6px"><div class="prog" style="flex:1"><i style="width:${u.pct}%;background:${u.pct>90?'var(--red)':u.pct>70?'var(--amber)':'var(--blue)'}"></i></div><span class="mono" style="font-size:11px;width:34px;text-align:right">${Math.round(u.pct)}%</span></div>${u.over?`<div class="c-red" style="font-size:11px">งานซ้อน ${u.over} วัน</div>`:''}`:'—'}</td>
     <td style="font-size:12px">${lv.length?lv.map(fmtD).join(', '):'<span class="muted">—</span>'}</td>
-    <td style="text-align:right"><button class="btn s" onclick="openMember('${esc(m.id)}')">แก้ไข</button></td></tr>`;}).join('')}
+    <td style="text-align:right;white-space:nowrap">${isAdmin()?`<button class="btn s" onclick="openLink('${esc(m.id)}')" title="เชื่อมหรือยกเลิกการเชื่อมกับบัญชีผู้ใช้">🔗 บัญชี</button> `:''}<button class="btn s" onclick="openMember('${esc(m.id)}')">แก้ไข</button></td></tr>`;}).join('')}
   </tbody></table></div>`:`<div class="card empty">${DB.members.length?'ไม่พบบุคลากรตามเงื่อนไขที่ค้นหา':'ยังไม่มีบุคลากร — กด "＋ เพิ่มบุคลากร" เพื่อเริ่ม'}</div>`}`;
 }
 let mdraft=null;
-function openMember(id){
+function openMember(id){if(!fullOK())return;
   const m=id?memberById(id):null;
   mdraft=m?clone(m):{id:uid('m'),name:'',abbr:'',role:'',dept:'',phone:'',email:'',active:true,color:COLORS[DB.members.length%COLORS.length],leaves:[]};mdraft._new=!m;
   renderMemberModal();
@@ -1239,7 +1267,7 @@ function renderMemberModal(){
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><input type="date" class="inp" id="lv_a"><span>–</span><input type="date" class="inp" id="lv_b"><button class="btn s" onclick="addLeave()">＋ เพิ่มช่วงวันลา</button></div>
     <div class="lv-chips">${(m.leaves||[]).map(d=>`<span onclick="rmLeave('${d}')">${fmtDw(d)} ✕</span>`).join('')||'<span class="muted" style="background:none;cursor:default">ไม่มี</span>'}</div>
   </div>
-  <div class="mf">${m._new?'':`<button class="btn d" onclick="deleteMember('${esc(m.id)}')">ลบ</button>`}<span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="saveMember()">บันทึก</button></div>`,'');
+  <div class="mf">${m._new?'':`<button class="btn d" onclick="deleteMember('${esc(m.id)}')">ลบ</button>${isAdmin()?`<button class="btn" onclick="openMerge('${esc(m.id)}')" title="ใช้เมื่อเพิ่มคนเดียวกันไว้ 2 ชื่อ">รวมกับชื่ออื่น…</button>`:''}`}<span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" onclick="saveMember()">บันทึก</button></div>`,'');
 }
 function capM(){if($('m_name')){mdraft.name=$('m_name').value.trim();mdraft.abbr=$('m_abbr').value.trim();mdraft.role=$('m_role').value.trim();mdraft.color=$('m_color').value;
   mdraft.dept=$('m_dept').value.trim();mdraft.phone=$('m_phone').value.trim();mdraft.email=$('m_email').value.trim();mdraft.active=$('m_active').checked;}}
@@ -1258,10 +1286,10 @@ function deleteMember(id){const m=memberById(id);askConfirm(`ลบ <b>${esc(m.n
 
 /* ═══════════════ ทีมโครงการ (ดึงจากบุคลากรส่วนกลาง) ═══════════════ */
 function openProjTeam(pid){
-  const p=pid?DB.projects.find(x=>x.id===pid):proj();if(!p){toast('กรุณาสร้างโปรเจกต์ก่อน');return;}
-  const team=new Map(projTeam(p).map(x=>[x.m.id,x.role]));
+  const p=pid?DB.projects.find(x=>x.id===pid):proj();if(!p){toast('กรุณาสร้างโปรเจกต์ก่อน');return;}if(!planOK(p))return;
+  const team=new Map(projTeam(p).map(x=>[x.m.id,x.role])),lead=new Set((p.team||[]).filter(x=>x.lead).map(x=>x.id));
   const S=sched(p);const a=S.minD>todayStr()?S.minD:todayStr(),b=S.forecastFinish>a?S.forecastFinish:addDays(a,27);
-  const Lall=buildLoad(DB.projects.filter(q=>q.status!=='closed'&&q.id!==p.id),a,b);const span=dateRange(a,b).filter(d=>isWorkDay(p,d));
+  const Lall=buildLoad([...DB.projects.filter(q=>q.status!=='closed'&&q.id!==p.id),...SHADOW],a,b);const span=dateRange(a,b).filter(d=>isWorkDay(p,d));
   const used=new Set();p.tasks.forEach(t=>[...t.assignees,...Object.values(t.daily||{}).flat()].forEach(i=>used.add(i)));
   UI.ptQ=UI.ptQ||'';
   const draw=()=>{const q=UI.ptQ.toLowerCase();
@@ -1271,19 +1299,20 @@ function openProjTeam(pid){
       const lv=span.filter(d=>(m.leaves||[]).includes(d)).length;const free=span.length-busy-lv;const others=memberProjects(m.id).filter(x=>x.id!==p.id);
       return `<tr style="${inT?'background:#f2f7ff':''}"><td><label class="chk${inT?' on':''}" style="border:0;background:none;padding:0"><input type="checkbox" data-m="${esc(m.id)}" ${inT?'checked':''} ${used.has(m.id)&&inT?'disabled title="มีงานที่มอบหมายอยู่ ถอดจากงานก่อน"':''}> ${avatar(m,20)} <b>${esc(m.name)}</b></label></td>
         <td style="font-size:12px">${esc(m.role||'—')}<div class="muted">${esc(m.dept||'')}</div></td>
-        <td><input class="inp" style="width:150px" data-r="${esc(m.id)}" value="${esc(team.get(m.id)||'')}" placeholder="บทบาทในโครงการ" ${inT?'':'disabled'}></td>
+        <td><input class="inp" style="width:150px" data-r="${esc(m.id)}" value="${esc(team.get(m.id)||'')}" placeholder="บทบาทในโครงการ" ${inT?'':'disabled'}>${Store.mode==='gs'?`<label style="display:flex;gap:5px;align-items:center;font-size:12px;margin-top:4px;${inT?'':'opacity:.4'}" title="แก้แผน มอบหมายงาน และลงปฏิทินของโครงการนี้ได้"><input type="checkbox" data-l="${esc(m.id)}" ${lead.has(m.id)?'checked':''} ${inT&&isFull()?'':'disabled'}>หัวหน้าโครงการ</label>`:''}</td>
         <td style="font-size:11px">${others.length?others.map(o=>`<span class="pill" style="background:${o.color}22;color:${o.color}">${esc(o.code||o.name)}</span>`).join(' '):'<span class="muted">—</span>'}</td>
         <td><div style="display:flex;align-items:center;gap:6px"><div class="prog" style="flex:1;min-width:60px"><i style="width:${span.length?free/span.length*100:0}%;background:var(--green)"></i></div><span class="mono" style="font-size:11px">${free}/${span.length}</span></div></td></tr>`;}).join('')||'<tr><td colspan="5" class="muted">ไม่พบบุคลากร</td></tr>';
     $('ptBody').querySelectorAll('input[data-m]').forEach(cb=>cb.onchange=()=>{const id=cb.dataset.m;if(cb.checked)team.set(id,team.get(id)||'');else team.delete(id);draw();});
+    $('ptBody').querySelectorAll('input[data-l]').forEach(cb=>cb.onchange=()=>{cb.checked?lead.add(cb.dataset.l):lead.delete(cb.dataset.l);});
     $('ptBody').querySelectorAll('input[data-r]').forEach(inp=>inp.oninput=()=>{if(team.has(inp.dataset.r))team.set(inp.dataset.r,inp.value);});
     $('ptCnt').textContent=team.size;};
   openModal(`<div class="mh">ทีมโครงการ — ${esc(p.code||p.name)}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb"><div class="banner info">เลือกคนจากบุคลากรส่วนกลางเข้าทีมโครงการ แล้วจึงมอบหมายงานย่อยให้ได้ · ช่อง "ว่างในช่วงโครงการ" คิดจากงานในโครงการอื่นและวันลา ช่วง ${fmtD(a)} – ${fmtD(b)}</div>
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input class="inp" placeholder="ค้นหาชื่อ / ตำแหน่ง / แผนก" value="${esc(UI.ptQ)}" oninput="UI.ptQ=this.value;window.__ptDraw()" style="width:240px"><span class="sp"></span><span class="muted">ในทีม <b id="ptCnt">0</b> คน</span></div>
     <table class="t"><thead><tr><th>บุคลากร</th><th>ตำแหน่ง / แผนก</th><th>บทบาทในโครงการ</th><th>โครงการอื่นที่สังกัด</th><th style="width:150px">ว่างในช่วงโครงการ</th></tr></thead><tbody id="ptBody"></tbody></table></div>
-  <div class="mf"><button class="btn" onclick="closeModal();location.hash='#team'">จัดการบุคลากรส่วนกลาง…</button><span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" id="ptOk">บันทึกทีมโครงการ</button></div>`,'lg');
+  <div class="mf"><button class="btn need-full" onclick="closeModal();location.hash='#team'">จัดการบุคลากรส่วนกลาง…</button><span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" id="ptOk">บันทึกทีมโครงการ</button></div>`,'lg');
   window.__ptDraw=draw;draw();
-  $('ptOk').onclick=()=>{p.team=[...team].map(([id,role])=>({id,role}));persistProject(p);closeModal();renderView();toast('บันทึกทีมโครงการแล้ว ('+p.team.length+' คน)');};
+  $('ptOk').onclick=()=>{p.team=[...team].map(([id,role])=>Object.assign({id,role},lead.has(id)?{lead:true}:{}));persistProject(p);closeModal();renderView();toast('บันทึกทีมโครงการแล้ว ('+p.team.length+' คน)');};
 }
 /* ═══════════════ PROJECTS ═══════════════ */
 function renderProjects(){
@@ -1292,13 +1321,13 @@ function renderProjects(){
     <input class="inp" id="pQ" placeholder="ค้นหาชื่อ / รหัสโปรเจกต์" value="${esc(UI.pQ||'')}" style="width:220px">
     <span class="vtog" title="รูปแบบการแสดงผล"><button class="${v==='card'?'on':''}" onclick="setPView('card')">▦ การ์ด</button><button class="${v==='list'?'on':''}" onclick="setPView('list')">☰ รายการ</button></span>
     <span class="sp"></span>
-    <button class="btn" onclick="location.hash='#availability'" title="ดูว่าใครว่าง/ไม่ว่างวันไหน รวมทุกโปรเจกต์">📅 ความว่างของทีม</button>
-    <button class="btn" onclick="location.hash='#team'" title="บุคลากรส่วนกลางของบริษัท">👥 บุคลากร</button>
-    <button class="btn p" onclick="openProject()">＋ สร้างโปรเจกต์</button>
-    <button class="btn" onclick="$('fileImp').click()" title="นำเข้าไฟล์ .json ที่ส่งออกจากโปรแกรมนี้ — โปรเจกต์จะถูกรวมเข้ามา และจับคู่ทีมงานด้วยชื่อ">↑ นำเข้า / รวมไฟล์</button>
-    <button class="btn" onclick="exportAll()">↓ ส่งออกทั้งหมด</button>
+    <button class="btn need-lead" onclick="location.hash='#availability'" title="ดูว่าใครว่าง/ไม่ว่างวันไหน รวมทุกโปรเจกต์">📅 ความว่างของทีม</button>
+    <button class="need-full btn" onclick="location.hash='#team'" title="บุคลากรส่วนกลางของบริษัท">👥 บุคลากร</button>
+    <button class="need-full btn p" onclick="openProject()">＋ สร้างโปรเจกต์</button>
+    <button class="need-full btn" onclick="$('fileImp').click()" title="นำเข้าไฟล์ .json ที่ส่งออกจากโปรแกรมนี้ — โปรเจกต์จะถูกรวมเข้ามา และจับคู่ทีมงานด้วยชื่อ">↑ นำเข้า / รวมไฟล์</button>
+    <button class="need-full btn" onclick="exportAll()">↓ ส่งออกทั้งหมด</button>
     ${DB.projects.length?'':'<button class="btn" onclick="loadDemo()">โหลดข้อมูลตัวอย่าง</button>'}</div>
-  ${Store.mode==='gs'?`<div class="banner info">ข้อมูลเก็บในฐานข้อมูลกลาง Google Sheets — ทุกคนที่เข้าสู่ระบบเห็นข้อมูลชุดเดียวกัน (อัปเดตอัตโนมัติทุก 20 วินาที) <button class="btn s" onclick="openGsSetup()">ตั้งค่าการเชื่อมต่อ</button></div>`:Store.mode==='local'&&!Store.inFrame?`<div class="banner warn">ตอนนี้ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น <button class="btn s p" onclick="openGsSetup()">เชื่อมต่อฐานข้อมูลกลาง (Google Sheets)</button></div>`:''}
+  ${Store.mode==='gs'?`<div class="banner info">${isFull()?'ผู้ดูแลระบบและผู้จัดการเห็นทุกโครงการ ส่วนสมาชิกเห็นเฉพาะโครงการที่อยู่ในทีม':'แสดงเฉพาะโครงการที่คุณอยู่ในทีม'} · อัปเดตอัตโนมัติทุก 20 วินาที ${GS.user&&GS.user.role==='admin'?'<button class="btn s" onclick="openGsSetup()">ตั้งค่าการเชื่อมต่อ</button>':''}</div>`:Store.mode==='local'&&!Store.inFrame?`<div class="banner warn">ตอนนี้ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น <button class="btn s p" onclick="openGsSetup()">เชื่อมต่อฐานข้อมูลกลาง (Google Sheets)</button></div>`:''}
   ${Store.mode==='gs'||(Store.mode==='local'&&!Store.inFrame)?'':Store.mode==='db'?'<div class="banner info">ข้อมูลเก็บบนคลาวด์ของหน้านี้ — ถ้าแชร์หน้านี้ให้ทีมในสิทธิ์ Contributor ทุกคนจะเห็นและแก้ข้อมูลชุดเดียวกัน และหน้า "ความว่างของทีม" จะรวมโปรเจกต์ของทุกคนให้อัตโนมัติ</div>':'<div class="banner warn">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น — กด "ส่งออกทั้งหมด" เพื่อสำรองข้อมูลเป็นระยะ</div>'}
   ${localMigrateBanner()}
   <div id="plBody"></div>`;
@@ -1322,9 +1351,9 @@ function drawProjList(){const box=$('plBody');if(!box)return;const R=projRows();
     <div style="display:flex;justify-content:space-between;font-size:12px"><span>ความก้าวหน้า ${pct1(st.actual)}%</span><span class="muted">แผน ${pct1(st.plan)}%</span></div>
     <div class="prog"><i style="width:${st.actual}%;background:${p.color}"></i></div>
     <div style="display:flex;align-items:center;gap:6px;font-size:12px"><span class="muted">ทีม</span>${(()=>{const tm=projTeam(p);return tm.length?avatars(tm.map(x=>x.m.id),20)+` <span class="muted">${tm.length} คน</span>`:'<span class="muted">ยังไม่มี</span>';})()}</div>
-    <div class="acts"><button class="btn s" onclick="openProjTeam('${esc(p.id)}')">👥 ทีม</button><button class="btn s p" onclick="useProject('${esc(p.id)}')">เปิด</button><button class="btn s" onclick="openProject('${esc(p.id)}')">ตั้งค่า</button>
-    <button class="btn s" onclick="dupProject('${esc(p.id)}')">ทำสำเนา</button><button class="btn s" onclick="exportProject('${esc(p.id)}')">ส่งออก</button>
-    <button class="btn s d" onclick="delProject('${esc(p.id)}')">ลบ</button></div></div>`).join('')}</div>`;return;}
+    <div class="acts">${canPlan(p)?`<button class="btn s" onclick="openProjTeam('${esc(p.id)}')">👥 ทีม</button>`:''}<button class="btn s p" onclick="useProject('${esc(p.id)}')">เปิด</button>${canPlan(p)?`<button class="btn s" onclick="openProject('${esc(p.id)}')">ตั้งค่า</button>`:''}
+    <button class="btn s need-full" onclick="dupProject('${esc(p.id)}')">ทำสำเนา</button><button class="btn s" onclick="exportProject('${esc(p.id)}')">ส่งออก</button>
+    <button class="btn s d need-full" onclick="delProject('${esc(p.id)}')">ลบ</button></div></div>`).join('')}</div>`;return;}
   // มุมมองรายการ (คล้าย Details ของ Windows): เรียงตามคอลัมน์ + จัดกลุ่มตามสถานะ
   const so=UI.pSort||{k:'name',d:1};const col=PCOLS.find(c=>c[0]===so.k)||PCOLS[0];
   R.sort((a,b)=>{const x=col[2](a),y=col[2](b);return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'th',{numeric:true}))*so.d;});
@@ -1351,19 +1380,19 @@ function sortProj(k){const so=UI.pSort||{k:'name',d:1};UI.pSort=so.k===k?{k,d:-s
 function togPGrp(k){UI.pGrpOff=UI.pGrpOff||{};UI.pGrpOff[k]=!UI.pGrpOff[k];saveUI();drawProjList();}
 function closePMenu(){const m=$('pMenu');if(m)m.remove();}
 function openPMenu(ev,id){ev.stopPropagation();closePMenu();const m=document.createElement('div');m.id='pMenu';m.className='pmenu';
-  m.innerHTML=`<button onclick="useProject('${id}')">เปิดโปรเจกต์</button><button onclick="closePMenu();openProjTeam('${id}')">👥 ทีมโครงการ</button><button onclick="closePMenu();openProject('${id}')">⚙ ตั้งค่า</button><hr>
-    <button onclick="closePMenu();dupProject('${id}')">ทำสำเนา</button><button onclick="closePMenu();exportProject('${id}')">↓ ส่งออก (.json)</button><hr><button class="d" onclick="closePMenu();delProject('${id}')">ลบโปรเจกต์</button>`;
+  m.innerHTML=`<button onclick="useProject('${id}')">เปิดโปรเจกต์</button>${canPlan(DB.projects.find(x=>x.id===id))?`<button onclick="closePMenu();openProjTeam('${id}')">👥 ทีมโครงการ</button><button onclick="closePMenu();openProject('${id}')">⚙ ตั้งค่า</button>`:''}<hr>
+    <button class="need-full" onclick="closePMenu();dupProject('${id}')">ทำสำเนา</button><button onclick="closePMenu();exportProject('${id}')">↓ ส่งออก (.json)</button><hr class="need-full"><button class="d need-full" onclick="closePMenu();delProject('${id}')">ลบโปรเจกต์</button>`;
   document.body.appendChild(m);const r=ev.currentTarget.getBoundingClientRect();
   m.style.top=Math.min(r.bottom+4,innerHeight-m.offsetHeight-8)+'px';m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';}
 document.addEventListener('click',e=>{const m=$('pMenu');if(m&&!m.contains(e.target))closePMenu();});
 window.addEventListener('hashchange',closePMenu);
-function localMigrateBanner(){if(Store.mode==='local')return '';const d=loadLocal();if(!d||!(d.projects||[]).length)return '';
+function localMigrateBanner(){if(Store.mode==='local'||!isFull())return '';const d=loadLocal();if(!d||!(d.projects||[]).length)return '';
   return `<div class="banner warn">พบข้อมูลเดิมในเบราว์เซอร์นี้ ${d.projects.length} โปรเจกต์ <button class="btn s" onclick="migrateLocal()">รวมขึ้นคลาวด์</button></div>`;}
 function migrateLocal(){const d=loadLocal();if(!d)return;mergeData(d);try{localStorage.removeItem(LKEY);}catch(e){}renderView();}
 function useProject(id){UI.activeId=id;saveUI();closePMenu();if(location.hash==='#schedule')renderAll();else location.hash='#schedule';}
 let pdraft=null;
 function openProject(id){
-  const p=id?DB.projects.find(x=>x.id===id):null;
+  const p=id?DB.projects.find(x=>x.id===id):null;if(p?!planOK(p):!fullOK())return;
   pdraft=p?{...p}:{id:uid('p'),name:'',code:'',color:COLORS[DB.projects.length%COLORS.length],startDate:todayStr(),dataDate:todayStr(),workdays:[1,2,3,4,5,6],holidays:[],_new:true};
   const wd=pdraft.workdays;
   openModal(`<div class="mh">${p?'ตั้งค่าโปรเจกต์':'สร้างโปรเจกต์ใหม่'}<button class="x" onclick="closeModal()">×</button></div>
@@ -1389,8 +1418,8 @@ function saveProject(){
   else{const p=DB.projects.find(x=>x.id===pdraft.id);Object.assign(p,upd);persistProject(p);}
   closeModal();renderAll();toast('บันทึกโปรเจกต์แล้ว');
 }
-function dupProject(id){const s=DB.projects.find(x=>x.id===id);const p=clone(s);p.id=uid('p');p.name=s.name+' (สำเนา)';p.createdAt=Date.now();DB.projects.push(p);persistProject(p);renderView();toast('ทำสำเนาแล้ว');}
-function delProject(id){const p=DB.projects.find(x=>x.id===id);askConfirm(`ลบโปรเจกต์ <b>${esc(p.name)}</b> และงานทั้งหมด ${p.tasks.length} งาน? <br><span class="muted">แนะนำให้ "ส่งออก" เก็บไว้ก่อน</span>`,'ลบโปรเจกต์',()=>{
+function dupProject(id){if(!fullOK())return;const s=DB.projects.find(x=>x.id===id);const p=clone(s);p.id=uid('p');p.name=s.name+' (สำเนา)';p.createdAt=Date.now();DB.projects.push(p);persistProject(p);renderView();toast('ทำสำเนาแล้ว');}
+function delProject(id){if(!fullOK())return;const p=DB.projects.find(x=>x.id===id);askConfirm(`ลบโปรเจกต์ <b>${esc(p.name)}</b> และงานทั้งหมด ${p.tasks.length} งาน? <br><span class="muted">แนะนำให้ "ส่งออก" เก็บไว้ก่อน</span>`,'ลบโปรเจกต์',()=>{
   DB.projects=DB.projects.filter(x=>x.id!==id);removeProjectStore(id);if(UI.activeId===id)UI.activeId=DB.projects[0]?DB.projects[0].id:null;saveUI();renderAll();toast('ลบโปรเจกต์แล้ว');});}
 
 /* ═══════════════ IMPORT / EXPORT / MERGE ═══════════════ */
@@ -1410,7 +1439,7 @@ function exportAll(){exportFile('PRIM_all_'+todayStr()+'.json',JSON.stringify({a
 $('fileImp').onchange=e=>{const files=[...e.target.files];e.target.value='';let total=0;
   Promise.all(files.map(f=>f.text().then(txt=>{try{total+=mergeData(JSON.parse(txt));}catch(err){toast('ไฟล์ '+f.name+' ไม่ถูกต้อง');}}))).then(()=>{renderAll();if(total)toast('รวมเข้ามา '+total+' โปรเจกต์');});};
 function mergeData(d){
-  if(!d||!Array.isArray(d.projects))throw new Error('bad');
+  if(!d||!Array.isArray(d.projects))throw new Error('bad');if(!fullOK())return 0;
   // match members by name
   const map={};let teamCh=false;
   (d.members||[]).forEach(m=>{if(!m||!m.name)return;const ex=DB.members.find(x=>x.name.trim().toLowerCase()===String(m.name).trim().toLowerCase());
@@ -1428,7 +1457,7 @@ function mergeData(d){
 }
 
 /* ═══════════════ DEMO DATA ═══════════════ */
-function loadDemo(){
+function loadDemo(){if(!fullOK())return;
   const mon=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7)-14);return fd(d);})();
   const dd=todayStr();
   const names=[['สมชาย ใจดี','วิศวกรโครงสร้าง','ฝ่ายวิศวกรรม'],['วิภา ศรีสุข','วิศวกรสนาม','ฝ่ายวิศวกรรม'],['ธนา พงษ์ไทย','โฟร์แมน','ฝ่ายก่อสร้าง'],['กมล รัตนา','ช่างเทคนิค NDT','ฝ่ายทดสอบ'],['ปรีชา มั่นคง','ผู้ช่วยวิศวกร','ฝ่ายวิศวกรรม'],
@@ -2140,7 +2169,7 @@ function makePDF(canvases,o,p){
 
 /* ═══════════════ ฐานข้อมูลกลาง Google Sheets + ระบบผู้ใช้ (ใช้เมื่อเปิดผ่านเว็บ เช่น GitHub Pages) ═══════════════ */
 const GS_KEY='prim_api',GS_TOK='prim_token';
-const GS={user:null,last:0,timer:null,pollMs:20000};
+const GS={user:null,last:0,timer:null,pollMs:20000,scope:'',rev:{},base:{},links:{}};
 function gsApi(){
   try{const q=new URLSearchParams(location.search).get('api');if(q&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(q)){localStorage.setItem(GS_KEY,q);history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}
   try{return localStorage.getItem(GS_KEY)||'';}catch(e){return '';}
@@ -2152,34 +2181,82 @@ async function gsCall(o,url){
   catch(e){Store.offline=true;setSync();throw {code:'unavailable',message:'network'};}
   let j;try{j=await r.json();}catch(e){throw {code:'unavailable',message:'bad_response'};}
   if(Store.offline){Store.offline=false;setSync();}
-  if(!j.ok){const m=j.error||'error';throw {code:m==='not_logged_in'?'not_logged_in':m==='read_only'?'invalid_argument':'error',message:m};}
+  if(!j.ok){const m=j.error||'error';throw {code:m==='not_logged_in'?'not_logged_in':m==='read_only'?'invalid_argument':m==='forbidden'?'forbidden':'error',message:m};}
   return j;
 }
-const gsAdapter={doc:path=>({set:data=>gsCall({action:'set',key:path,data}),delete:()=>gsCall({action:'delete',key:path})})};
+const gsAdapter={doc:path=>({set:data=>gsSet(path,data),delete:()=>gsCall({action:'delete',key:path})})};
+/* ── รวมข้อมูลเมื่อหลายคนแก้พร้อมกัน (เทียบ 3 ทาง: ชุดที่โหลดมา / ที่เราแก้ / ล่าสุดในฐานข้อมูล) ── */
+const eqJ=(a,b)=>a===b||JSON.stringify(a)===JSON.stringify(b);
+function merge3(b,m,t){b=b||{};m=m||{};t=t||{};const o={};new Set([...Object.keys(t),...Object.keys(m)]).forEach(k=>{const v=eqJ(m[k],b[k])?t[k]:m[k];if(v!==undefined)o[k]=v;});return o;}
+function mergeTask(b,m,t){const o=merge3(b,m,t);['daily','pslots'].forEach(k=>o[k]=merge3(b[k],m[k],t[k]));
+  const dp=sanDP(merge3(b.dp,m.dp,t.dp));if(dp){o.dp=dp;if(!eqJ(dp,m.dp)||!eqJ(dp,t.dp))dpSync(o);}else delete o.dp;if(t.plog)o.plog=t.plog;return o;}
+function mergeList(b,m,t,fn){const M=a=>new Map((a||[]).map(x=>[x.id,x]));const B=M(b),N=M(m),T=M(t);
+  const mo=(m||[]).filter(x=>B.has(x.id)).map(x=>x.id),bo=(b||[]).filter(x=>N.has(x.id)).map(x=>x.id);
+  const ids=new Set([...(eqJ(mo,bo)?(t||[]):(m||[])),...(t||[]),...(m||[])].map(x=>x.id)),out=[];
+  ids.forEach(id=>{const x=B.get(id),y=N.get(id),z=T.get(id);if(x&&(!y||!z))return;out.push(x&&y&&z?fn(x,y,z):y&&z?fn({},y,z):y||z);});return out;}
+function mergeProject(b,m,t){b=clone(b||{tasks:[],team:[]});m=clone(m);t=clone(t);
+  const bi=new Set((b.tasks||[]).map(x=>x.id)),ti=new Set((t.tasks||[]).map(x=>x.id));let nx=Math.max(+m.nextTask||1,+t.nextTask||1);const map={}; // งานใหม่ที่ได้เลขซ้ำกัน → ออกเลขใหม่
+  m.tasks.forEach(x=>{if(!bi.has(x.id)&&ti.has(x.id))map[x.id]=nx++;});
+  m.tasks.forEach(x=>{if(map[x.id])x.id=map[x.id];if(map[x.parent])x.parent=map[x.parent];(x.preds||[]).forEach(q=>{if(map[q.id])q.id=map[q.id];});});
+  const o=merge3(Object.assign({},b,{tasks:0,team:0}),Object.assign({},m,{tasks:0,team:0}),Object.assign({},t,{tasks:0,team:0}));
+  o.tasks=mergeList(b.tasks,m.tasks,t.tasks,mergeTask);o.team=mergeList(b.team,m.team,t.team,merge3);o.nextTask=nx;o.updatedAt=Date.now();
+  const has=new Set(o.tasks.map(x=>x.id));o.tasks.forEach(x=>x.preds=(x.preds||[]).filter(q=>has.has(q.id)));const q=sanitizeProject(o);normalizeOrder(q);return q;}
+const mergeDoc=(key,b,m,t)=>key==='team/main'?{members:mergeList((b||{}).members,m.members,t.members,merge3),updatedAt:Date.now()}:mergeProject(b,m,t);
+/* อัปเดตของเดิมในที่เดิม (ไม่สร้าง object ใหม่) เพื่อให้หน้าต่างที่เปิดค้างอยู่ยังแก้ข้อมูลชุดปัจจุบัน */
+function putInto(o,n){Object.keys(o).forEach(k=>{if(!(k in n))delete o[k];});return Object.assign(o,n);}
+function putProject(o,n){const old=new Map(o.tasks.map(t=>[t.id,t]));n.tasks=n.tasks.map(t=>old.has(t.id)?putInto(old.get(t.id),t):t);return putInto(o,n);}
+function localDoc(key){if(key==='team/main')return {members:DB.members};return DB.projects.find(p=>'projects/'+p.id===key);}
+function setLocalDoc(key,d){if(key==='team/main'){const old=new Map(DB.members.map(m=>[m.id,m]));DB.members=d.members.map(m=>old.has(m.id)?putInto(old.get(m.id),m):m);return;}
+  const o=localDoc(key);if(o)putProject(o,d);else DB.projects.push(d);}
+async function gsSet(key,data){
+  for(let k=0;k<5;k++){
+    const j=await gsCall({action:'set',key,data,base:GS.rev[key]||0});
+    if(!j.conflict){GS.rev[key]=j.updatedAt;GS.base[key]=clone(data);return j;}
+    if(!j.doc||j.doc.deleted||!j.doc.data){DB.projects=DB.projects.filter(p=>'projects/'+p.id!==key);Store.pending.delete(key);renderAll();toast('โครงการนี้ถูกลบโดยผู้ใช้อื่นแล้ว');return j;}
+    const theirs=key==='team/main'?j.doc.data:sanitizeProject(j.doc.data);const merged=mergeDoc(key,GS.base[key],data,theirs);
+    const cur=localDoc(key);if(cur)setLocalDoc(key,eqJ(clone(cur),data)?clone(merged):mergeDoc(key,data,clone(cur),merged));
+    GS.rev[key]=j.doc.updatedAt;GS.base[key]=clone(theirs);data=clone(merged);
+    if(!k){renderAll();toast('มีผู้อื่นแก้ไขพร้อมกัน — รวมข้อมูลให้แล้ว');}
+  }
+  throw {code:'unavailable',message:'conflict'};
+}
 function gsApply(docs){
   let ch=false;
   docs.forEach(d=>{
-    if(d.key==='team/main'){if(Store.dirty.has('team/main'))return;if(d.data&&Array.isArray(d.data.members)){DB.members=d.data.members;ch=true;}return;}
-    const id=d.key.replace(/^projects\//,'');if(Store.dirty.has(d.key))return;
+    if(Store.dirty.has(d.key)||d.updatedAt<(GS.rev[d.key]||0))return;
+    GS.rev[d.key]=d.updatedAt;
+    if(d.key==='team/main'){if(d.data&&Array.isArray(d.data.members)){GS.base[d.key]=clone(d.data);if(!eqJ(DB.members,d.data.members)){setLocalDoc(d.key,d.data);ch=true;}}return;}
+    const id=d.key.replace(/^projects\//,'');
     const k=DB.projects.findIndex(p=>p.id===id);
     if(d.deleted||!d.data){if(k>=0){DB.projects.splice(k,1);ch=true;}return;}
     if(Store.deleted.has(id))return;
-    const p=sanitizeProject(d.data);if(!p)return;p.id=id;
-    if(k>=0){if(DB.projects[k].updatedAt!==p.updatedAt||JSON.stringify(DB.projects[k])!==JSON.stringify(p)){DB.projects[k]=p;ch=true;}}else{DB.projects.push(p);ch=true;}
+    const p=sanitizeProject(d.data);if(!p)return;p.id=id;GS.base[d.key]=clone(p);
+    if(k>=0){if(DB.projects[k].updatedAt!==p.updatedAt||!eqJ(DB.projects[k],p)){putProject(DB.projects[k],p);ch=true;}}else{DB.projects.push(p);ch=true;}
   });
   DB.projects.sort((a,b)=>a.createdAt-b.createdAt);
   return ch;
 }
+function gsTake(j){ // ผลจาก all / since → อัปเดตผู้ใช้ สิทธิ์ และข้อมูล; คืน true เมื่อมีการเปลี่ยนแปลง
+  let ch=false;const was=GS.user&&[GS.user.role,GS.user.memberId].join();
+  if(j.user){GS.user=j.user;GS.lastUser=j.user.username;Store.readonly=j.user.role==='viewer';if(was&&was!==[j.user.role,j.user.memberId].join())ch=true;}
+  if(j.full){const keep=new Set(j.docs.map(d=>d.key));const n=DB.projects.length;DB.projects=DB.projects.filter(p=>keep.has('projects/'+p.id)||(Store.dirty.has('projects/'+p.id)&&isFull()));if(n!==DB.projects.length)ch=true;}
+  if(gsApply(j.docs))ch=true;
+  if(j.shadow){SHADOW=j.shadow.map(sanitizeProject).filter(Boolean);ch=true;}
+  if(j.links&&!eqJ(j.links,GS.links)){GS.links=j.links;ch=true;}
+  GS.last=j.time;GS.scope=j.scope||'';return ch;
+}
 async function gsStart(){
   Store.mode='gs';Store.db=gsAdapter;setSync();
   if(!gsToken()){gsShowLogin();return;}
-  try{const j=await gsCall({action:'all'});GS.user=j.user;GS.last=j.time;DB.projects=[];DB.members=[];gsApply(j.docs);
-    Store.readonly=GS.user.role==='viewer';Store.loaded=true;gsHideLogin();renderUserChip();afterLoad();gsPoll();gsCheckPending();}
+  try{const j=await gsCall({action:'all'});if(!j.scope)throw {message:'ฐานข้อมูลยังเป็นรุ่นเก่า ผู้ดูแลระบบต้องอัปเดตโค้ด Apps Script'};DB.projects=[];DB.members=[];GS.rev={};GS.base={};gsTake(j);
+    Store.loaded=true;gsHideLogin();renderUserChip();afterLoad();gsPoll();gsCheckPending();}
   catch(e){if(e.code==='not_logged_in')gsShowLogin();else{gsShowLogin('เชื่อมต่อฐานข้อมูลไม่ได้ ('+(e.message||'')+') — ตรวจสอบอินเทอร์เน็ต หรือ URL ของฐานข้อมูล');}}
 }
-function gsPoll(){clearInterval(GS.timer);GS.timer=setInterval(async()=>{if(document.hidden||!GS.user)return;
-  try{const j=await gsCall({action:'since',since:GS.last-2000});GS.last=j.time;if(j.docs.length&&gsApply(j.docs))renderAll();}catch(e){if(e.code==='not_logged_in'){GS.user=null;gsShowLogin('หมดเวลาการเข้าสู่ระบบ');}}},GS.pollMs);}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Store.mode==='gs'&&GS.user){gsCall({action:'since',since:GS.last-2000}).then(j=>{GS.last=j.time;if(j.docs.length&&gsApply(j.docs))renderAll();}).catch(()=>{});}});
+async function gsPull(){if(document.hidden||!GS.user||GS.pulling)return;GS.pulling=true;
+  try{const j=await gsCall({action:'since',since:GS.last?GS.last-2000:0,scope:GS.scope});if(gsTake(j)){renderUserChip();renderAll();}}
+  catch(e){if(e.code==='not_logged_in'){GS.user=null;gsShowLogin('หมดเวลาการเข้าสู่ระบบ');}}finally{GS.pulling=false;}}
+function gsPoll(){clearInterval(GS.timer);GS.timer=setInterval(gsPull,GS.pollMs);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Store.mode==='gs'&&GS.user)gsPull();});
 function gsShowLogin(msg){
   let el=$('loginOv');if(!el){el=document.createElement('div');el.id='loginOv';document.body.appendChild(el);}
   el.innerHTML=`<div class="lg-card"><div class="lg-brand">PRIM</div><div class="lg-sub">Project &amp; Resource Integrated Management</div>
@@ -2194,7 +2271,7 @@ function gsShowLogin(msg){
   el.classList.remove('hidden');
   const go=async()=>{const u=$('lgU').value.trim(),p=$('lgP').value;$('lgBtn').disabled=true;$('lgBtn').textContent='กำลังเข้าสู่ระบบ…';
     try{const j=await gsCall({action:'login',username:u,password:p,displayName:$('lgDn').value.trim()});try{localStorage.setItem(GS_TOK,j.token);}catch(e){}
-      if(Store.loaded){GS.user=j.user;Store.readonly=j.user.role==='viewer';gsHideLogin();renderUserChip();gsPoll();Store.pending.forEach((g,k)=>flush(k));}else gsStart();}
+      if(Store.loaded&&GS.lastUser===j.user.username){GS.user=j.user;Store.readonly=j.user.role==='viewer';gsHideLogin();renderUserChip();gsPoll();Store.pending.forEach((g,k)=>flush(k));gsPull();}else if(Store.loaded)location.reload();else gsStart();}
     catch(e){$('lgMsg').className='banner warn';$('lgMsg').textContent=e.message==='network'?'เชื่อมต่อฐานข้อมูลไม่ได้':e.message;$('lgBtn').disabled=false;$('lgBtn').textContent='เข้าสู่ระบบ';}};
   $('lgBtn').onclick=go;$('lgP').onkeydown=e=>{if(e.key==='Enter')go();};
   gsCall({action:'ping'}).then(j=>{if(j.needSetup){$('lgReg').classList.add('hidden');$('lgSetup').classList.remove('hidden');$('lgDnW').classList.remove('hidden');$('lgBtn').textContent='สร้างบัญชีผู้ดูแลระบบ';}}).catch(()=>{});
@@ -2209,7 +2286,7 @@ function gsShowRegister(){
     <div class="f" style="margin-top:12px"><label>ชื่อ-นามสกุล</label><input id="rgDn" placeholder="เช่น ปฏิภาณ มูลศรี"></div>
     <div class="f" style="margin-top:8px"><label>ตำแหน่ง / แผนก</label><input id="rgNote" placeholder="เช่น วิศวกรโยธา ฝ่ายโครงสร้าง"></div>
     <div class="f" style="margin-top:8px"><label>ชื่อผู้ใช้ (ภาษาอังกฤษตัวเล็ก ตัวเลข . _ -)</label><input id="rgU" autocomplete="username" placeholder="เช่น patipan"></div>
-    <div class="f" style="margin-top:8px"><label>รหัสผ่าน (อย่างน้อย 4 ตัวอักษร)</label><input id="rgP" type="password" autocomplete="new-password"></div>
+    <div class="f" style="margin-top:8px"><label>รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)</label><input id="rgP" type="password" autocomplete="new-password"></div>
     <div class="f" style="margin-top:8px"><label>ยืนยันรหัสผ่าน</label><input id="rgP2" type="password" autocomplete="new-password"></div>
     <button class="btn p" style="width:100%;margin-top:14px;padding:9px" id="rgBtn">ส่งคำขอสมัครใช้งาน</button></div>
     <div style="margin-top:12px;text-align:center;font-size:13px"><a href="javascript:void(0)" onclick="gsShowLogin()">← กลับไปหน้าเข้าสู่ระบบ</a></div></div>`;
@@ -2218,7 +2295,7 @@ function gsShowRegister(){
   $('rgBtn').onclick=async()=>{
     const u=$('rgU').value.trim(),dn=$('rgDn').value.trim(),p=$('rgP').value;
     if(!dn){msg('กรุณากรอกชื่อ-นามสกุล');return;}if(!/^[a-z0-9._-]{2,40}$/.test(u)){msg('ชื่อผู้ใช้ใช้ได้เฉพาะ a-z 0-9 . _ - (2–40 ตัว)');return;}
-    if(p.length<4){msg('รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร');return;}if(p!==$('rgP2').value){msg('รหัสผ่านทั้งสองช่องไม่ตรงกัน');return;}
+    if(p.length<8){msg('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร');return;}if(p!==$('rgP2').value){msg('รหัสผ่านทั้งสองช่องไม่ตรงกัน');return;}
     $('rgBtn').disabled=true;$('rgBtn').textContent='กำลังส่งคำขอ…';
     try{await gsCall({action:'register',username:u,displayName:dn,password:p,note:$('rgNote').value.trim()});
       $('rgForm').classList.add('hidden');msg(`✅ ส่งคำขอเรียบร้อย<br>ชื่อผู้ใช้ของคุณคือ <b>${esc(u)}</b> — เมื่อผู้ดูแลระบบอนุมัติแล้ว เข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านที่ตั้งไว้ได้ทันที`,true);}
@@ -2228,7 +2305,7 @@ function gsShowRegister(){
 async function gsCheckPending(){if(!GS.user||GS.user.role!=='admin')return;
   try{const j=await gsCall({action:'pendingCount'});GS.pending=j.count||0;renderUserChip();if(GS.pending)toast('มีคำขอสมัครใช้งานรออนุมัติ '+GS.pending+' รายการ — คลิกชื่อมุมขวาบน → จัดการผู้ใช้งาน');}catch(e){}}
 function gsHideLogin(){const el=$('loginOv');if(el)el.classList.add('hidden');}
-const ROLE_TH={admin:'ผู้ดูแลระบบ',editor:'แก้ไขได้',viewer:'ดูอย่างเดียว'};
+const ROLE_TH={admin:'ผู้ดูแลระบบ',manager:'ผู้จัดการ (Manager)',member:'สมาชิก',viewer:'ดูอย่างเดียว'};
 function renderUserChip(){let c=$('userChip');if(!c){c=document.createElement('button');c.id='userChip';c.onclick=openUserMenu;$('syncChip').after(c);c.title='บัญชีผู้ใช้ — เปลี่ยนรหัสผ่าน / ออกจากระบบ';}
   c.innerHTML=GS.user?`${avatar({name:GS.user.displayName||GS.user.username,color:'#2f6fed'},22)} <span>${esc(GS.user.displayName||GS.user.username)}</span>${GS.pending?`<span class="pill red" title="คำขอสมัครรออนุมัติ">${GS.pending}</span>`:''}`:'';}
 function openUserMenu(){const u=GS.user;if(!u)return;
@@ -2239,38 +2316,67 @@ function openUserMenu(){const u=GS.user;if(!u)return;
     <button class="btn d" onclick="gsLogout()">ออกจากระบบ</button></div>`,'sm');}
 async function gsLogout(){try{await gsCall({action:'logout'});}catch(e){}try{localStorage.removeItem(GS_TOK);}catch(e){}location.reload();}
 function openChangePw(){openModal(`<div class="mh">เปลี่ยนรหัสผ่าน<button class="x" onclick="closeModal()">×</button></div>
-  <div class="mb"><div class="f"><label>รหัสผ่านเดิม</label><input id="cpO" type="password"></div><div class="f" style="margin-top:8px"><label>รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label><input id="cpN" type="password"></div>
+  <div class="mb"><div class="f"><label>รหัสผ่านเดิม</label><input id="cpO" type="password"></div><div class="f" style="margin-top:8px"><label>รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)</label><input id="cpN" type="password"></div>
   <div class="f" style="margin-top:8px"><label>ยืนยันรหัสผ่านใหม่</label><input id="cpN2" type="password"></div></div>
   <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" id="cpOk">บันทึก</button></div>`,'sm');
   $('cpOk').onclick=async()=>{if($('cpN').value!==$('cpN2').value){toast('รหัสผ่านใหม่ไม่ตรงกัน');return;}
     try{await gsCall({action:'changePassword',oldPassword:$('cpO').value,newPassword:$('cpN').value});closeModal();toast('เปลี่ยนรหัสผ่านแล้ว');}catch(e){toast(e.message);}};}
+/* ── เทียบชื่อผู้สมัครกับบุคลากร (แนะนำเท่านั้น ผู้ดูแลเป็นคนยืนยัน) ── */
+const normName=n=>String(n||'').toLowerCase().replace(/^\s*(นางสาว|น\.\s*ส\.|นาย|นาง|คุณ|ดร\.|mr\.?\s|mrs\.?\s|ms\.?\s|miss\s)\s*/,'').replace(/[\s.]+/g,' ').trim();
+function simName(a,b){a=normName(a);b=normName(b);if(!a||!b)return 0;if(a===b)return 1;const x=a.replace(/ /g,''),y=b.replace(/ /g,'');
+  let r=[...Array(y.length+1).keys()];for(let i=1;i<=x.length;i++){const n=[i];for(let j=1;j<=y.length;j++)n[j]=Math.min(r[j]+1,n[j-1]+1,r[j-1]+(x[i-1]===y[j-1]?0:1));r=n;}
+  const v=1-r[y.length]/Math.max(x.length,y.length);const f=a.split(' ')[0];return f.length>2&&f===b.split(' ')[0]?Math.max(v,.8):v;}
+function linkSugg(u,free){return free.map(m=>({m,s:Math.max(simName(u.displayName,m.name),m.email&&normName(m.email.split('@')[0])===normName(u.username)?.9:0)})).filter(x=>x.s>=.6).sort((a,b)=>b.s-a.s).slice(0,2);}
+const linkBadge=m=>Store.mode!=='gs'?'':GS.links[m.id]?` <span class="pill green" title="เชื่อมกับบัญชีผู้ใช้แล้ว">🔗 ${esc(GS.links[m.id])}</span>`:' <span class="pill gray">ไม่มี user</span>';
+let USERS=[];
+function linkSel(u,pend){const taken=new Set(USERS.filter(x=>x.memberId&&x.username!==u.username).map(x=>x.memberId));const free=DB.members.filter(m=>!taken.has(m.id));const id=esc(u.username);
+  const cur=free.some(m=>m.id===u.memberId)?u.memberId:'';const sg=cur?[]:linkSugg(u,free);
+  return `<select class="sel" data-lk="${id}" style="max-width:210px">${pend?'<option value="?">— เลือก —</option>':''}<option value=""${!pend&&!cur?' selected':''}>ยังไม่เชื่อม</option><option value="+">＋ เพิ่มเป็นบุคลากรใหม่</option><optgroup label="บุคลากรที่ยังไม่มี user">${free.map(m=>`<option value="${esc(m.id)}"${m.id===cur?' selected':''}>${esc(m.name)}${m.role?' · '+esc(m.role):''}</option>`).join('')}</optgroup></select>
+    ${sg.map(x=>`<div><button class="sugg" data-u="${id}" data-m="${esc(x.m.id)}" onclick="document.querySelector('[data-lk=&quot;'+this.dataset.u+'&quot;]').value=this.dataset.m">น่าจะเป็น: ${esc(x.m.name)}</button></div>`).join('')}`;}
 async function openUsers(){
-  let users=[];try{users=(await gsCall({action:'users'})).users;}catch(e){toast(e.message);return;}
+  let users=[];try{users=(await gsCall({action:'users'})).users;}catch(e){toast(e.message);return;}USERS=users;
   const roleSel=(v,id)=>`<select class="sel" data-role="${id}">${Object.entries(ROLE_TH).map(([k,l])=>`<option value="${k}"${v===k?' selected':''}>${l}</option>`).join('')}</select>`;
   const pend=users.filter(u=>u.status==='pending');users=users.filter(u=>u.status!=='pending');
   GS.pending=pend.length;renderUserChip();
-  const pendHtml=pend.length?`<div class="sec">คำขอสมัครใช้งานรออนุมัติ (${pend.length})</div><table class="t" style="margin-bottom:14px"><thead><tr><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง / แผนก</th><th>ชื่อผู้ใช้</th><th>ส่งคำขอเมื่อ</th><th>ให้สิทธิ์</th><th></th></tr></thead><tbody>
-    ${pend.map(u=>`<tr style="background:#fff8e6"><td><b>${esc(u.displayName)}</b><input type="hidden" data-dn="${esc(u.username)}" value="${esc(u.displayName)}"></td><td style="font-size:12px">${esc(u.note||'—')}</td><td class="mono">${esc(u.username)}</td>
-      <td style="font-size:11px">${u.createdAt?esc(String(u.createdAt).slice(0,16).replace('T',' ')):'—'}</td><td>${roleSel('editor',esc(u.username))}</td>
-      <td style="white-space:nowrap"><button class="btn s g" onclick="decideUser('${esc(u.username)}','approve')">อนุมัติ</button> <button class="btn s d" onclick="decideUser('${esc(u.username)}','reject')">ไม่อนุมัติ</button></td></tr>`).join('')}</tbody></table>`:'';
+  const pendHtml=pend.length?`<div class="sec">คำขอสมัครใช้งานรออนุมัติ (${pend.length})</div><div style="overflow:auto"><table class="t" style="margin-bottom:14px"><thead><tr><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง / แผนก</th><th>ชื่อผู้ใช้</th><th>ให้สิทธิ์</th><th>เชื่อมกับบุคลากร</th><th></th></tr></thead><tbody>
+    ${pend.map(u=>`<tr style="background:#fff8e6"><td><b>${esc(u.displayName)}</b><input type="hidden" data-dn="${esc(u.username)}" value="${esc(u.displayName)}"><div class="muted" style="font-size:11px">${u.createdAt?esc(String(u.createdAt).slice(0,16).replace('T',' ')):''}</div></td><td style="font-size:12px">${esc(u.note||'—')}</td><td class="mono">${esc(u.username)}</td>
+      <td>${roleSel('member',esc(u.username))}</td><td>${linkSel(u,true)}</td>
+      <td style="white-space:nowrap"><button class="btn s g" onclick="decideUser('${esc(u.username)}','approve')">อนุมัติ</button> <button class="btn s d" onclick="decideUser('${esc(u.username)}','reject')">ไม่อนุมัติ</button></td></tr>`).join('')}</tbody></table></div>`:'';
   openModal(`<div class="mh">จัดการผู้ใช้งาน<button class="x" onclick="closeModal()">×</button></div>
-  <div class="mb">${pendHtml}<div class="banner info">ผู้ดูแลระบบ = จัดการผู้ใช้ได้ · แก้ไขได้ = สร้าง/แก้แผนงานและบุคลากร · ดูอย่างเดียว = เปิดดูและส่งออกรายงานได้ แต่แก้ไขไม่ได้</div>
-  <table class="t"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อที่แสดง</th><th>สิทธิ์</th><th>ใช้งาน</th><th>ตั้งรหัสผ่านใหม่</th><th>เข้าใช้ล่าสุด</th><th></th></tr></thead><tbody>
-  ${users.map(u=>`<tr style="${u.status==='rejected'?'opacity:.55':''}"><td class="mono">${esc(u.username)}${u.status==='rejected'?' <span class="pill gray">ไม่อนุมัติ</span>':''}</td><td><input class="inp" data-dn="${esc(u.username)}" value="${esc(u.displayName)}" style="width:150px"></td><td>${roleSel(u.role,esc(u.username))}</td>
-    <td><input type="checkbox" data-act="${esc(u.username)}" ${u.active?'checked':''}></td><td><input class="inp" type="password" data-pw="${esc(u.username)}" placeholder="(ไม่เปลี่ยน)" style="width:110px"></td>
+  <div class="mb">${pendHtml}<div class="banner info"><b>ผู้ดูแลระบบ</b> = ทุกอย่าง + จัดการผู้ใช้ · <b>ผู้จัดการ</b> = เห็นและแก้ได้ทุกโครงการ · <b>สมาชิก</b> = เห็นเฉพาะโครงการที่อยู่ในทีม อัปเดต % งานของตัวเอง (แก้แผนได้ถ้าเป็นหัวหน้าโครงการ กำหนดที่ "ทีมโครงการ") · <b>ดูอย่างเดียว</b> = เห็นเฉพาะโครงการที่อยู่ในทีม แก้ไขไม่ได้</div>
+  <div style="overflow:auto"><table class="t"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อที่แสดง</th><th>สิทธิ์</th><th>เชื่อมกับบุคลากร</th><th>ใช้งาน</th><th>ตั้งรหัสผ่านใหม่</th><th>เข้าใช้ล่าสุด</th><th></th></tr></thead><tbody>
+  ${users.map(u=>`<tr style="${u.status==='rejected'?'opacity:.55':''}"><td class="mono">${esc(u.username)}${u.status==='rejected'?' <span class="pill gray">ไม่อนุมัติ</span>':''}</td><td><input class="inp" data-dn="${esc(u.username)}" value="${esc(u.displayName)}" style="width:140px"></td><td>${roleSel(u.role,esc(u.username))}</td><td>${linkSel(u,false)}</td>
+    <td><input type="checkbox" data-act="${esc(u.username)}" ${u.active?'checked':''}></td><td><input class="inp" type="password" autocomplete="new-password" data-pw="${esc(u.username)}" placeholder="(ไม่เปลี่ยน)" style="width:100px"></td>
     <td style="font-size:11px">${u.lastLogin?esc(String(u.lastLogin).slice(0,16).replace('T',' ')):'—'}</td><td><button class="btn s" onclick="saveUserRow('${esc(u.username)}')">บันทึก</button></td></tr>`).join('')}
-  <tr style="background:#f7f8fb"><td><input class="inp" id="nuU" placeholder="ชื่อผู้ใช้ (a-z 0-9)" style="width:130px"></td><td><input class="inp" id="nuD" placeholder="ชื่อที่แสดง" style="width:150px"></td><td>${roleSel('editor','__new')}</td><td></td>
-    <td><input class="inp" id="nuP" type="password" placeholder="รหัสผ่านเริ่มต้น" style="width:110px"></td><td></td><td><button class="btn s p" onclick="saveUserRow(null)">＋ เพิ่ม</button></td></tr>
-  </tbody></table><div class="muted" style="font-size:12px;margin-top:8px">ทีมสมัครเองได้ที่ปุ่ม "สมัครใช้งาน" หน้าเข้าสู่ระบบ แล้วอนุมัติที่นี่ — หรือเพิ่มบัญชีให้เองที่แถวล่างสุด แล้วแจ้งชื่อผู้ใช้และรหัสผ่านเริ่มต้น</div></div>`,'lg');
+  <tr style="background:#f7f8fb"><td><input class="inp" id="nuU" placeholder="ชื่อผู้ใช้ (a-z 0-9)" style="width:120px"></td><td><input class="inp" id="nuD" placeholder="ชื่อที่แสดง" style="width:140px"></td><td>${roleSel('member','__new')}</td><td>${linkSel({username:'__new',displayName:'',memberId:''},false)}</td><td></td>
+    <td><input class="inp" id="nuP" type="password" autocomplete="new-password" placeholder="รหัสผ่านเริ่มต้น" style="width:100px"></td><td></td><td><button class="btn s p" onclick="saveUserRow(null)">＋ เพิ่ม</button></td></tr>
+  </tbody></table></div><div class="muted" style="font-size:12px;margin-top:8px">ทีมสมัครเองได้ที่ปุ่ม "สมัครใช้งาน" หน้าเข้าสู่ระบบ แล้วอนุมัติที่นี่ — หรือเพิ่มบัญชีให้เองที่แถวล่างสุด แล้วแจ้งชื่อผู้ใช้และรหัสผ่านเริ่มต้น (อย่างน้อย 8 ตัวอักษร)</div></div>`,'lg');
 }
+function linkArg(name,display,note){const v=document.querySelector(`[data-lk="${name}"]`).value;if(v==='+'){const [role,dept]=String(note||'').split(/\s*\/\s*/);return {newMember:{name:display,role:role||'',dept:dept||'',color:COLORS[DB.members.length%COLORS.length]}};}return {memberId:v};}
 async function decideUser(name,decision){
-  try{await gsCall({action:'saveUser',username:name,displayName:document.querySelector(`[data-dn="${name}"]`).value,role:document.querySelector(`[data-role="${name}"]`).value,decision});
-    toast(decision==='approve'?'อนุมัติ '+name+' แล้ว — แจ้งให้เข้าสู่ระบบได้เลย':'ไม่อนุมัติคำขอของ '+name);openUsers();}catch(e){toast(e.message);}}
+  const u=USERS.find(x=>x.username===name)||{},ok=decision==='approve';if(ok&&document.querySelector(`[data-lk="${name}"]`).value==='?'){toast('เลือกก่อนว่าจะเชื่อมกับบุคลากรคนไหน เพิ่มเป็นคนใหม่ หรือยังไม่เชื่อม');return;}
+  try{await gsCall(Object.assign({action:'saveUser',username:name,displayName:document.querySelector(`[data-dn="${name}"]`).value,role:document.querySelector(`[data-role="${name}"]`).value,decision},ok?linkArg(name,u.displayName,u.note):{}));
+    toast(ok?'อนุมัติ '+name+' แล้ว — แจ้งให้เข้าสู่ระบบได้เลย':'ไม่อนุมัติคำขอของ '+name);await gsPull();openUsers();}catch(e){toast(e.message);}}
 async function saveUserRow(name){
-  const q=name?{username:name,displayName:document.querySelector(`[data-dn="${name}"]`).value,role:document.querySelector(`[data-role="${name}"]`).value,active:document.querySelector(`[data-act="${name}"]`).checked,password:document.querySelector(`[data-pw="${name}"]`).value}
-    :{username:$('nuU').value.trim().toLowerCase(),displayName:$('nuD').value.trim(),role:document.querySelector('[data-role="__new"]').value,password:$('nuP').value};
-  try{await gsCall(Object.assign({action:'saveUser'},q));toast('บันทึกผู้ใช้แล้ว');openUsers();}catch(e){toast(e.message);}
+  const dn=name?document.querySelector(`[data-dn="${name}"]`).value.trim():$('nuD').value.trim();
+  const q=name?{username:name,displayName:dn,role:document.querySelector(`[data-role="${name}"]`).value,active:document.querySelector(`[data-act="${name}"]`).checked,password:document.querySelector(`[data-pw="${name}"]`).value}
+    :{username:$('nuU').value.trim().toLowerCase(),displayName:dn,role:document.querySelector('[data-role="__new"]').value,password:$('nuP').value};
+  try{await gsCall(Object.assign({action:'saveUser'},q,linkArg(name||'__new',dn||q.username,(USERS.find(x=>x.username===name)||{}).note)));toast('บันทึกผู้ใช้แล้ว');await gsPull();openUsers();}catch(e){toast(e.message);}
 }
+async function openLink(mid){const m=memberById(mid);let us=[];try{us=(await gsCall({action:'users'})).users;}catch(e){toast(e.message);return;}
+  const cur=us.find(u=>u.memberId===mid),free=us.filter(u=>!u.memberId&&u.status!=='rejected'&&u.status!=='pending').sort((a,b)=>simName(b.displayName,m.name)-simName(a.displayName,m.name)),pend=us.filter(u=>u.status==='pending').length;
+  openModal(`<div class="mh">บัญชีผู้ใช้ของ ${esc(m.name)}<button class="x" onclick="closeModal()">×</button></div><div class="mb">${cur?`<div class="banner info">เชื่อมกับ <b class="mono">${esc(cur.username)}</b> (${esc(cur.displayName)}) · ${ROLE_TH[cur.role]}</div><div class="muted">ยกเลิกการเชื่อมแล้ว งานที่มอบหมายไว้ในแผนยังอยู่ครบ แต่ผู้ใช้นี้จะไม่เห็นโครงการจนกว่าจะเชื่อมใหม่</div>`
+    :free.length?`<div class="f"><label for="lkU">เลือกบัญชีที่เป็นคนเดียวกัน</label><select id="lkU"><option value="">— เลือก —</option>${free.map(u=>`<option value="${esc(u.username)}">${esc(u.displayName)} (${esc(u.username)})${simName(u.displayName,m.name)>=.6?' — ชื่อใกล้เคียง':''}</option>`).join('')}</select></div>`:'<div class="muted">ไม่มีบัญชีที่รอเชื่อม</div>'}${pend&&!cur?`<div class="muted" style="margin-top:8px">มีคำขอสมัครรออนุมัติ ${pend} รายการ — เชื่อมได้ตอนอนุมัติ</div>`:''}</div>
+    <div class="mf"><button class="btn" onclick="openUsers()">จัดการผู้ใช้งาน</button><span class="sp"></span><button class="btn" onclick="closeModal()">ปิด</button>${cur?'<button class="btn d" id="lkOk">ยกเลิกการเชื่อม</button>':free.length?'<button class="btn p" id="lkOk">เชื่อม</button>':''}</div>`,'sm');
+  if($('lkOk'))$('lkOk').onclick=async()=>{const u=cur||free.find(x=>x.username===$('lkU').value);if(!u){toast('เลือกบัญชีก่อน');return;}
+    try{await gsCall({action:'saveUser',username:u.username,displayName:u.displayName,role:u.role,active:u.active,memberId:cur?'':mid});closeModal();await gsPull();renderAll();toast(cur?'ยกเลิกการเชื่อมแล้ว':'เชื่อมบัญชีแล้ว');}catch(e){toast(e.message);}};}
+function openMerge(id){const m=memberById(id);const L=DB.members.filter(x=>x.id!==id).sort((a,b)=>simName(b.name,m.name)-simName(a.name,m.name));if(!L.length){toast('ไม่มีชื่ออื่นให้รวม');return;}
+  if(Store.dirty.size){toast('กำลังบันทึกข้อมูล รอสักครู่แล้วลองใหม่');return;}
+  openModal(`<div class="mh">รวมชื่อซ้ำ<button class="x" onclick="closeModal()">×</button></div><div class="mb"><div class="banner warn">ชื่อ <b>${esc(m.name)}</b> จะถูกลบ แล้วย้ายงาน ทีม วันลา และบัญชีผู้ใช้ไปอยู่กับชื่อที่เลือก — ย้อนกลับไม่ได้</div>
+    <div class="f"><label for="mgT">ชื่อที่จะเก็บไว้</label><select id="mgT"><option value="">— เลือก —</option>${L.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.role?' · '+esc(x.role):''}${simName(x.name,m.name)>=.6?' — ชื่อใกล้เคียง':''}</option>`).join('')}</select></div></div>
+    <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn d" id="mgOk">รวมชื่อ</button></div>`,'sm');
+  $('mgOk').onclick=async()=>{const to=$('mgT').value;if(!to){toast('เลือกชื่อที่จะเก็บไว้ก่อน');return;}$('mgOk').disabled=true;
+    try{const j=await gsCall({action:'mergeMembers',from:id,to});closeModal();await gsPull();renderAll();toast('รวมชื่อแล้ว — ปรับข้อมูลใน '+j.projects+' โครงการ');}catch(e){toast(e.message);if($('mgOk'))$('mgOk').disabled=false;}};}
 function openGsSetup(){
   const cur=gsApi();const code=($('gsCode')||{}).textContent||'';
   const team=cur?location.origin+location.pathname+'?api='+encodeURIComponent(cur):'';
@@ -2332,11 +2438,11 @@ function calEvents(p,o){ // o:{from,to,taskId,members:Set|null,ot:boolean}
 }
 let CAL={p:null,o:null,ev:[],status:{},orph:[]};
 function openCalendar(taskId){
-  const p=proj();if(!p){toast('กรุณาเลือกโปรเจกต์');return;}
+  const p=proj();if(!p){toast('กรุณาเลือกโปรเจกต์');return;}if(!planOK(p))return;
   let from=todayStr(),to=addDays(from,13);
   if(taskId!=null){const i=sched(p).info[taskId];if(i&&i.s){from=i.s>from?i.s:from;to=i.f>from?i.f:from;}}
   CAL={p,o:{from,to,taskId:taskId??null,members:null,ot:true,invite:false},ev:[],status:{},orph:[]};
-  const team=projTeam(p).map(x=>x.m);const canPush=Store.mode==='gs'&&GS.user&&GS.user.role!=='viewer';
+  const team=projTeam(p).map(x=>x.m);const canPush=Store.mode==='gs'&&GS.user&&canPlan(p);
   const t=taskId!=null?p.tasks.find(x=>x.id===taskId):null;
   openModal(`<div class="mh">📅 ลงนัดในปฏิทิน — ${esc(p.code||p.name)}${t?' · '+esc(t.name):''}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb">
@@ -2744,6 +2850,81 @@ function renderDash(){
       <div class="legend" style="margin-top:8px"><span><i style="background:#8fb1f7"></i>มีงาน</span><span><i style="background:#f08b96"></i>งานชนช่วงเวลา</span><span><i style="background:#d5d8de"></i>ลา</span><span><i style="background:#e9f6ee"></i>ว่าง</span></div>`:'<div class="muted">ยังไม่มีบุคลากรที่ถูกมอบหมายงาน</div>'}</div>`;
 }
 
+/* ═══════════════ สิทธิ์ผู้ใช้ (ฐานข้อมูลตรวจซ้ำทุกครั้ง — ส่วนนี้ใช้จัดหน้าจอ) ═══════════════ */
+var SHADOW=[]; // โครงการที่ไม่มีสิทธิ์เห็น: มีเฉพาะช่วงเวลา ใช้แสดง "ไม่ว่าง"
+var LINK_WAIT='<div style="font-size:16px;font-weight:600;margin-bottom:6px">รอผู้ดูแลเชื่อมบัญชี</div>บัญชีนี้ใช้งานได้แล้ว แต่ยังไม่ได้เชื่อมกับรายชื่อบุคลากร กรุณาแจ้งผู้ดูแลระบบ เมื่อเชื่อมแล้วโครงการและงานของคุณจะแสดงที่นี่';
+function isAdmin(){return Store.mode==='gs'&&!!GS.user&&GS.user.role==='admin';}
+function isFull(){return Store.mode!=='gs'||(!!GS.user&&['admin','manager'].includes(GS.user.role));}
+function myId(){return Store.mode==='gs'&&GS.user&&GS.user.memberId||'';}
+function meM(){return memberById(myId());}
+function isLead(p){const id=myId();return !!(p&&id&&GS.user.role==='member'&&(p.team||[]).some(x=>x.id===id&&x.lead));}
+function canPlan(p){return isFull()||isLead(p);}
+const isMine=(t,mid)=>!!mid&&((t.assignees||[]).includes(mid)||Object.values(t.daily||{}).some(a=>a.includes(mid)));
+function canProg(p,t){return Store.mode==='gs'&&!!GS.user&&!isSum(t)&&(canPlan(p)||(GS.user.role==='member'&&isMine(t,myId())));}
+function planOK(p){if(canPlan(p))return true;toast('คุณไม่มีสิทธิ์แก้แผนของโครงการนี้');return false;}
+function fullOK(){if(isFull())return true;toast('เฉพาะผู้ดูแลระบบและผู้จัดการ');return false;}
+function applyPerm(){const c=document.body.classList;c.toggle('no-gs',Store.mode!=='gs');c.toggle('no-full',!isFull());c.toggle('no-plan',!canPlan(proj()));c.toggle('no-lead',!(isFull()||DB.projects.some(canPlan)));}
+
+/* ═══════════════ งานของฉัน ═══════════════ */
+function myDates(p,t,i,mid){ // วันทำงานของฉันในงานนี้ (ช่วงตามแผน + ช่วงคาดการณ์)
+  if(!i||i.cyc||i.empty)return [];const a=i.as||(i.ps<i.s?i.ps:i.s),b=i.f>i.pf?i.f:i.pf;
+  return dateRange(a,b).filter(d=>isWorkDay(p,d)&&assigneesOn(t,d).includes(mid));}
+function myTasks(mid){const dd=DD(),G={late:[],today:[],next:[],later:[],done:[]};
+  DB.projects.filter(p=>p.status!=='closed').forEach(p=>{const S=sched(p);leaves(p).forEach(t=>{if(!isMine(t,mid))return;const i=S.info[t.id];if(!i||i.cyc)return;
+    const x={p,t,i,pc:tp(t),ds:myDates(p,t,i,mid)};
+    if(x.pc>=100){G.done.push(x);return;}
+    const main=(t.assignees||[]).includes(mid);x.nx=x.ds.find(d=>d>dd);x.now=x.ds.includes(dd);
+    if(i.pf<dd&&(main||x.now||x.nx))G.late.push(x);else if(x.now)G.today.push(x);
+    else if(x.nx&&x.nx<=addDays(dd,7))G.next.push(x);else if(x.nx||main)G.later.push(x);});});
+  ['late','today'].forEach(k=>G[k].sort((a,b)=>a.i.pf<b.i.pf?-1:1));['next','later'].forEach(k=>G[k].sort((a,b)=>(a.nx||'9')<(b.nx||'9')?-1:1));
+  G.done.sort((a,b)=>(a.t.actualFinish||'')<(b.t.actualFinish||'')?1:-1);return G;}
+function myRow(x,k){const {p,t,i}=x,mid=myId(),dd=DD();const day=k==='today'||(k==='late'&&x.now)?dd:x.nx;
+  const wait=(t.preds||[]).filter(r=>r.type==='FS').map(r=>p.tasks.find(q=>q.id===r.id)).filter(q=>q&&tp(q)<100);
+  return `<div class="mt" style="border-left:4px solid ${p.color}"><div class="bd"><div class="nm">${esc(t.name)}${i.crit&&k!=='done'?' <span class="pill red">วิกฤต</span>':''}</div>
+    <div class="meta"><span title="${esc(p.name)}">${esc(p.code||p.name)}</span><span>${fmtD(i.ps)} – ${fmtD(i.pf)}</span>${k==='late'?`<span class="c-red">เลยกำหนด ${diffDays(i.pf,dd)} วัน</span>`:''}${k!=='done'&&day?`<span>${k==='next'||k==='later'?'เริ่มงานของฉัน '+fmtDw(day)+' · ':''}${slotRange(slotsOn(t,day,mid))}</span>`:''}${k==='done'&&t.actualFinish?`<span class="c-green">เสร็จ ${fmtD(t.actualFinish)}</span>`:''}</div>
+    ${wait.length&&k!=='done'?`<div class="meta c-amber">รองานก่อนหน้า: ${wait.map(q=>esc(q.name)+' ('+Math.round(tp(q))+'%)').join(', ')}</div>`:''}</div>
+    <div class="pr"><span class="mono">${pct1(x.pc)}%</span><div class="prog"><i style="width:${x.pc}%;background:${x.pc>=100?'var(--green)':'var(--blue)'}"></i></div></div>
+    <div class="ac">${canProg(p,t)?`<button class="btn ${k==='done'?'':'p'}" onclick="openMyProg('${esc(p.id)}',${t.id})">อัปเดต %</button>`:''}<button class="btn" onclick="openTaskView('${esc(p.id)}',${t.id})">รายละเอียด</button></div></div>`;}
+function renderMy(){
+  const el=$('v-my'),me=meM(),dd=DD();
+  if(!me){el.innerHTML=`<div class="my"><div class="card empty">${isFull()?`<div style="font-size:16px;font-weight:600;margin-bottom:6px">บัญชีนี้ยังไม่ได้เชื่อมกับบุคลากร</div><div style="margin-bottom:14px">เชื่อมกับชื่อของคุณเพื่อดูงานที่ได้รับมอบหมายในหน้านี้ ส่วนเมนูอื่นใช้งานได้ตามปกติ</div>${isAdmin()?'<button class="btn p" onclick="openUsers()">🔗 เชื่อมบัญชี</button>':'กรุณาแจ้งผู้ดูแลระบบ'}`:LINK_WAIT}</div></div>`;return;}
+  const G=myTasks(me.id),P=DB.projects.filter(p=>projTeam(p).some(x=>x.m.id===me.id)).sort((a,b)=>(a.status==='closed')-(b.status==='closed'));
+  const sec=(k,l,c,empty)=>G[k].length||empty?`<div class="my-sec">${l} <span class="pill ${c}">${G[k].length}</span></div>${G[k].map(x=>myRow(x,k)).join('')||`<div class="muted">${empty}</div>`}`:'';
+  const fold=(k,l,c)=>G[k].length?`<details style="margin-top:18px"${UI['myO_'+k]?' open':''} ontoggle="UI.myO_${k}=this.open"><summary style="cursor:pointer;font-weight:600;font-size:14px;margin-bottom:8px">${l} <span class="pill ${c}">${G[k].length}</span></summary>${G[k].slice(0,50).map(x=>myRow(x,k)).join('')}</details>`:'';
+  const lv=(me.leaves||[]).filter(d=>d>=dd).slice(0,6);
+  el.innerHTML=`<div class="my"><div class="hd">${avatar(me)}<h2>งานของ${esc(me.name)}</h2><span class="muted">${fmtDw(dd)}${ddManual()?' (กำหนด Data Date เอง)':''}${lv.length?' · วันลาที่จะถึง: '+lv.map(fmtS).join(', '):''}</span></div>
+  ${GS.user.role==='viewer'?'<div class="banner info">บัญชีนี้มีสิทธิ์ดูอย่างเดียว</div>':''}
+  ${sec('late','เลยกำหนด','red')}${sec('today','วันนี้','blue','วันนี้ไม่มีงานที่มอบหมายไว้')}${sec('next','7 วันข้างหน้า','amber','ไม่มีงานเริ่มใหม่ใน 7 วันข้างหน้า')}${fold('later','งานถัดไป','gray')}${fold('done','เสร็จแล้ว','green')}
+  <div class="my-sec" style="margin-top:26px">โครงการของฉัน <span class="pill gray">${P.length}</span></div>
+  ${P.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))">${P.map(p=>{const st=projStats(p),ro=projRole(p,me.id),ld=(p.team||[]).some(x=>x.id===me.id&&x.lead),n=leaves(p).filter(t=>isMine(t,me.id)),dn=n.filter(t=>tp(t)>=100).length;
+    return `<div class="card pcard" style="border-top-color:${p.color};cursor:pointer" onclick="useProject('${esc(p.id)}')"><div><b>${esc(p.name)}</b> <span class="pill ${STATUS[p.status][1]}">${STATUS[p.status][0]}</span></div>
+    <div class="muted" style="font-size:12px">${esc(p.code||'—')}${ro?' · '+esc(ro):''}${ld?' · <b class="c-blue">หัวหน้าโครงการ</b>':''}</div>
+    <div style="display:flex;justify-content:space-between;font-size:12px"><span>ความก้าวหน้า ${pct1(st.actual)}%</span><span class="muted">แผน ${pct1(st.plan)}%</span></div><div class="prog"><i style="width:${st.actual}%;background:${p.color}"></i></div>
+    <div class="muted" style="font-size:12px">งานของฉันเสร็จ ${dn}/${n.length} · คาดว่าโครงการเสร็จ ${fmtD(st.S.forecastFinish)}</div></div>`;}).join('')}</div>`:'<div class="card empty">ยังไม่มีโครงการที่คุณอยู่ในทีม</div>'}</div>`;
+}
+const plogHtml=t=>(t.plog||[]).length?`<div class="sec">ประวัติการอัปเดต</div><div style="max-height:210px;overflow:auto">${t.plog.slice().reverse().map(h=>`<div class="plog"><b>${pct1(+h.from||0)}% → ${pct1(+h.to||0)}%</b> · ${esc(h.by)} <span class="muted">${esc(new Date(h.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}))}${h.d?' · งานวันที่ '+fmtD(h.d):''}</span>${h.note?`<div>${esc(h.note)}</div>`:''}</div>`).join('')}</div>`:'';
+function openTaskView(pid,tid){const p=DB.projects.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid);if(!t)return;const i=sched(p).info[tid]||{};
+  const ppl=[...new Set([...(t.assignees||[]),...Object.values(t.daily||{}).flat()])].map(memberById).filter(Boolean);const pre=(t.preds||[]).map(r=>p.tasks.find(q=>q.id===r.id)).filter(Boolean);
+  const mid=myId(),ds=mid&&isMine(t,mid)?myDates(p,t,i,mid):[];const row=(a,b)=>`<tr><td class="muted" style="width:120px;vertical-align:top">${a}</td><td>${b}</td></tr>`;
+  openModal(`<div class="mh">${esc(t.name)}<button class="x" onclick="closeModal()">×</button></div><div class="mb"><table class="t"><tbody>
+    ${row('โครงการ',esc((p.code?p.code+' · ':'')+p.name))}${row('ความก้าวหน้า',pct1(tp(t))+'%'+(i.crit&&tp(t)<100?' <span class="pill red">งานวิกฤต</span>':''))}${row('แผน',fmtDw(i.ps)+' – '+fmtDw(i.pf)+' ('+t.dur+' วันทำงาน)')}
+    ${row('เริ่มจริง / เสร็จจริง',fmtD(t.actualStart)+' / '+fmtD(t.actualFinish))}${row('เวลาทำงาน',slotRange(taskSlots(t)))}${row('ผู้รับผิดชอบ',ppl.map(m=>avatar(m,20)+' '+esc(m.name)).join('<br>')||'—')}
+    ${row('งานก่อนหน้า',pre.map(q=>esc(q.name)+' ('+Math.round(tp(q))+'%)').join('<br>')||'—')}${ds.length?row('วันงานของฉัน',ds.slice(0,31).map(fmtS).join(', ')+(ds.length>31?' …':'')):''}${t.note?row('หมายเหตุ',esc(t.note).replace(/\n/g,'<br>')):''}</tbody></table>${plogHtml(t)}</div>
+    <div class="mf"><button class="btn" onclick="closeModal();useProject('${esc(pid)}')">เปิดแผนงาน</button><span class="sp"></span><button class="btn" onclick="closeModal()">ปิด</button>${canProg(p,t)?`<button class="btn p" onclick="openMyProg('${esc(pid)}',${tid})">อัปเดต %</button>`:''}</div>`);}
+function openMyProg(pid,tid){const p=DB.projects.find(x=>x.id===pid),t=p&&p.tasks.find(x=>x.id===tid);if(!t||!canProg(p,t))return;const td=todayStr();
+  const others=d=>{const map=hasDP(t)?t.dp:dpEstimate(p,t,d);return Object.keys(map).reduce((a,k)=>k===d?a:a+(+map[k]||0),0);};const cur=hasDP(t)?Math.min(100,dpSum(t)):+t.pct||0;
+  openModal(`<div class="mh">อัปเดต %<button class="x" onclick="closeModal()">×</button></div><div class="mb"><div style="font-weight:600;margin-bottom:2px">${esc(t.name)}</div><div class="muted" style="margin-bottom:14px">${esc(p.code||p.name)} · ปัจจุบัน ${pct1(cur)}%</div>
+    <div class="fr"><div class="f"><label for="mpD">งานของวันที่</label><input type="date" id="mpD" value="${td}" max="${td}"></div><div class="f"><label for="mpC">% สะสมหลังทำงาน</label><input type="number" id="mpC" min="0" max="100" step="any" inputmode="decimal" value="${Math.round(cur*10)/10}"></div></div>
+    <input type="range" id="mpR" min="0" max="100" step="5" value="${cur}" aria-label="% สะสม" style="width:100%"><div style="display:flex;gap:6px;margin:8px 0 14px">${[5,10,25].map(n=>`<button class="btn s" data-add="${n}">+${n}%</button>`).join('')}<button class="btn s g" data-add="100">เสร็จ 100%</button></div>
+    <div class="f"><label for="mpN">หมายเหตุ (ไม่บังคับ)</label><textarea id="mpN" maxlength="500" placeholder="เช่น ติดฝนช่วงบ่าย / รอวัสดุ"></textarea></div><div id="mpI" class="muted" style="font-size:12px;margin-top:8px"></div>${plogHtml(t)}</div>
+    <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" id="mpOk">บันทึก</button></div>`,'sm');
+  const C=$('mpC'),R=$('mpR'),D=$('mpD');const val=()=>Math.round(((+C.value||0)-others(D.value||td))*100)/100;
+  const info=()=>{const v=val();$('mpI').className=v<-0.05?'c-red':'muted';$('mpI').textContent=v<-0.05?`ลดต่ำกว่า ${pct1(others(D.value||td))}% ไม่ได้ เพราะเป็น % ของวันอื่นที่บันทึกไว้แล้ว — เลือกวันที่ที่กรอกผิดเพื่อแก้`:`บันทึกเป็นงานของวันที่ ${fmtD(D.value||td)} = ${pct1(Math.max(0,v))}%`;$('mpOk').disabled=v<-0.05||C.value===''||+C.value>100;};
+  C.oninput=()=>{R.value=C.value;info();};R.oninput=()=>{C.value=R.value;info();};D.onchange=info;document.querySelectorAll('#mdl [data-add]').forEach(b=>b.onclick=()=>{C.value=Math.min(100,Math.round(((+C.value||0)+ +b.dataset.add)*10)/10);R.value=C.value;info();});info();
+  $('mpOk').onclick=async()=>{const d=D.value||td,b=$('mpOk'),v=Math.max(0,val());b.disabled=true;b.textContent='กำลังบันทึก…';
+    try{const j=await gsCall({action:'progress',key:'projects/'+pid,taskId:tid,date:d,value:v,est:hasDP(t)?undefined:dpEstimate(p,t,d),note:$('mpN').value});gsApply([j.doc]);closeModal();renderAll();toast('บันทึกแล้ว');}
+    catch(e){if($('mpOk')){b.disabled=false;b.textContent='บันทึก';}toast(e.message==='forbidden'?'คุณไม่ได้รับผิดชอบงานนี้แล้ว — กำลังโหลดข้อมูลล่าสุด':e.message==='network'?'ไม่มีสัญญาณอินเทอร์เน็ต — ยังไม่ได้บันทึก กรุณาลองใหม่':'บันทึกไม่สำเร็จ: '+e.message);if(e.message==='forbidden'){closeModal();gsPull();}}};}
+
 initStore();
 </script>
 <script type="text/plain" id="gsCode">/**
@@ -2781,7 +2962,7 @@ function sheet_(name, header) {
   return sh;
 }
 const DATA_H = ['key', 'updatedAt', 'updatedBy', 'deleted', 'json'];
-const USER_H = ['username', 'displayName', 'role', 'salt', 'passHash', 'active', 'createdAt', 'lastLogin', 'status', 'note'];
+const USER_H = ['username', 'displayName', 'role', 'salt', 'passHash', 'active', 'createdAt', 'lastLogin', 'status', 'note', 'memberId'];
 const LOG_H = ['time', 'user', 'action', 'key'];
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -2796,9 +2977,13 @@ function hash_(salt, pass) {
   const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + '|' + pass, Utilities.Charset.UTF_8);
   return d.map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
 }
+// สิทธิ์: admin = ผู้ดูแลระบบ · manager = ทุกโครงการ · member = เฉพาะโครงการที่อยู่ในทีม · viewer = ดูอย่างเดียว (เฉพาะโครงการที่อยู่ในทีม)
+const ROLES = ['admin', 'manager', 'member', 'viewer'];
+const PW_MIN = 8;                          // ความยาวขั้นต่ำของรหัสผ่านที่ตั้งใหม่
+function role_(r) { r = String(r || ''); return r === 'editor' || !r ? 'member' : ROLES.indexOf(r) >= 0 ? r : 'viewer'; }   // 'editor' (รุ่นเดิม) → member
 function users_() {
   const sh = sheet_('users', USER_H); const v = sh.getDataRange().getValues(); const out = [];
-  for (let i = 1; i < v.length; i++) if (v[i][0]) out.push({ row: i + 1, username: String(v[i][0]), displayName: String(v[i][1]), role: String(v[i][2] || 'editor'), salt: String(v[i][3]), passHash: String(v[i][4]), active: v[i][5] !== false && String(v[i][5]).toUpperCase() !== 'FALSE', createdAt: v[i][6], lastLogin: v[i][7], status: String(v[i][8] || ''), note: String(v[i][9] || '') });
+  for (let i = 1; i < v.length; i++) if (v[i][0]) out.push({ row: i + 1, username: String(v[i][0]), displayName: String(v[i][1]), role: role_(v[i][2]), salt: String(v[i][3]), passHash: String(v[i][4]), active: v[i][5] !== false && String(v[i][5]).toUpperCase() !== 'FALSE', createdAt: v[i][6], lastLogin: v[i][7], status: String(v[i][8] || ''), note: String(v[i][9] || ''), memberId: String(v[i][10] || '') });
   return out;
 }
 function tokGet_(tok) { const v = PropertiesService.getScriptProperties().getProperty('tk_' + tok); try { return v ? JSON.parse(v) : null; } catch (e) { return null; } }
@@ -2814,7 +2999,7 @@ function auth_(token) {
   return u;
 }
 function log_(user, action, key) { try { sheet_('log', LOG_H).appendRow([new Date(), user, action, key || '']); } catch (e) {} }
-function pub_(u) { return { username: u.username, displayName: u.displayName, role: u.role, active: u.active, lastLogin: u.lastLogin, status: u.status || '', note: u.note || '', createdAt: u.createdAt }; }
+function pub_(u) { return { username: u.username, displayName: u.displayName, role: u.role, active: u.active, lastLogin: u.lastLogin, status: u.status || '', note: u.note || '', createdAt: u.createdAt, memberId: u.memberId || '' }; }
 
 function readAll_(since) {
   const sh = sheet_('data', DATA_H); const v = sh.getDataRange().getValues(); const docs = [];
@@ -2839,13 +3024,125 @@ function write_(key, data, by, del) {
   return ts;
 }
 
-// ข้อมูลเดิมที่ย้ายมาจากเวอร์ชันบน claude.ai (นำเข้าอัตโนมัติครั้งแรกเมื่อแผ่นงาน data ยังว่าง)
-const SEED = [{"key":"projects/p_mw7gna2jg6cmh","data":{"code":"DW690801","color":"#2f6fed","createdAt":1794120205805,"dataDate":"2026-11-08","holidays":[],"id":"p_mw7gna2jg6cmh","name":"แผนงานโครงการตรวจสอบอาคารและโครงสร้าง เพื่อจัดทำแบบการดัดแปลงอาคาร โรงงาน บริษัท ไทยฮอนด้า จำกัด","nextTask":26,"owner":"","progressLog":[],"startDate":"2026-11-16","tasks":[{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":0,"id":7,"name":"งานเตรียมการ","note":"","parent":null,"pct":0,"plannedStart":"","preds":[],"type":"summary","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":10,"id":1,"name":"งานรวบรวมเอกสารและวางแผนโครงการ","note":"","parent":7,"pct":0,"plannedStart":"2026-11-16","preds":[],"type":"task","wbs":"1.1","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":14,"id":2,"name":"จัดเตรียมไฟล์ Auto CAD สำหรับการตั้งต้นเขียนแบบอาคาร (ฝ่ายโรงงานเป็นผู้จัดเตรียมและส่งมอบ)","note":"","parent":7,"pct":0,"plannedStart":"","preds":[{"id":1,"lag":0,"type":"FS"}],"type":"task","wbs":"1.2","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":0,"id":8,"name":"งานสำรวจส่วนอาคาร Sokie","note":"","parent":null,"pct":0,"plannedStart":"","preds":[],"type":"summary","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":21,"id":3,"name":"สำรวจการจัดทำระยะอาคาร-ความสูงอาคาร ส่วนต่อเติม Sokie","note":"","parent":8,"pct":0,"plannedStart":"","preds":[{"id":2,"lag":-1,"type":"FS"}],"type":"task","wbs":"2.1","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":14,"id":4,"name":"งานสำรวจรูปแบบโครงสร้างต่อเติม (ส่วนเหนือดิน-ฝ้า) ของส่วนอาคารต่อเติม Sokie","note":"","parent":8,"pct":0,"plannedStart":"","preds":[{"id":3,"lag":1,"type":"FS"}],"type":"task","wbs":"2.2","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":3,"id":5,"name":"งานจาะสำรวจดินข้างอาคาร Sokie","note":"","parent":8,"pct":0,"plannedStart":"","preds":[{"id":4,"lag":3,"type":"FS"}],"type":"task","wbs":"2.3","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":14,"id":10,"name":"งานขุดสำรวจรูปแบบโครงสร้างส่วนใต้ดินของส่วนต่อเติม","note":"","parent":8,"pct":0,"plannedStart":"","preds":[{"id":4,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":7,"id":11,"name":"งานสำรวจระบบดับเพลิงเดิม เพื่อวางแผนจัดการหรือออกแบบการต่อเติมระบบ Sokie","note":"","parent":8,"pct":0,"plannedStart":"","preds":[{"id":3,"lag":-5,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":0,"id":12,"name":"งานสำรวจส่วนอาคาร Factory 3","note":"","parent":null,"pct":0,"plannedStart":"","preds":[],"type":"summary","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":21,"id":13,"name":"สำรวจการจัดทำระยะอาคาร-ความสูงอาคาร ส่วนต่อเติม Factory 3","note":"","parent":12,"pct":0,"plannedStart":"","preds":[{"id":10,"lag":7,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":14,"id":14,"name":"งานสำรวจรูปแบบโครงสร้างต่อเติม (ส่วนเหนือดิน-ฝ้า) ของส่วนอาคารต่อเติม Factory 3","note":"","parent":12,"pct":0,"plannedStart":"","preds":[{"id":13,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":4,"id":15,"name":"งานเจาะสำรวจดินข้างอาคาร Factory 3","note":"","parent":12,"pct":0,"plannedStart":"","preds":[{"id":14,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":7,"id":16,"name":"งานขุดและสำรวจรูปแบบโครงสร้างส่วนใต้ดินของส่วนต่อเติม อาคาร Factory 3","note":"","parent":12,"pct":0,"plannedStart":"","preds":[{"id":14,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":0,"id":9,"name":"งานจัดทำแบบสำรวจ ออกแบบระบบ และเอกสารประกอบ","note":"","parent":null,"pct":0,"plannedStart":"","preds":[],"type":"summary","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":30,"id":6,"name":"งานออกแบบการจัดทำระบบดับเพลิงเพิ่มเติมสำหรับพื้นที่ต่อเติมของอาคาร Sokie","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":2,"lag":7,"type":"FS"}],"type":"task","wbs":"2.4","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":7,"id":17,"name":"งานสรุปรูปแบบโครงสร้างและแบบต่อเติมอาคาร Sokie","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":11,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":5,"id":18,"name":"งานสรุปแบบโครงสร้างและส่วนต่อเติมอาคาร Factory 3","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":16,"lag":4,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":28,"id":19,"name":"งานจัดทำแบบส่วนต่อเติมอาคาร Sokie","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":17,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":28,"id":20,"name":"งานจัดทำแบบส่วนต่อเติมอาคาร Factory 3","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":18,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":21,"id":21,"name":"งานจัดทำรายการคำนวณออกแบบชิ้นส่วนโครงสร้างอาคาร Sokie (เอกสารประกอบ)","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":17,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":21,"id":22,"name":"งานจัดทำรายการคำนวณออกแบบชิ้นส่วนโครงสร้างอาคาร Factory 3 (เอกสารประกอบ)","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":18,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":14,"id":23,"name":"ส่งแบบและเอกสารประกอบให้แก่โรงงาน เพื่อตรวจสอบความถูกต้องรอบที่ 1","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":20,"lag":0,"type":"FS"},{"id":19,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":21,"id":24,"name":"รวบรวมเอกสารและข้อมูลประกอบการขออนุญาตดัดแปลง","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":23,"lag":0,"type":"FS"}],"type":"task","wbs":"","weight":""},{"actualFinish":"","actualStart":"","assignees":[],"daily":{},"dur":14,"id":25,"name":"ส่งแบบแก้ไขและยื่นเอกสารขออนุญาตต่อหน่วยงานราชการ","note":"","parent":9,"pct":0,"plannedStart":"","preds":[{"id":24,"lag":5,"type":"FS"}],"type":"task","wbs":"","weight":""}],"updatedAt":1794124368969,"workdays":[1,2,3,4,5,6,0]}},{"key":"team/main","data":{"members":[{"active":true,"color":"#c4ed31","dept":"โครงสร้าง","email":"","id":"m_mw7h7hcxo1iqa","leaves":[],"name":"ปฏิภาณ มูลศรี","phone":"","role":"วิศวกรโยธา"},{"active":true,"color":"#1f509e","dept":"โครงสร้าง","email":"","id":"m_mw7h848m6kmqa","leaves":[],"name":"ราชย์ มณี","phone":"","role":"วิศวกรโยธา"},{"active":true,"color":"#e67c73","dept":"โครงสร้าง","email":"","id":"m_mw7k1tufkl05y","leaves":[],"name":"สิริพงศ์ เกิดบุญมา","phone":"","role":"ผู้จัดการวิศวกรรมโครงสร้าง"}],"updatedAt":1794125807008}}];
-function seedIfEmpty_() {
-  const p = PropertiesService.getScriptProperties(); if (p.getProperty('seeded')) return;
-  const sh = sheet_('data', DATA_H);
-  if (sh.getLastRow() <= 1) SEED.forEach(d => write_(d.key, d.data, 'migrated', false));
-  p.setProperty('seeded', '1');
+/* ═══════ สิทธิ์เข้าถึงข้อมูล (กรองที่ฝั่งฐานข้อมูล ไม่ใช่แค่ซ่อนหน้าจอ) ═══════ */
+const full_ = u => u.role === 'admin' || u.role === 'manager';
+const pid_ = key => String(key).replace(/^projects\//, '');
+const arr_ = a => Array.isArray(a) ? a : [];
+function assigned_(t, mid) { return !!mid && (arr_(t.assignees).indexOf(mid) >= 0 || Object.keys(t.daily || {}).some(d => arr_(t.daily[d]).indexOf(mid) >= 0)); }
+function inProject_(p, mid) { return !!mid && (arr_(p.team).some(x => x && x.id === mid) || arr_(p.tasks).some(t => assigned_(t, mid))); }
+function leads_(u, p) { return u.role === 'member' && !!u.memberId && arr_(p.team).some(x => x && x.id === u.memberId && x.lead === true); }
+function canPlan_(u, p) { return full_(u) || leads_(u, p); }
+function doc_(key) { return readAll_(0).find(d => d.key === key) || null; }
+function members_() { const d = doc_('team/main'); return d && d.data ? arr_(d.data.members) : []; }
+
+// โครงการที่ผู้ใช้ไม่มีสิทธิ์เห็น → ส่งเฉพาะข้อมูลวันเวลาเพื่อคำนวณ "ไม่ว่าง" (ไม่มีชื่อโครงการ ชื่องาน หรือ % ใด ๆ ที่ระบุตัวโครงการได้)
+function shadow_(p) {
+  return { id: 'x_' + hash_('shadow', String(p.id)).slice(0, 12), shadow: true, name: 'โครงการอื่น', code: '', color: '#98a1b2', startDate: p.startDate, workdays: p.workdays, holidays: p.holidays, status: p.status, updatedAt: p.updatedAt, createdAt: 0, team: [],
+    tasks: arr_(p.tasks).map(t => ({ id: t.id, type: t.type, parent: t.parent, name: 'ไม่ว่าง', dur: t.dur, plannedStart: t.plannedStart, actualStart: t.actualStart, actualFinish: t.actualFinish, pct: t.pct, dp: t.dp, preds: t.preds, assignees: t.assignees, daily: t.daily, slots: t.slots, pslots: t.pslots })) };
+}
+function sync_(u, since, scope) {
+  const time = Date.now(); const links = {};
+  if (full_(u)) {
+    users_().forEach(x => { if (x.memberId) links[x.memberId] = x.username; });
+    const sc = u.role + '|' + u.memberId; const isFull = !since || (scope !== undefined && scope !== sc);
+    return { ok: true, time: time, full: isFull, scope: sc, docs: readAll_(isFull ? 0 : since), user: pub_(u), links: links };
+  }
+  const all = readAll_(0); const team = all.find(d => d.key === 'team/main'); const members = team && team.data ? arr_(team.data.members) : [];
+  const mid = members.some(m => m.id === u.memberId) ? u.memberId : '';
+  const P = all.filter(d => d.key.indexOf('projects/') === 0 && !d.deleted && d.data);
+  const vis = P.filter(d => inProject_(d.data, mid)); const led = vis.filter(d => leads_(u, d.data)); const hid = P.filter(d => vis.indexOf(d) < 0);
+  const sc = hash_('scope', [u.role, mid, vis.map(d => d.key).join(','), led.map(d => d.key).join(',')].join('|'));
+  const isFull = !since || scope !== sc;
+  const docs = vis.filter(d => isFull || d.updatedAt > since);
+  const teamCh = !!team && team.updatedAt > since;
+  if (team && (isFull || docs.length || teamCh)) {
+    const near = {}, mine = {}; if (mid) { near[mid] = 1; mine[mid] = 1; }
+    vis.forEach(d => { const L = led.indexOf(d) >= 0; const add = id => { near[id] = 1; if (L) mine[id] = 1; };
+      arr_(d.data.team).forEach(x => add(x.id)); arr_(d.data.tasks).forEach(t => { arr_(t.assignees).forEach(add); Object.keys(t.daily || {}).forEach(k => arr_(t.daily[k]).forEach(add)); }); });
+    // เบอร์โทร/อีเมล เห็นเฉพาะของตัวเอง หรือคนในโครงการที่ตัวเองเป็นหัวหน้า
+    const list = members.filter(m => near[m.id] || (led.length && m.active !== false)).map(m => { const o = Object.assign({}, m); if (!mine[m.id]) { delete o.phone; delete o.email; } return o; });
+    docs.push({ key: 'team/main', updatedAt: team.updatedAt, updatedBy: '', deleted: false, data: { members: list } });
+  }
+  const out = { ok: true, time: time, full: isFull, scope: sc, docs: docs, user: Object.assign(pub_(u), { memberId: mid }) };
+  if (isFull || hid.some(d => d.updatedAt > since)) out.shadow = led.length ? hid.filter(d => d.data.status !== 'closed').map(d => shadow_(d.data)) : [];
+  return out;
+}
+
+/* ═══════ % ความก้าวหน้า + ประวัติการแก้ไข ═══════ */
+const LOG_MAX = 40;
+const isDate_ = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+function dpKeys_(t) { return Object.keys(t && t.dp || {}).filter(isDate_).sort(); }
+function pctOf_(t) { const k = dpKeys_(t); return k.length ? Math.min(100, Math.round(k.reduce((s, d) => s + (+t.dp[d] || 0), 0) * 10) / 10) : (+(t && t.pct) || 0); }
+function plog_(t, u, from, to, date, note) { t.plog = arr_(t.plog).concat([{ at: Date.now(), by: u.displayName || u.username, d: date || '', from: from, to: to, note: note || '' }]).slice(-LOG_MAX); }
+function progress_(u, q) {
+  if (u.role === 'viewer') return { ok: false, error: 'read_only' };
+  const key = String(q.key); const ex = /^projects\//.test(key) ? doc_(key) : null; if (!ex || !ex.data) return { ok: false, error: 'forbidden' };
+  const p = ex.data; const t = arr_(p.tasks).find(x => +x.id === +q.taskId && x.type !== 'summary');
+  if (!t || !(canPlan_(u, p) || (assigned_(t, u.memberId) && members_().some(m => m.id === u.memberId)))) return { ok: false, error: 'forbidden' };
+  const d = String(q.date), v0 = Number(q.value); const max = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+  if (!isDate_(d) || d > max || !isFinite(v0) || v0 < 0 || v0 > 100) return { ok: false, error: 'วันที่หรือ % ไม่ถูกต้อง' };
+  const from = pctOf_(t);
+  if (!dpKeys_(t).length) { t.dp = {}; const est = q.est || {}; if (from > 0) Object.keys(est).filter(isDate_).forEach(k => { const n = +est[k]; if (isFinite(n) && n >= 0) t.dp[k] = n; });
+    if (from > 0 && Math.abs(dpKeys_(t).reduce((s, k) => s + t.dp[k], 0) - from) > 0.5) { t.dp = {}; t.dp[isDate_(t.actualStart) && t.actualStart <= d ? t.actualStart : d] = from; } }
+  const other = dpKeys_(t).reduce((s, k) => k === d ? s : s + (+t.dp[k] || 0), 0);
+  t.dp[d] = Math.round(Math.max(0, Math.min(v0, 100 - other)) * 100) / 100;
+  let c = 0, hit = ''; const ks = dpKeys_(t); ks.forEach(k => { c += +t.dp[k] || 0; if (!hit && c >= 99.995) hit = k; });
+  t.pct = Math.min(100, Math.round(c * 10) / 10); const first = ks.find(k => +t.dp[k] > 0);
+  if (first && (!t.actualStart || first < t.actualStart)) t.actualStart = first; t.actualFinish = hit || '';
+  plog_(t, u, from, t.pct, d, String(q.note || '').trim().slice(0, 500)); p.updatedAt = Date.now();
+  const ts = write_(key, p, u.username, false); log_(u.username, 'progress', key + '#' + t.id + ' ' + from + '→' + t.pct);
+  return { ok: true, doc: { key: key, updatedAt: ts, updatedBy: u.username, deleted: false, data: p } };
+}
+function set_(u, q) {
+  const key = String(q.key), del = q.action === 'delete', isP = key.indexOf('projects/') === 0; const ex = doc_(key); const old = ex && !ex.deleted ? ex.data : null;
+  if (!full_(u) && !(isP && !del && old && leads_(u, old))) return { ok: false, error: 'forbidden' };
+  if (del) { const ts = write_(key, null, u.username, true); log_(u.username, 'delete', key); return { ok: true, updatedAt: ts }; }
+  if (!q.data || typeof q.data !== 'object') return { ok: false, error: 'bad_data' };
+  // กันบันทึกทับ: ถ้ามีคนอื่นบันทึกหลังจากที่เครื่องนี้โหลดไป ให้ส่งข้อมูลล่าสุดกลับไปรวมก่อน
+  if (ex && q.base === undefined) return { ok: false, error: 'โปรแกรมเป็นรุ่นเก่า กรุณารีเฟรชหน้าเว็บ (Ctrl+F5)' };
+  if (ex && Number(q.base) !== ex.updatedAt) return { ok: true, conflict: true, doc: ex };
+  const data = q.data;
+  if (isP) {
+    const was = {}; arr_(old && old.tasks).forEach(t => { was[t.id] = t; });
+    arr_(data.tasks).forEach(t => { const o = was[t.id]; if (o && o.plog) t.plog = o.plog; else delete t.plog; const a = pctOf_(o), b = pctOf_(t); if (t.type !== 'summary' && a !== b) plog_(t, u, a, b); });
+    if (!full_(u)) { const L = {}; arr_(old.team).forEach(x => { if (x.lead === true) L[x.id] = 1; }); // หัวหน้าโครงการแต่งตั้งหัวหน้าเพิ่มเองไม่ได้
+      data.team = arr_(data.team).map(x => { const o = Object.assign({}, x); if (L[x.id]) o.lead = true; else delete o.lead; return o; }); }
+  }
+  const ts = write_(key, data, u.username, false); log_(u.username, 'set', key); return { ok: true, updatedAt: ts };
+}
+
+/* ═══════ เชื่อมบัญชีผู้ใช้ ↔ บุคลากร ═══════ */
+function saveMembers_(list, by) { return write_('team/main', { members: list, updatedAt: Date.now() }, by, false); }
+function resolveLink_(q, username, by) { // คืนค่า undefined = ไม่เปลี่ยน, '' = ไม่เชื่อม, id = เชื่อม
+  if (q.newMember) {
+    const n = q.newMember, name = String(n.name || '').trim().slice(0, 80); if (!name) throw new Error('กรุณาระบุชื่อบุคลากร');
+    const list = members_(); const id = 'm_' + Utilities.getUuid().replace(/-/g, '').slice(0, 14);
+    list.push({ id: id, name: name, abbr: '', role: String(n.role || '').slice(0, 80), dept: String(n.dept || '').slice(0, 80), phone: '', email: '', active: true, color: /^#[0-9a-f]{6}$/i.test(n.color) ? n.color : '#2f6fed', leaves: [] });
+    saveMembers_(list, by); return id;
+  }
+  if (q.memberId === undefined) return undefined; const id = String(q.memberId || ''); if (!id) return '';
+  if (!members_().some(m => m.id === id)) throw new Error('ไม่พบบุคลากรที่เลือก');
+  const other = users_().find(x => x.memberId === id && x.username !== username); if (other) throw new Error('บุคลากรคนนี้เชื่อมกับผู้ใช้ ' + other.username + ' อยู่แล้ว');
+  return id;
+}
+function mergeMembers_(u, from, to) {
+  const list = members_(), a = list.find(m => m.id === from), b = list.find(m => m.id === to); if (!a || !b || from === to) return { ok: false, error: 'ไม่พบบุคลากรที่เลือก' };
+  const us = users_(), ua = us.find(x => x.memberId === from), ub = us.find(x => x.memberId === to);
+  if (ua && ub) return { ok: false, error: 'ทั้งสองชื่อเชื่อมกับบัญชีผู้ใช้อยู่ (' + ua.username + ', ' + ub.username + ') — ยกเลิกการเชื่อมหนึ่งบัญชีก่อน' };
+  const sw = ids => { const o = []; arr_(ids).forEach(x => { const y = x === from ? to : x; if (o.indexOf(y) < 0) o.push(y); }); return o; }; let n = 0;
+  readAll_(0).forEach(d => {
+    if (d.key.indexOf('projects/') !== 0 || d.deleted || !d.data || !(inProject_(d.data, from) || JSON.stringify(d.data).indexOf(from) >= 0)) return; const p = d.data;
+    const ta = arr_(p.team).find(x => x.id === from), tb = arr_(p.team).find(x => x.id === to);
+    if (ta && tb) { if (ta.lead) tb.lead = true; if (!tb.role) tb.role = ta.role; p.team = p.team.filter(x => x !== ta); } else if (ta) ta.id = to;
+    arr_(p.tasks).forEach(t => { t.assignees = sw(t.assignees); Object.keys(t.daily || {}).forEach(k => { t.daily[k] = sw(t.daily[k]); });
+      Object.keys(t.pslots || {}).forEach(k => { const i = k.indexOf('|'); if (k.slice(i + 1) !== from) return; const nk = k.slice(0, i + 1) + to; if (!t.pslots[nk]) t.pslots[nk] = t.pslots[k]; delete t.pslots[k]; }); });
+    p.updatedAt = Date.now(); write_(d.key, p, u.username, false); n++;
+  });
+  ['abbr', 'role', 'dept', 'phone', 'email'].forEach(k => { if (!b[k] && a[k]) b[k] = a[k]; });
+  b.leaves = arr_(b.leaves).concat(arr_(a.leaves)).filter((x, i, z) => z.indexOf(x) === i).sort();
+  if (ua) sheet_('users', USER_H).getRange(ua.row, 11).setValue(to);
+  saveMembers_(list.filter(m => m.id !== from), u.username); log_(u.username, 'merge_member', a.name + ' → ' + b.name);
+  return { ok: true, projects: n };
 }
 
 /* ═══════ ปฏิทิน Google (ลงนัดเมื่อผู้ใช้กดสั่งเท่านั้น) ═══════ */
@@ -2907,15 +3204,19 @@ function route_(q) {
     const lock = LockService.getScriptLock(); lock.waitLock(10000);
     try {
       const us = users_(); const name = String(q.username || '').trim().toLowerCase(); const pass = String(q.password || '');
-      if (!name || pass.length < 4) return { ok: false, error: 'กรอกชื่อผู้ใช้และรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)' };
+      if (!name || !pass) return { ok: false, error: 'กรอกชื่อผู้ใช้และรหัสผ่าน' };
+      const cache = CacheService.getScriptCache(), fk = 'fail_' + hash_('f', name).slice(0, 24), fails = Number(cache.get(fk)) || 0;
+      if (fails >= 8) return { ok: false, error: 'ใส่รหัสผ่านผิดหลายครั้ง กรุณารอ 10 นาทีแล้วลองใหม่' };
       let u = us.find(x => x.username.toLowerCase() === name);
       if (!us.length) { // first user becomes admin
+        if (pass.length < PW_MIN) return { ok: false, error: 'รหัสผ่านต้องมีอย่างน้อย ' + PW_MIN + ' ตัวอักษร' };
         const salt = Utilities.getUuid(); sheet_('users', USER_H).appendRow([name, q.displayName || name, 'admin', salt, hash_(salt, pass), true, new Date(), new Date()]);
         u = users_()[0]; log_(name, 'create_admin');
-      } else if (!u || hash_(u.salt, pass) !== u.passHash) return { ok: false, error: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง' };
+      } else if (!u || hash_(u.salt, pass) !== u.passHash) { cache.put(fk, String(fails + 1), 600); return { ok: false, error: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง' }; }
       else if (u.status === 'pending') return { ok: false, error: 'บัญชีนี้ส่งคำขอแล้ว กำลังรอผู้ดูแลระบบอนุมัติ' };
       else if (u.status === 'rejected') return { ok: false, error: 'คำขอสมัครใช้งานนี้ไม่ได้รับอนุมัติ — ติดต่อผู้ดูแลระบบ' };
       else if (!u.active) return { ok: false, error: 'บัญชีนี้ถูกปิดการใช้งาน — ติดต่อผู้ดูแลระบบ' };
+      cache.remove(fk);
       const tok = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); tokPut_(tok, u.username);
       sheet_('users', USER_H).getRange(u.row, 8).setValue(new Date()); log_(u.username, 'login');
       return { ok: true, token: tok, user: pub_(u) };
@@ -2928,7 +3229,7 @@ function route_(q) {
       const name = String(q.username || '').trim().toLowerCase(); const dn = String(q.displayName || '').trim().slice(0, 80);
       if (!/^[a-z0-9._-]{2,40}$/.test(name)) return { ok: false, error: 'ชื่อผู้ใช้ใช้ได้เฉพาะ a-z 0-9 . _ - (2–40 ตัว)' };
       if (!dn) return { ok: false, error: 'กรุณากรอกชื่อ-นามสกุล' };
-      if (String(q.password || '').length < 4) return { ok: false, error: 'รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร' };
+      if (String(q.password || '').length < PW_MIN) return { ok: false, error: 'รหัสผ่านต้องมีอย่างน้อย ' + PW_MIN + ' ตัวอักษร' };
       if (us.some(x => x.username.toLowerCase() === name)) return { ok: false, error: 'ชื่อผู้ใช้นี้มีผู้ใช้แล้ว กรุณาเลือกชื่ออื่น' };
       if (us.filter(x => x.status === 'pending').length >= 50) return { ok: false, error: 'มีคำขอรออนุมัติจำนวนมาก กรุณาติดต่อผู้ดูแลระบบ' };
       const salt = Utilities.getUuid();
@@ -2940,51 +3241,60 @@ function route_(q) {
   if (a === 'me') return { ok: true, user: pub_(u) };
   if (a === 'pendingCount') return { ok: true, count: u.role === 'admin' ? users_().filter(x => x.status === 'pending').length : 0 };
   if (a === 'logout') { PropertiesService.getScriptProperties().deleteProperty('tk_' + q.token); return { ok: true }; }
-  if (a === 'all') { seedIfEmpty_(); }
-  if (a === 'all') return { ok: true, time: Date.now(), docs: readAll_(0), user: pub_(u) };
-  if (a === 'since') return { ok: true, time: Date.now(), docs: readAll_(Number(q.since) || 0) };
+  if (a === 'all') return sync_(u, 0);
+  if (a === 'since') return sync_(u, Number(q.since) || 0, q.scope);
   if (a === 'changePassword') {
     if (hash_(u.salt, String(q.oldPassword || '')) !== u.passHash) return { ok: false, error: 'รหัสผ่านเดิมไม่ถูกต้อง' };
-    if (String(q.newPassword || '').length < 4) return { ok: false, error: 'รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร' };
+    if (String(q.newPassword || '').length < PW_MIN) return { ok: false, error: 'รหัสผ่านใหม่ต้องมีอย่างน้อย ' + PW_MIN + ' ตัวอักษร' };
     const salt = Utilities.getUuid(); sheet_('users', USER_H).getRange(u.row, 4, 1, 2).setValues([[salt, hash_(salt, String(q.newPassword))]]); log_(u.username, 'change_password');
     return { ok: true };
   }
-  if (a === 'set' || a === 'delete') {
+  if (a === 'set' || a === 'delete' || a === 'progress') {
     if (u.role === 'viewer') return { ok: false, error: 'read_only' };
     if (!/^(projects\/[\w.:@+~-]+|team\/main)$/.test(String(q.key))) return { ok: false, error: 'bad_key' };
     const lock = LockService.getScriptLock(); lock.waitLock(20000);
-    try { const ts = write_(String(q.key), q.data, u.username, a === 'delete'); log_(u.username, a, q.key); return { ok: true, updatedAt: ts }; }
-    finally { lock.releaseLock(); }
+    try { return a === 'progress' ? progress_(u, q) : set_(u, q); } finally { lock.releaseLock(); }
   }
-  if (a === 'calStatus') return { ok: true, items: calStatus_(String(q.prefix || '')), calendar: CAL_NAME };
-  if (a === 'calPush' || a === 'calUndo') {
-    if (u.role === 'viewer') return { ok: false, error: 'read_only' };
+  if (a === 'calStatus' || a === 'calPush' || a === 'calUndo') {
+    const okP = {}; // โครงการที่ผู้ใช้มีสิทธิ์กับปฏิทิน: ดูสถานะ = อยู่ในทีม, ลง/ลบนัด = วางแผนได้
+    const may = key => { if (full_(u)) return true; const id = String(key).split('|')[0]; if (!(id in okP)) { const d = doc_('projects/' + id); okP[id] = !!(d && d.data && (a === 'calStatus' ? inProject_(d.data, u.memberId) : leads_(u, d.data))); } return okP[id]; };
+    if (a === 'calStatus') return may(q.prefix || '') ? { ok: true, items: calStatus_(String(q.prefix || '')), calendar: CAL_NAME } : { ok: false, error: 'forbidden' };
     const lock = LockService.getScriptLock(); lock.waitLock(25000);
     try {
-      if (a === 'calPush') { const r = calPush_(q, u.username); log_(u.username, 'calendar_push', (q.events || []).length + ' events / ' + (q.deletes || []).length + ' deletes'); return Object.assign({ ok: true, calendar: CAL_NAME }, r); }
+      if (a === 'calPush') { if (!(q.events || []).every(e => may(e.key)) || !(q.deletes || []).every(may)) return { ok: false, error: 'forbidden' };
+        const r = calPush_(q, u.username); log_(u.username, 'calendar_push', (q.events || []).length + ' events / ' + (q.deletes || []).length + ' deletes'); return Object.assign({ ok: true, calendar: CAL_NAME }, r); }
+      if (!Object.values(calRows_()).filter(r => r.batch === String(q.batch || '')).every(r => may(r.key))) return { ok: false, error: 'forbidden' };
       const n = calUndo_(String(q.batch || '')); log_(u.username, 'calendar_undo', q.batch); return { ok: true, deleted: n };
     } finally { lock.releaseLock(); }
   }
   if (a === 'users') { if (u.role !== 'admin') return { ok: false, error: 'admin_only' }; return { ok: true, users: users_().map(pub_) }; }
-  if (a === 'saveUser') {
+  if (a === 'saveUser' || a === 'mergeMembers') {
     if (u.role !== 'admin') return { ok: false, error: 'admin_only' };
+    const lock = LockService.getScriptLock(); lock.waitLock(25000);
+    try { return a === 'mergeMembers' ? mergeMembers_(u, String(q.from), String(q.to)) : saveUser_(u, q); } finally { lock.releaseLock(); }
+  }
+  return { ok: false, error: 'unknown_action' };
+}
+function saveUser_(u, q) {
+    const short = p => String(p || '').length < PW_MIN;
     const name = String(q.username || '').trim().toLowerCase(); if (!/^[a-z0-9._-]{2,40}$/.test(name)) return { ok: false, error: 'ชื่อผู้ใช้ใช้ได้เฉพาะ a-z 0-9 . _ - (2–40 ตัว)' };
-    const role = ['admin', 'editor', 'viewer'].includes(q.role) ? q.role : 'editor';
+    const role = role_(q.role);
     const sh = sheet_('users', USER_H); const ex = users_().find(x => x.username === name);
     if (ex) {
-      if (ex.username === u.username && role !== 'admin') return { ok: false, error: 'เปลี่ยนสิทธิ์ของตัวเองไม่ได้' };
+      if (ex.username === u.username && (role !== 'admin' || q.active === false)) return { ok: false, error: 'เปลี่ยนสิทธิ์หรือปิดบัญชีของตัวเองไม่ได้' };
+      if (q.password && short(q.password)) return { ok: false, error: 'รหัสผ่านต้องมีอย่างน้อย ' + PW_MIN + ' ตัวอักษร' };
+      const mid = q.decision === 'reject' ? undefined : resolveLink_(q, name, u.username); if (mid !== undefined) sh.getRange(ex.row, 11).setValue(mid);
       sh.getRange(ex.row, 2, 1, 2).setValues([[q.displayName || name, role]]); sh.getRange(ex.row, 6).setValue(q.active !== false);
       if (q.decision === 'approve') { sh.getRange(ex.row, 6).setValue(true); sh.getRange(ex.row, 9).setValue(''); }
       else if (q.decision === 'reject') { sh.getRange(ex.row, 6).setValue(false); sh.getRange(ex.row, 9).setValue('rejected'); }
       else if (ex.status === 'pending') sh.getRange(ex.row, 6).setValue(false);
-      if (q.password) { if (String(q.password).length < 4) return { ok: false, error: 'รหัสผ่านอย่างน้อย 4 ตัวอักษร' }; const salt = Utilities.getUuid(); sh.getRange(ex.row, 4, 1, 2).setValues([[salt, hash_(salt, String(q.password))]]); }
+      if (q.password) { const salt = Utilities.getUuid(); sh.getRange(ex.row, 4, 1, 2).setValues([[salt, hash_(salt, String(q.password))]]); }
     } else {
-      if (String(q.password || '').length < 4) return { ok: false, error: 'ต้องกำหนดรหัสผ่านเริ่มต้น (อย่างน้อย 4 ตัวอักษร)' };
-      const salt = Utilities.getUuid(); sh.appendRow([name, q.displayName || name, role, salt, hash_(salt, String(q.password)), true, new Date(), '', '', '']);
+      if (short(q.password)) return { ok: false, error: 'ต้องกำหนดรหัสผ่านเริ่มต้น (อย่างน้อย ' + PW_MIN + ' ตัวอักษร)' };
+      const mid = resolveLink_(q, name, u.username) || '';
+      const salt = Utilities.getUuid(); sh.appendRow([name, q.displayName || name, role, salt, hash_(salt, String(q.password)), true, new Date(), '', '', '', mid]);
     }
     log_(u.username, q.decision ? q.decision + '_user' : 'save_user', name); return { ok: true, users: users_().map(pub_) };
-  }
-  return { ok: false, error: 'unknown_action' };
 }
 </script>
 </body>

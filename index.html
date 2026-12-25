@@ -410,6 +410,27 @@ details.adv{margin:4px 0 14px}details.adv>summary{cursor:pointer;color:var(--blu
 }
 @media(max-width:380px){.top-r input#ddInp{width:112px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ═══════════ งานควบคุมงาน ═══════════ */
+body.ext .hide-ext,body.is-site .hide-site,body:not(.is-site) .only-site{display:none!important}
+#sitewrap{flex:1;overflow:auto;padding:16px 20px 28px;background:var(--bg)}
+.sw{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sw .card h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.smx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.smx>div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}.smx small{display:block;color:var(--ink2);font-size:12.5px}.smx b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.smx span{font-size:12.5px;color:var(--ink2);display:block}
+.pstate{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;padding:12px 14px}.pstate>div:first-child{flex:1 1 280px}.pstate.w{border-left-color:var(--amber)}.pstate.r{border-left-color:var(--red)}
+.stt{width:100%;border-collapse:collapse}.stt th{text-align:left;font-weight:500;font-size:12.5px;color:var(--ink2);padding:7px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}.stt td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.stt .grp td{background:#f4f7f9;font-weight:600;padding:6px 8px;font-size:13px}.stt .nm{font-weight:500}.stt .sub{font-size:12.5px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}.stt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stt .inp{width:78px;text-align:right}.stt .inp.nt{width:100%;min-width:150px;text-align:left}.stt .act{white-space:nowrap}
+.sfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.sfoot .sp{flex:1}
+#sCv{width:100%;height:280px}
+.rds{overflow:auto;max-height:340px}.rda{text-align:right;white-space:nowrap}
+.dl2{display:grid;grid-template-columns:auto 1fr;gap:5px 16px}.dl2 dt{color:var(--ink2)}.dl2 dd{font-weight:500}
+.g2s{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px}
+.extr{display:grid;grid-template-columns:80px 150px 1fr 40px;gap:6px;margin-bottom:6px}
+@media(max-width:700px){body.is-site .tabs .i{display:none}body.is-site .tabs button{font-size:13.5px;padding:0 4px}.smx{grid-template-columns:1fr 1fr}.smx>div:last-child:nth-child(odd){grid-column:1/-1}.stt .act{align-items:center}.stt .act .pill{flex:none}#sitewrap{padding:12px 12px 20px}.sw .card{padding:12px}
+  .stt:not(.k) thead{display:none}.stt:not(.k) tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}.stt:not(.k) td{border:0;padding:0}.stt:not(.k) .grp{display:block;padding:0}.stt:not(.k) .grp td{display:block;padding:7px 10px}
+  .stt:not(.k) td:first-child,.stt:not(.k) td.w{grid-column:1/-1}.stt:not(.k) td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--ink2);font-weight:400}.stt:not(.k) .n{text-align:left}.stt .inp{width:100%!important;text-align:left}.stt .act .btn{flex:1}.stt .act{display:flex;gap:8px}
+  .sfoot .btn{flex:1}.sfoot .sp{display:none}.extr{grid-template-columns:70px 1fr 44px}.extr .inp:nth-child(3){grid-column:1/-1;grid-row:2}#sCv{height:230px}.rds{max-height:none}.stt td.rda{grid-column:1/-1}.stt .rdt td:first-child{font-weight:500}}
 </style>
 </head>
 <body>
@@ -444,7 +465,7 @@ details.adv{margin:4px 0 14px}details.adv>summary{cursor:pointer;color:var(--blu
 <nav id="side" aria-label="เมนูหลัก">
   <a class="brand" href="#" title="Project &amp; Resource Integrated Management"><svg class="mk" viewBox="0 0 22 22" aria-hidden="true"><path fill="#fff" d="M1 2h12v4H1z"/><path fill="#5fa0ea" d="M5 9h12v4H5z"/><path fill="#fff" d="M11 16h10v4H11z"/></svg><span class="tx">PRIM</span></a>
   <div id="nav">
-    <a href="#my" data-v="my" class="gs-only" title="งานของฉัน"><svg class="i"><use href="#i-my"/></svg><span class="tx">งานของฉัน</span></a>
+    <a href="#my" data-v="my" class="gs-only hide-ext" title="งานของฉัน"><svg class="i"><use href="#i-my"/></svg><span class="tx">งานของฉัน</span></a>
     <a href="#dashboard" data-v="dashboard" class="need-full" title="ภาพรวมบริษัท"><svg class="i"><use href="#i-ov"/></svg><span class="tx">ภาพรวม</span></a>
     <a href="#projects" data-v="projects" title="โปรเจกต์ทั้งหมด"><svg class="i"><use href="#i-proj"/></svg><span class="tx">โปรเจกต์</span></a>
     <a href="#schedule" data-v="schedule" class="pj" title="แผนงานของโปรเจกต์ที่เปิดอยู่"><svg class="i"><use href="#i-gantt"/></svg><span class="tx">แผนงาน</span></a>
@@ -454,7 +475,7 @@ details.adv{margin:4px 0 14px}details.adv>summary{cursor:pointer;color:var(--blu
     <button id="navMore" onclick="openNavMore(event)"><svg class="i"><use href="#i-more"/></svg><span class="tx">เพิ่มเติม</span></button>
   </div>
   <button id="sideT" onclick="toggleRail()" aria-label="ย่อหรือขยายเมนู"><svg class="i"><use href="#i-rail"/></svg><span class="tx">ย่อเมนู</span></button>
-  <div class="rev">rev 25.12.26</div>
+  <div class="rev">rev 25.12.26b</div>
 </nav>
 <div id="shell">
 <header id="top">
@@ -475,11 +496,11 @@ details.adv{margin:4px 0 14px}details.adv>summary{cursor:pointer;color:var(--blu
   <!-- SCHEDULE -->
   <section class="view" id="v-schedule">
     <div class="pstrip">
-      <div class="tabs"><button id="vGantt" onclick="setSchView('gantt')"><svg class="i"><use href="#i-gantt"/></svg>Gantt</button><button id="vNet" onclick="setSchView('net')"><svg class="i"><use href="#i-net"/></svg>แผนภาพงาน</button><button id="vDash" onclick="setSchView('dash')"><svg class="i"><use href="#i-ov"/></svg>Dashboard</button></div>
+      <div class="tabs"><button id="vSite" class="only-site" onclick="setSchView('site')"><svg class="i"><use href="#i-my"/></svg><span id="vSiteT">ความก้าวหน้า</span></button><button id="vGantt" onclick="setSchView('gantt')"><svg class="i"><use href="#i-gantt"/></svg>Gantt</button><button id="vNet" onclick="setSchView('net')"><svg class="i"><use href="#i-net"/></svg>แผนภาพงาน</button><button id="vDash" onclick="setSchView('dash')"><svg class="i"><use href="#i-ov"/></svg>Dashboard</button></div>
       <div class="tblock" id="ptb"></div>
     </div>
-    <div class="bar">
-      <button class="btn p need-plan" onclick="openProgress()"><svg class="i"><use href="#i-upd"/></svg>อัปเดตความก้าวหน้า</button>
+    <div class="bar" id="schBar">
+      <button class="btn p need-plan hide-site" onclick="openProgress()"><svg class="i"><use href="#i-upd"/></svg>อัปเดตความก้าวหน้า</button>
       <button class="btn need-plan" onclick="popMenu(event,ADD_MENU)" aria-haspopup="true"><svg class="i"><use href="#i-plus"/></svg>เพิ่มงาน<svg class="i"><use href="#i-chev"/></svg></button>
       <span id="ganttCtl" style="display:inline-flex;gap:6px;align-items:center">
         <input class="inp" id="gq" type="search" placeholder="ค้นหางาน" aria-label="ค้นหางาน">
@@ -492,13 +513,14 @@ details.adv{margin:4px 0 14px}details.adv>summary{cursor:pointer;color:var(--blu
         <label class="chk" id="nCrit" onclick="event.preventDefault();netOpt('critOnly',!(UI.net&&UI.net.critOnly))">เฉพาะสายงานวิกฤต</label>
         <button class="btn" onclick="exportNetPNG()"><svg class="i"><use href="#i-down"/></svg>PNG</button></span>
       <span class="sp"></span>
-      <button class="btn need-plan" onclick="openProjTeam()"><svg class="i"><use href="#i-team"/></svg>ทีม</button>
-      <button class="btn need-plan" onclick="openCalendar()" title="ตรวจรายการแล้วลงนัดในปฏิทิน Google"><svg class="i"><use href="#i-cal"/></svg>ลงปฏิทิน</button>
+      <button class="btn need-plan hide-ext" onclick="openProjTeam()"><svg class="i"><use href="#i-team"/></svg>ทีม</button>
+      <button class="btn need-plan hide-ext hide-site" onclick="openCalendar()" title="ตรวจรายการแล้วลงนัดในปฏิทิน Google"><svg class="i"><use href="#i-cal"/></svg>ลงปฏิทิน</button>
       <button class="btn" onclick="openExport()" title="Excel / MS Project / PDF / PNG"><svg class="i"><use href="#i-down"/></svg>ส่งออก</button>
-      <button class="btn need-plan" onclick="if(proj())openProject(proj().id)"><svg class="i"><use href="#i-gear"/></svg>ตั้งค่า</button>
+      <button class="btn need-plan hide-ext" onclick="if(proj())openProject(proj().id)"><svg class="i"><use href="#i-gear"/></svg>ตั้งค่า</button>
     </div>
     <div id="gwrap"><div id="ggrid"></div></div>
     <div id="netwrap" class="hidden" style="flex:1;overflow:auto;background:#fff"></div>
+    <div id="sitewrap" class="hidden"></div>
     <div id="dashwrap" class="hidden" style="flex:1;overflow:auto;padding:14px 16px;background:var(--bg)"></div>
     <div class="zbar" id="zbar">
       <div class="legend"><span id="gLeg"><span><i style="background:#8fb1f7"></i>แผน</span> <span><i style="background:#f08b96"></i>วิกฤต</span> <span><i style="background:var(--green)"></i>จริง</span> <span><i style="background:repeating-linear-gradient(90deg,var(--purple) 0 4px,transparent 4px 7px)"></i>คาดการณ์</span> <span><i style="background:var(--navy);width:2px;height:13px"></i>วันนี้</span></span></div>
@@ -605,7 +627,7 @@ let DB={projects:[],members:[]};
 let UI={view:'dashboard',activeId:null,avSel:null,hideSun:false,zoom:24,selTask:null,collapsed:{},rpt:null};
 try{const u=JSON.parse(localStorage.getItem('siriprim_ui')||'{}');Object.assign(UI,u);}catch(e){}
 function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,rail:UI.rail,gcomp:UI.gcomp,avz:UI.avz,txt:UI.txt,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,pView:UI.pView,pSort:UI.pSort,pGrpOff:UI.pGrpOff,img:UI.img,ttl:UI.ttl,ttlHist:UI.ttlHist,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
-const proj=()=>DB.projects.find(p=>p.id===UI.activeId)||DB.projects[0]||null;
+const proj=()=>DB.projects.find(p=>p.id===UI.activeId)||DB.projects.find(p=>!p.draftOf)||null;
 const memberById=id=>DB.members.find(m=>m.id===id);
 const isActiveM=m=>m&&m.active!==false;
 const STATUS={planning:['วางแผน','gray'],active:['กำลังดำเนินการ','blue'],onhold:['หยุดชั่วคราว','amber'],closed:['ปิดโครงการ','green']};
@@ -688,12 +710,13 @@ function sanitizeProject(p){
     nextTask:+p.nextTask||1,createdAt:+p.createdAt||Date.now(),updatedAt:+p.updatedAt||Date.now(),owner:p.owner||'',
     status:['planning','active','onhold','closed'].includes(p.status)?p.status:'active',team:Array.isArray(p.team)?p.team.filter(x=>x&&x.id).map(x=>Object.assign({id:String(x.id),role:String(x.role||'')},x.lead===true?{lead:true}:{})):null};
   if(p.shadow)q.shadow=true;
+  if(p.kind==='site'||p.kind==='team')q.kind=p.kind;if(p.draftOf)q.draftOf=String(p.draftOf);if(p.kind==='site'){q.sv=Object.assign({mode:'portal',cut:6,state:'draft',base:[],rounds:[]},p.sv||{});q.contract=p.contract||{};q.guests=Array.isArray(p.guests)?p.guests:[];}
   q.tasks=q.tasks.filter(t=>t&&typeof t==='object').map(t=>({id:+t.id,abbr:String(t.abbr||''),type:t.type==='summary'?'summary':'task',parent:t.parent==null||t.parent===''?null:+t.parent,name:String(t.name||''),wbs:String(t.wbs||''),dur:Math.max(0,+t.dur||0),
     plannedStart:isDate(t.plannedStart)?t.plannedStart:'',actualStart:isDate(t.actualStart)?t.actualStart:'',actualFinish:isDate(t.actualFinish)?t.actualFinish:'',
     pct:Math.min(100,Math.max(0,+t.pct||0)),weight:t.weight===''||t.weight==null?'':+t.weight,note:String(t.note||''),
     preds:Array.isArray(t.preds)?t.preds.map(r=>({id:+r.id,type:['FS','SS','FF','SF'].includes(r.type)?r.type:'FS',lag:+r.lag||0})):[],
     assignees:Array.isArray(t.assignees)?t.assignees.map(String):[],daily:t.daily&&typeof t.daily==='object'?t.daily:{},
-    slots:Array.isArray(t.slots)?t.slots.filter(k=>SLOT_KEYS.includes(k)):['AM','PM'],pslots:t.pslots&&typeof t.pslots==='object'?t.pslots:{},dp:sanDP(t.dp),plog:Array.isArray(t.plog)&&t.plog.length?t.plog:undefined}));
+    slots:Array.isArray(t.slots)?t.slots.filter(k=>SLOT_KEYS.includes(k)):['AM','PM'],pslots:t.pslots&&typeof t.pslots==='object'?t.pslots:{},qty:t.qty===''||t.qty==null?'':+t.qty,unit:String(t.unit||''),dp:sanDP(t.dp),plog:Array.isArray(t.plog)&&t.plog.length?t.plog:undefined}));
   q.nextTask=Math.max(q.nextTask,...q.tasks.map(t=>t.id+1),1);
   if(!q.team){const ids=new Set();q.tasks.forEach(t=>{(t.assignees||[]).forEach(i=>ids.add(i));Object.values(t.daily||{}).forEach(a=>Array.isArray(a)&&a.forEach(i=>ids.add(i)));});q.team=[...ids].map(id=>({id,role:''}));}
   const sumIds=new Set(q.tasks.filter(isSum).map(t=>t.id));
@@ -886,7 +909,8 @@ function projStats(p){
   const actual=w?a/w*100:0,plan=w?pl/w*100:0;
   const crit=LV.filter(t=>S.info[t.id]&&S.info[t.id].crit&&tp(t)<100).length;
   const late=LV.filter(t=>S.info[t.id]&&S.info[t.id].late&&tp(t)<100).length;
-  return {actual,plan,spi:plan>0?actual/plan:null,crit,late,S};
+  const sb=isSite(p)&&!p.draftOf&&lastBase(p);if(sb)pl=basePct(p,sb,DD());const PL=sb?pl:plan;
+  return {actual,plan:PL,spi:PL>0?actual/PL:null,crit,late,S};
 }
 
 /* ═══════════════ LOAD MAP (merge projects) ═══════════════ */
@@ -903,8 +927,8 @@ function buildLoad(projects,from,to){
 
 /* ═══════════════ ROUTING / RENDER ═══════════════ */
 const VIEWS=['my','dashboard','schedule','availability','team','projects'];
-function viewOK(v){if(v==='my')return Store.mode==='gs';if(v==='dashboard'||v==='team')return isFull();if(v==='availability')return isFull()||DB.projects.some(canPlan);return true;}
-const homeView=()=>Store.mode==='gs'&&(!isFull())?'my':'dashboard';
+function viewOK(v){if(isExt())return v==='projects'||v==='schedule';if(v==='my')return Store.mode==='gs';if(v==='dashboard'||v==='team')return isFull();if(v==='availability')return isFull()||DB.projects.some(canPlan);return true;}
+const homeView=()=>isExt()?(RP().length===1?'schedule':'projects'):Store.mode==='gs'&&(!isFull())?'my':'dashboard';
 function route(){const h=(location.hash||'').slice(1);UI.view=VIEWS.includes(h)&&(!Store.loaded||viewOK(h))?h:homeView();applyPerm();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',!!a.dataset.v&&a.dataset.v===UI.view));
   applyShell();
@@ -926,7 +950,7 @@ function renderView(){
 $('ddInp').onchange=e=>setDD(e.target.value);
 
 function noProject(el){
-  if(!isFull()){el.innerHTML='<div class="card empty">'+(meM()?'ยังไม่มีโครงการที่คุณอยู่ในทีม — เมื่อผู้จัดการเพิ่มชื่อคุณเข้าทีม โครงการจะแสดงที่นี่':LINK_WAIT)+'</div>';return;}
+  if(!isFull()){el.innerHTML='<div class="card empty">'+(isExt()?'<b>ยังไม่มีโครงการที่เปิดให้คุณเข้าดู</b><br>กรุณาแจ้งผู้ควบคุมงานให้เพิ่มชื่อคุณในโครงการ':meM()?'ยังไม่มีโครงการที่คุณอยู่ในทีม — เมื่อผู้จัดการเพิ่มชื่อคุณเข้าทีม โครงการจะแสดงที่นี่':LINK_WAIT)+'</div>';return;}
   el.innerHTML=`<div class="card empty"><div style="font-size:16px;font-weight:600;margin-bottom:6px">ยังไม่มีโปรเจกต์</div>
   <div style="margin-bottom:14px">เริ่มสร้างโปรเจกต์ใหม่ หรือโหลดข้อมูลตัวอย่างเพื่อทดลองใช้งาน (2 โปรเจกต์ที่ใช้ทีมร่วมกัน)</div>
   <button class="btn p" onclick="openProject()">＋ สร้างโปรเจกต์</button> <button class="btn" onclick="loadDemo()">โหลดข้อมูลตัวอย่าง</button>
@@ -968,10 +992,10 @@ function collapseAll(on){const p=proj();if(!p)return;UI.collapsed=UI.collapsed||
 function visibleRows(p){const TR=tree(p);if(GF.q||GF.f)return gfRows(p,TR);const col=new Set(((UI.collapsed||{})[p.id])||[]);const out=[];const hidden=new Set();
   TR.rows.forEach(r=>{const par=r.t.parent;if(par!=null&&(hidden.has(par)||col.has(par))){hidden.add(r.t.id);return;}out.push(r);});return out;}
 function renderGantt(){
-  const vw=['net','dash'].includes(UI.schView)?UI.schView:'gantt',net=vw==='net',dash=vw==='dash';
+  const sP=isSite(proj());let vw=['net','dash','site'].includes(UI.schView)?UI.schView:'gantt';if(vw==='site'&&!sP)vw='gantt';$('vSite').classList.toggle('on',vw==='site');$('sitewrap').classList.toggle('hidden',vw!=='site');$('schBar').classList.toggle('hidden',vw==='site');const net=vw==='net',dash=vw==='dash';
   $('vGantt').classList.toggle('on',vw==='gantt');$('vNet').classList.toggle('on',net);$('vDash').classList.toggle('on',dash);
   $('netCtl').classList.toggle('hidden',!net);$('ganttCtl').style.display=vw==='gantt'?'inline-flex':'none';$('gwrap').classList.toggle('hidden',vw!=='gantt');$('netwrap').classList.toggle('hidden',!net);$('dashwrap').classList.toggle('hidden',!dash);
-  renderPtb();zoomUI();if(dash){renderPDash();return;}
+  renderPtb();zoomUI();if(vw==='site'){$('zbar').classList.add('hidden');renderSite();return;}if(dash){renderPDash();return;}
   if(net){UI.net=UI.net||{lanes:true,critOnly:false,scale:1};$('nLanes').classList.toggle('on',!!UI.net.lanes);$('nCrit').classList.toggle('on',!!UI.net.critOnly);
     renderNetwork();return;}
   const p=proj();const grid=$('ggrid');
@@ -1035,7 +1059,7 @@ function renderGantt(){
     return `<div class="lrow${sm?' sum':''}${UI.selTask===t.id?' sel':''}" role="button" tabindex="0" onclick="${sm?'openSummary':'openTask'}(${t.id})" title="${esc(t.name)}">
     <div class="num muted" style="text-align:left">${num}</div><div class="nm" style="padding-left:${ind}px">${nm}${sm?`<span class="addsub" title="เพิ่มงานย่อยในหัวข้อนี้" onclick="event.stopPropagation();openTask(null,${t.id})">＋</span>`:''}</div>
     <div class="num">${i.ps?(sm?i.dur:t.dur):sm?'—':t.dur}</div><div class="num">${i.s?fmtS(i.s):'—'}</div><div class="num">${i.f?fmtS(i.f):'—'}</div>
-    <div class="num">${sm?(i.empty?'—':Math.round(i.pct)):tp(t)}</div><div ${sm?'':`class="asg" onclick="event.stopPropagation();openAssign(${t.id})" title="คลิกเพื่อมอบหมายผู้รับผิดชอบ"`}>${sm?'':(t.assignees.length?avatars(t.assignees,18):canPlan(p)?'<span class="muted" style="font-size:11px">＋ มอบหมาย</span>':'<span class="muted">—</span>')}</div><div class="num ${i.tf<0?'c-red':''}">${sm||i.tf==null?'—':i.tf}</div></div>`;}).join('');
+    <div class="num">${sm?(i.empty?'—':Math.round(i.pct)):tp(t)}</div><div ${sm?'':`class="asg" onclick="event.stopPropagation();openAssign(${t.id})" title="คลิกเพื่อมอบหมายผู้รับผิดชอบ"`}>${sm?'':(t.assignees.length?avatars(t.assignees,18):canPlan(p)&&!isExt()?'<span class="muted" style="font-size:11px">＋ มอบหมาย</span>':'<span class="muted">—</span>')}</div><div class="num ${i.tf<0?'c-red':''}">${sm||i.tf==null?'—':i.tf}</div></div>`;}).join('');
   grid.style.gridTemplateColumns=LEFTW+'px '+W+'px';
   grid.innerHTML=`<div class="g-corner" style="height:52px"><div class="lhead"><div>#</div><div>ชื่องาน</div><div class="num">วัน</div><div class="num">เริ่ม</div><div class="num">เสร็จ</div><div class="num">%</div><div>ผู้รับผิดชอบ</div><div class="num">TF</div></div></div>
     <div class="g-head" style="position:sticky;height:52px"><div style="position:relative;width:${W}px;height:52px">${mon}${day}</div></div>
@@ -1083,9 +1107,9 @@ function renderTaskModal(){
     <button class="btn d s" onclick="draft.preds.splice(${k},1);renderTaskModal()">✕</button></div>`).join('');
   const chips=(projTeam(p).map(({m,role})=>`<span class="chk${t.assignees.includes(m.id)?' on':''}" onclick="toggleDefault('${esc(m.id)}')"><span class="dot" style="background:${m.color}"></span>${esc(m.name)}${role||m.role?`<span class="muted" style="font-size:11px">${esc(role||m.role)}</span>`:''}</span>`).join('')||'<span class="muted">โครงการนี้ยังไม่มีทีม — ดึงคนจากบุคลากรส่วนกลางได้ที่ช่องด้านขวา</span>')+poolPicker(p,mid=>{captureDraft();ensureInTeam(proj(),mid);persistProject(proj());if(!draft.assignees.includes(mid))draft.assignees.push(mid);renderTaskModal();toast('เพิ่มเข้าทีมโครงการแล้ว');});
   const parOpts=`<option value="">— ไม่อยู่ภายใต้หัวข้อใด —</option>`+summaryOptions(p).map(r=>`<option value="${r.t.id}"${r.t.id===t.parent?' selected':''}>${' '.repeat(r.level)}${esc(r.num+' '+r.t.name)}</option>`).join('');
-  const tb=UI.tTab||'plan',pn=k=>`<div class="fpane${tb===k?' on':''}" data-k="${k}">`;const old=$('t_name')&&document.querySelector('#mdl .mb');const sc=old?old.scrollTop:0,advOpen=$('t_adv')?$('t_adv').open:false;mKeep=!!old;
+  const tb=isExt()?'plan':UI.tTab||'plan',lk=isSite(p)&&(isExt()||!siteOpen(p)),pn=k=>`<div class="fpane${tb===k?' on':''}" data-k="${k}">`;const old=$('t_name')&&document.querySelector('#mdl .mb');const sc=old?old.scrollTop:0,advOpen=$('t_adv')?$('t_adv').open:false;mKeep=!!old;
   openModal(`<div class="mh">${draftIsNew?'เพิ่มงานย่อย':'แก้ไขงานย่อย'}<button class="x" onclick="closeModal()">×</button></div>
-  <div class="ftabs" role="tablist">${[['plan','งานและกำหนดเวลา'],['prog','ความก้าวหน้า'],['ppl','ผู้รับผิดชอบ'+(t.assignees.length?' ('+t.assignees.length+')':'')]].map(([k,l])=>`<button role="tab" data-k="${k}" class="${tb===k?'on':''}" aria-selected="${tb===k}" onclick="setTTab('${k}')">${l}</button>`).join('')}</div>
+  <div class="ftabs" role="tablist">${[['plan','งานและกำหนดเวลา'],['prog','ความก้าวหน้า'],['ppl','ผู้รับผิดชอบ'+(t.assignees.length?' ('+t.assignees.length+')':'')]].filter(a=>!isExt()||a[0]==='plan').map(([k,l])=>`<button role="tab" data-k="${k}" class="${tb===k?'on':''}" aria-selected="${tb===k}" onclick="setTTab('${k}')">${l}</button>`).join('')}</div>
   <div class="mb"><div id="t_info">${infoBanner(inf)}</div>
     ${pn('plan')}<div class="fr"><div class="f" style="grid-column:span 2"><label>ชื่องาน</label><input id="t_name" value="${esc(t.name)}" placeholder="เช่น งานเทคอนกรีตพื้นชั้น 2"></div>
       <div class="f"><label>อยู่ภายใต้หัวข้องานใหญ่</label><select id="t_par">${parOpts}</select></div></div>
@@ -1096,19 +1120,20 @@ function renderTaskModal(){
     <div class="sec">งานก่อนหน้า (Predecessors) <span class="muted">FS = เสร็จ→เริ่ม · SS = เริ่ม→เริ่ม · FF = เสร็จ→เสร็จ · SF = เริ่ม→เสร็จ · Lag เป็นวันทำงาน</span></div>
     ${preds}${others.length?'<button class="btn s" onclick="addPred()">＋ เพิ่มงานก่อนหน้า</button>':'<span class="muted">ยังไม่มีงานอื่นให้เลือก</span>'}
     <div class="fr" style="margin-top:12px"><div class="f" style="grid-column:1/-1"><label>หมายเหตุ</label><textarea id="t_note">${esc(t.note)}</textarea></div></div>
+    ${isSite(p)?`<div class="fr"><div class="f"><label for="t_w">มูลค่า BOQ (บาท ใช้เป็นน้ำหนักงาน)</label><input id="t_w" type="number" min="0" step="any" value="${t.weight}"></div><div class="f"><label for="t_qty">ปริมาณ (ไม่บังคับ)</label><input id="t_qty" type="number" min="0" step="any" value="${t.qty??''}" placeholder="เช่น 40"></div><div class="f"><label for="t_unit">หน่วย</label><input id="t_unit" value="${esc(t.unit||'')}" maxlength="20" placeholder="เช่น ต้น"></div></div>`:''}
     <details class="adv" id="t_adv"${advOpen?' open':''}><summary>ตัวเลือกเพิ่มเติม (ชื่อย่อ, WBS, น้ำหนักงาน)</summary><div class="fr">
       <div class="f"><label>ชื่อย่องาน (ใช้ลงปฏิทิน)</label><input id="t_abbr" maxlength="30" value="${esc(t.abbr||'')}" placeholder="เช่น รวบรวมแบบ"></div>
       <div class="f"><label>รหัส WBS (ไม่บังคับ)</label><input id="t_wbs" value="${esc(t.wbs)}" placeholder="1.2"></div>
-      <div class="f"><label>น้ำหนักงาน (ว่าง = ใช้ระยะเวลา)</label><input id="t_w" type="number" min="0" value="${t.weight}"></div>
+      ${isSite(p)?'':`<div class="f"><label>น้ำหนักงาน (ว่าง = ใช้ระยะเวลา)</label><input id="t_w" type="number" min="0" value="${t.weight}"></div>`}
     </div></details></div>
-    ${pn('prog')}    <div class="fr">
+    ${pn('prog')}${lk?'<div class="banner info">งานควบคุมงานบันทึก % ผ่านแท็บ "ตรวจความก้าวหน้า" เท่านั้น</div>':''}<fieldset ${lk?'disabled':''} style="border:0;min-width:0">    <div class="fr">
       <div class="f"><label>วันเริ่มจริง</label><input id="t_as" type="date" value="${t.actualStart}" onchange="refreshDG()"></div>
       <div class="f"><label>วันเสร็จจริง</label><input id="t_af" type="date" value="${t.actualFinish}" onchange="refreshDG()"></div>
       <div class="f"><label>ความก้าวหน้าสะสม (%)</label><input id="t_pct" type="number" min="0" max="100" value="${t.pct}" onchange="refreshDG()"${hasDP(t)?' readonly title="คำนวณจาก % รายวัน"':''}></div>
     </div>
     <div class="sec">ความก้าวหน้ารายวัน <span class="muted">กรอก % ที่ทำได้ในแต่ละวัน — ใช้คำนวณ % สะสมและเส้น S-Curve (จริง)</span></div>
     <div id="dpHost">${dpGrid(tmp,t)}</div>
-    ${typeof plogHtml==='function'?plogHtml(t):''}</div>
+    </fieldset>${typeof plogHtml==='function'?plogHtml(t):''}</div>
     ${pn('ppl')}<div class="sec">ผู้รับผิดชอบหลัก <span class="muted">เลือกจากทีมโครงการ — ใช้เป็นค่าเริ่มต้นทุกวันของงาน · ต้องการคนเพิ่ม ดึงจากบุคลากรส่วนกลางได้</span></div>
     <div class="chk-list">${chips}</div>
     <div class="sec">ช่วงเวลาทำงานต่อวัน <span class="muted">ค่าเริ่มต้นของงานนี้ — ปรับเป็นรายคน/รายวันได้ในตารางด้านล่าง (โหมด "ช่วงเวลา")</span></div>
@@ -1121,7 +1146,7 @@ function renderTaskModal(){
       <span class="muted">· ในช่อง: ช = เช้า 9–13 · บ = บ่าย 14–18 · O = OT 18–20</span></div>
     <div id="dgHost">${dailyGrid(tmp,t,inf)}</div></div>
   </div>
-  <div class="mf">${draftIsNew?'':`<button class="btn d" onclick="deleteTask(${t.id})">ลบงาน</button><button class="btn" title="เลื่อนขึ้น" onclick="moveTask(${t.id},-1)">▲</button><button class="btn" title="เลื่อนลง" onclick="moveTask(${t.id},1)">▼</button><button class="btn" title="บันทึกงานนี้ แล้วเปิดหน้าตรวจรายการลงปฏิทิน" onclick="saveTask();openCalendar(${t.id})"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg> ลงปฏิทิน</button>`}
+  <div class="mf">${draftIsNew?'':`<button class="btn d" onclick="deleteTask(${t.id})">ลบงาน</button><button class="btn" title="เลื่อนขึ้น" onclick="moveTask(${t.id},-1)">▲</button><button class="btn" title="เลื่อนลง" onclick="moveTask(${t.id},1)">▼</button><button class="btn hide-ext hide-site" title="บันทึกงานนี้ แล้วเปิดหน้าตรวจรายการลงปฏิทิน" onclick="saveTask();openCalendar(${t.id})"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg> ลงปฏิทิน</button>`}
     <span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button>${draftIsNew?'<button class="btn" onclick="saveTask(true)">บันทึกและเพิ่มต่อ</button>':''}<button class="btn p" onclick="saveTask()">บันทึก</button></div>`,'lg',()=>{UI.selTask=null;});if(old)document.querySelector('#mdl .mb').scrollTop=sc;else if(draftIsNew&&!isPhone())$('t_name').focus();
 }
 function infoBanner(inf){const p=proj(),t=draft;let w='';
@@ -1138,7 +1163,7 @@ function captureDraft(){
   draft.name=$('t_name').value.trim();draft.abbr=$('t_abbr').value.trim();draft.wbs=$('t_wbs').value.trim();draft.dur=Math.max(0,parseInt($('t_dur').value)||0);
   draft.parent=$('t_par').value===''?null:+$('t_par').value;
   draft.plannedStart=$('t_ps').value;draft.weight=$('t_w').value===''?'':+$('t_w').value;
-  draft.actualStart=$('t_as').value;draft.actualFinish=$('t_af').value;draft.pct=Math.min(100,Math.max(0,+$('t_pct').value||0));draft.note=$('t_note').value;
+  draft.actualStart=$('t_as').value;draft.actualFinish=$('t_af').value;draft.pct=Math.min(100,Math.max(0,+$('t_pct').value||0));draft.note=$('t_note').value;if($('t_qty')){draft.qty=$('t_qty').value===''?'':+$('t_qty').value;draft.unit=$('t_unit').value.trim();}
 }
 function addPred(){captureDraft();const p=proj();const o=leaves(p).find(x=>x.id!==draft.id&&!draft.preds.some(r=>r.id===x.id));if(o)draft.preds.push({id:o.id,type:'FS',lag:0});renderTaskModal();}
 function toggleDefault(mid){captureDraft();const a=draft.assignees;const k=a.indexOf(mid);k>=0?a.splice(k,1):a.push(mid);renderTaskModal();}
@@ -1262,7 +1287,7 @@ function deleteSummary(id){
 
 /* ═══════════════ QUICK ASSIGN ═══════════════ */
 function openAssign(id){
-  const p=proj();const t=p.tasks.find(x=>x.id===id);if(!t||isSum(t))return;if(!canPlan(p)){openTaskView(p.id,id);return;}
+  const p=proj();const t=p.tasks.find(x=>x.id===id);if(!t||isSum(t))return;if(!canPlan(p)){openTaskView(p.id,id);return;}if(isExt()){openTask(id);return;}
   const sel=new Set(t.assignees);
   const draw=()=>{const tm=projTeam(p).map(x=>x.m);[...sel].forEach(id=>{if(!tm.some(m=>m.id===id)){const m=memberById(id);if(m)tm.push(m);}});$('qaList').innerHTML=tm.map(m=>`<span class="chk${sel.has(m.id)?' on':''}" data-m="${esc(m.id)}"><span class="dot" style="background:${m.color}"></span>${esc(m.name)}<span class="muted" style="font-size:11px">${esc(m.role||'')}</span></span>`).join('')||'<span class="muted">ยังไม่มีทีมงาน</span>';
     $('qaList').querySelectorAll('.chk').forEach(el=>el.onclick=()=>{const m=el.dataset.m;sel.has(m)?sel.delete(m):sel.add(m);draw();});};
@@ -1275,7 +1300,7 @@ function openAssign(id){
 
 /* ═══════════════ PROGRESS UPDATE ═══════════════ */
 function openProgress(){
-  const p=proj();if(!p||!leaves(p).length){toast('ยังไม่มีงานย่อย');return;}if(!planOK(p))return;
+  const p=proj();if(isSite(p)){setSchView('site');return;}if(!p||!leaves(p).length){toast('ยังไม่มีงานย่อย');return;}if(!planOK(p))return;
   const S=sched(p),dd=DD();
   openModal(`<div class="mh">อัปเดตความก้าวหน้า ณ ${fmtDw(dd)}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb"><div class="banner info">กรอก <b>% วันนี้</b> หรือ <b>% สะสม</b> ช่องใดช่องหนึ่ง ระบบคำนวณอีกช่องและใส่วันเริ่ม–เสร็จจริงให้</div>
@@ -1313,7 +1338,7 @@ function saveProgress(){
 }
 
 /* ═══════════════ AVAILABILITY (merged) ═══════════════ */
-function avProjects(){if(!Array.isArray(UI.avSel))return DB.projects.filter(p=>p.status!=='closed');return DB.projects.filter(p=>UI.avSel.includes(p.id));}
+function avProjects(){if(!Array.isArray(UI.avSel))return RP().filter(p=>p.status!=='closed'&&!isSite(p));return RP().filter(p=>UI.avSel.includes(p.id));}
 function avAll(on){UI.avSel=on?null:[];saveUI();renderAv();}
 function toggleAvProj(id){let s=avProjects().map(p=>p.id);const k=s.indexOf(id);k>=0?s.splice(k,1):s.push(id);UI.avSel=s;saveUI();renderAv();}
 const avAllP=()=>[...avProjects(),...SHADOW];
@@ -1324,7 +1349,7 @@ function avDates(){let a=$('avFrom').value,b=$('avTo').value;if(!a){a=todayStr()
   if(diffDays(a,b)>180){b=addDays(a,180);$('avTo').value=b;}return dateRange(a,b).filter(d=>!(UI.hideSun&&pd(d).getDay()===0));}
 function renderAv(){
   $('hideSunChk').classList.toggle('on',!!UI.hideSun);
-  const avOn=new Set(avProjects().map(p=>p.id));$('avProjList').innerHTML=DB.projects.map(p=>{const on=avOn.has(p.id);return `<span class="chk${on?' on':''}" onclick="toggleAvProj('${esc(p.id)}')" title="${esc(p.name)} · ${STATUS[p.status||'active'][0]}"><span class="dot" style="background:${p.color}"></span>${esc(p.code||p.name)}${p.status==='closed'?' <span class="muted" style="font-size:10px">(ปิดแล้ว)</span>':''}</span>`;}).join('')||'<span class="muted">ยังไม่มีโปรเจกต์</span>';
+  const avOn=new Set(avProjects().map(p=>p.id));$('avProjList').innerHTML=RP().filter(p=>!isSite(p)||avOn.has(p.id)).map(p=>{const on=avOn.has(p.id);return `<span class="chk${on?' on':''}" onclick="toggleAvProj('${esc(p.id)}')" title="${esc(p.name)} · ${STATUS[p.status||'active'][0]}"><span class="dot" style="background:${p.color}"></span>${esc(p.code||p.name)}${p.status==='closed'?' <span class="muted" style="font-size:10px">(ปิดแล้ว)</span>':''}</span>`;}).join('')||'<span class="muted">ยังไม่มีโปรเจกต์</span>';
   if(!$('ffFrom').value){$('ffFrom').value=todayStr();$('ffTo').value=addDays(todayStr(),6);}
   const dates=avDates(),host=$('avGrid');
   if(!DB.members.length){host.innerHTML='<div class="empty">ยังไม่มีบุคลากร — เพิ่มรายชื่อที่แท็บ "บุคลากร" แล้วมอบหมายงานในแผนงาน</div>';$('avSummary').innerHTML='';return;}
@@ -1396,9 +1421,9 @@ function exportAvCSV(){
 }
 
 /* ═══════════════ บุคลากรส่วนกลาง (Company Resource Pool) ═══════════════ */
-function memberProjects(mid){return DB.projects.filter(p=>p.status!=='closed'&&projTeam(p).some(x=>x.m.id===mid));}
+function memberProjects(mid){return RP().filter(p=>p.status!=='closed'&&projTeam(p).some(x=>x.m.id===mid));}
 function utilization(m,days){ // % ของวันทำงาน (จ–ส) ที่มีงาน ในช่วง days วันข้างหน้า, ไม่นับวันลา
-  const td=todayStr(),to=addDays(td,days-1);const L=buildLoad(DB.projects.filter(p=>p.status!=='closed'),td,to);
+  const td=todayStr(),to=addDays(td,days-1);const L=buildLoad(RP().filter(p=>p.status!=='closed'),td,to);
   const ds=dateRange(td,to).filter(d=>pd(d).getDay()!==0&&!(m.leaves||[]).includes(d));
   const busy=ds.filter(d=>((L[m.id]||{})[d]||[]).length).length,over=ds.filter(d=>slotClash((L[m.id]||{})[d])).length;
   return {pct:ds.length?busy/ds.length*100:0,busy,over,n:ds.length};}
@@ -1476,7 +1501,7 @@ function openProjTeam(pid){
   const p=pid?DB.projects.find(x=>x.id===pid):proj();if(!p){toast('กรุณาสร้างโปรเจกต์ก่อน');return;}if(!planOK(p))return;
   const team=new Map(projTeam(p).map(x=>[x.m.id,x.role])),lead=new Set((p.team||[]).filter(x=>x.lead).map(x=>x.id));
   const S=sched(p);const a=S.minD>todayStr()?S.minD:todayStr(),b=S.forecastFinish>a?S.forecastFinish:addDays(a,27);
-  const Lall=buildLoad([...DB.projects.filter(q=>q.status!=='closed'&&q.id!==p.id),...SHADOW],a,b);const span=dateRange(a,b).filter(d=>isWorkDay(p,d));
+  const Lall=buildLoad([...RP().filter(q=>q.status!=='closed'&&q.id!==p.id),...SHADOW],a,b);const span=dateRange(a,b).filter(d=>isWorkDay(p,d));
   const used=new Set();p.tasks.forEach(t=>[...t.assignees,...Object.values(t.daily||{}).flat()].forEach(i=>used.add(i)));
   UI.ptQ=UI.ptQ||'';
   const draw=()=>{const q=UI.ptQ.toLowerCase();
@@ -1524,14 +1549,14 @@ const PCOLS=[ // [key, หัวคอลัมน์, ค่าที่ใช�
   ['prog','ความก้าวหน้า จริง / แผน',r=>r.st.actual],['start','วันเริ่ม',r=>r.p.startDate||''],['fin','คาดการณ์เสร็จ',r=>r.st.S.forecastFinish||''],
   ['delay','ล่าช้า (วัน)',r=>r.delay],['tasks','งาน',r=>r.n],['team','ทีม',r=>r.tm.length]];
 function projRows(){const q=(UI.pQ||'').trim().toLowerCase();
-  return DB.projects.filter(p=>!q||((p.name||'')+' '+(p.code||'')+' '+(p.abbr||'')).toLowerCase().includes(q)).map(p=>{const st=projStats(p);
+  return RP().filter(p=>!q||((p.name||'')+' '+(p.code||'')+' '+(p.abbr||'')).toLowerCase().includes(q)).map(p=>{const st=projStats(p);
     const pf=st.S.projFinish,ff=st.S.forecastFinish;return {p,st,n:leaves(p).length,tm:projTeam(p),delay:pf&&ff?diffDays(pf,ff):0};});}
 function drawProjList(){const box=$('plBody');if(!box)return;const R=projRows();
   if(!R.length){box.innerHTML='<div class="card empty muted">ไม่พบโปรเจกต์ที่ตรงกับคำค้นหา</div>';return;}
   if(UI.pView!=='list'||isPhone()){const so={active:0,planning:1,onhold:2,closed:3};R.sort((a,b)=>so[a.p.status]-so[b.p.status]);
     box.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))">${R.map(({p,st,n,tm,delay})=>`<div class="pc" role="button" tabindex="0" onclick="useProject('${esc(p.id)}')" style="${p.status==='closed'?'opacity:.7':''}">
     <button class="btn q ic mo" onclick="openPMenu(event,'${esc(p.id)}')" aria-label="คำสั่งของ ${esc(p.name)}">${ic('more')}</button>
-    <div class="hd"><span class="dot" style="background:${p.color}"></span><div><b>${esc(p.name)}</b><div style="margin-top:3px;font-size:13px;color:var(--ink2)">${p.code?esc(p.code)+' ':''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span></div></div></div>
+    <div class="hd"><span class="dot" style="background:${p.color}"></span><div><b>${esc(p.name)}</b><div style="margin-top:3px;font-size:13px;color:var(--ink2)">${p.code?esc(p.code)+' ':''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>${isSite(p)?' <span class="pill gray">คุมงาน</span>':''}${sitePend(p)&&!(isExt()&&!isCon())?` <span class="pill amber">รอตรวจ ${sitePend(p)}</span>`:''}</div></div></div>
     <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>จริง <b>${pct1(st.actual)}%</b></span><span style="color:var(--ink2)">แผน ${pct1(st.plan)}%</span></div><div class="pbar"><i style="width:${st.actual}%"></i><u style="left:${Math.min(99.4,st.plan)}%" title="แผน"></u></div></div>
     <dl><dt>คาดว่าเสร็จ</dt><dt>เทียบแผน</dt><dd>${fmtD(st.S.forecastFinish)}</dd><dd class="${delay>0?'c-red':delay<0?'c-green':''}">${!n?'—':delay>0?'ช้า '+delay+' วัน':delay<0?'เร็ว '+-delay+' วัน':'ตามแผน'}</dd></dl>
     <div class="ft">${tm.length?avatars(tm.slice(0,6).map(x=>x.m.id),22)+(tm.length>6?' +'+(tm.length-6):''):'ยังไม่มีทีม'}<span style="margin-left:auto">${n} งาน${st.late?` <span class="c-red">ล่าช้า ${st.late}</span>`:''}</span></div></div>`).join('')}</div>`;return;}
@@ -1560,16 +1585,16 @@ function drawProjList(){const box=$('plBody');if(!box)return;const R=projRows();
 function sortProj(k){const so=UI.pSort||{k:'name',d:1};UI.pSort=so.k===k?{k,d:-so.d}:{k,d:1};saveUI();drawProjList();}
 function togPGrp(k){UI.pGrpOff=UI.pGrpOff||{};UI.pGrpOff[k]=!UI.pGrpOff[k];saveUI();drawProjList();}
 function closePMenu(){const m=$('pMenu');if(m)m.remove();}
-function openPMenu(ev,id){const c=canPlan(DB.projects.find(x=>x.id===id));
+function openPMenu(ev,id){const c=canPlan(DB.projects.find(x=>x.id===id))&&!isExt();
   popMenu(ev,`<button onclick="useProject('${id}')">${ic('gantt')}เปิดแผนงาน</button><button onclick="goDash('${id}');closePMenu()">${ic('ov')}Dashboard</button>${c?`<button onclick="closePMenu();openProjTeam('${id}')">${ic('team')}ทีมโครงการ</button><button onclick="closePMenu();openProject('${id}')">${ic('gear')}ตั้งค่า</button>`:''}<hr>
-    <button class="need-full" onclick="closePMenu();dupProject('${id}')">${ic('copy')}ทำสำเนา</button><button onclick="closePMenu();exportProject('${id}')">${ic('down')}ส่งออกไฟล์ .json</button><hr class="need-full"><button class="d need-full" onclick="closePMenu();delProject('${id}')">${ic('del')}ลบโปรเจกต์</button>`);}
+    <button class="need-full" onclick="closePMenu();dupProject('${id}')">${ic('copy')}ทำสำเนา</button><button class="hide-ext" onclick="closePMenu();exportProject('${id}')">${ic('down')}ส่งออกไฟล์ .json</button><hr class="need-full"><button class="d need-full" onclick="closePMenu();delProject('${id}')">${ic('del')}ลบโปรเจกต์</button>`);}
 const PROJ_MENU=`<button onclick="closePMenu();$('fileImp').click()">${ic('up')}นำเข้า / รวมไฟล์ .json</button><button onclick="closePMenu();exportAll()">${ic('down')}ส่งออกทุกโปรเจกต์</button>`;
 document.addEventListener('click',e=>{const m=$('pMenu');if(m&&!m.contains(e.target))closePMenu();});
 window.addEventListener('hashchange',closePMenu);
 function localMigrateBanner(){if(Store.mode==='local'||!isFull())return '';const d=loadLocal();if(!d||!(d.projects||[]).length)return '';
   return `<div class="banner warn">พบข้อมูลเดิมในเบราว์เซอร์นี้ ${d.projects.length} โปรเจกต์ <button class="btn s" onclick="migrateLocal()">รวมขึ้นคลาวด์</button></div>`;}
 function migrateLocal(){const d=loadLocal();if(!d)return;mergeData(d);try{localStorage.removeItem(LKEY);}catch(e){}renderView();}
-function useProject(id){UI.activeId=id;saveUI();closePMenu();if(location.hash==='#schedule')renderAll();else location.hash='#schedule';}
+function useProject(id){const q=DB.projects.find(x=>x.id===id);if(id!==UI.activeId&&q&&!q.draftOf)UI.schView=isSite(q)?'site':UI.schView==='site'?'gantt':UI.schView;UI.activeId=id;saveUI();closePMenu();if(location.hash==='#schedule')renderAll();else location.hash='#schedule';}
 let pdraft=null;
 function openProject(id){
   const p=id?DB.projects.find(x=>x.id===id):null;if(p?!planOK(p):!fullOK())return;
@@ -1577,6 +1602,7 @@ function openProject(id){
   const wd=pdraft.workdays;
   openModal(`<div class="mh">${p?'ตั้งค่าโปรเจกต์':'สร้างโปรเจกต์ใหม่'}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb"><div class="fr"><div class="f" style="grid-column:1/-1"><label>ชื่อโปรเจกต์</label><input id="p_name" value="${esc(pdraft.name)}"></div></div>
+  ${Store.mode==='gs'&&isFull()&&!pdraft.draftOf?`<div class="fr"><div class="f" style="grid-column:1/-1"><label for="p_kind">ประเภท</label><select id="p_kind"><option value="team">แผนงานของทีม (มอบหมายงานให้บุคลากร)</option><option value="site"${pdraft.kind==='site'?' selected':''}>งานควบคุมงานก่อสร้าง (ผู้รับจ้างเสนอ ผู้ควบคุมงานรับรอง)</option></select></div></div>`:''}
   <div class="fr"><div class="f"><label>รหัสโปรเจกต์</label><input id="p_code" value="${esc(pdraft.code)}" placeholder="เช่น ST691003"></div>
     <div class="f"><label>ชื่อย่อโครงการ (ใช้ลงปฏิทิน)</label><input id="p_abbr" maxlength="20" value="${esc(pdraft.abbr||'')}" placeholder="เช่น Magnolias"></div>
     <div class="f"><label>สี</label><input id="p_color" type="color" value="${pdraft.color}" style="height:34px;padding:2px"></div>
@@ -1594,13 +1620,14 @@ function saveProject(){
   const wd=[...document.querySelectorAll('#p_wd input:checked')].map(i=>+i.value);if(!wd.length){toast('เลือกวันทำงานอย่างน้อย 1 วัน');return;}
   const upd={name,code:$('p_code').value.trim(),abbr:$('p_abbr').value.trim(),color:$('p_color').value,startDate:$('p_start').value||todayStr(),workdays:wd,status:$('p_st').value,
     holidays:$('p_hol').value.split(/\s+/).filter(isDate)};
+  const kd=$('p_kind')&&$('p_kind').value,was=pdraft.kind;if(kd&&(kd==='site'||was==='site')){if(kd==='team'&&pdraft.sv&&(pdraft.sv.base||[]).length){toast('โครงการนี้อนุมัติแผนแล้ว เปลี่ยนประเภทไม่ได้');return;}upd.kind=kd;if(kd==='site'&&was!=='site'){upd.sv={mode:'portal',cut:6,state:'draft',base:[],rounds:[]};upd.contract={};upd.guests=[];UI.schView='site';}}
   if(pdraft._new){const p=sanitizeProject(Object.assign({id:pdraft.id,tasks:[],createdAt:Date.now()},upd));DB.projects.push(p);UI.activeId=p.id;saveUI();persistProject(p);}
   else{const p=DB.projects.find(x=>x.id===pdraft.id);Object.assign(p,upd);persistProject(p);}
   closeModal();renderAll();toast('บันทึกโปรเจกต์แล้ว');
 }
-function dupProject(id){if(!fullOK())return;const s=DB.projects.find(x=>x.id===id);const p=clone(s);p.id=uid('p');p.name=s.name+' (สำเนา)';p.createdAt=Date.now();DB.projects.push(p);persistProject(p);renderView();toast('ทำสำเนาแล้ว');}
+function dupProject(id){if(!fullOK())return;const s=DB.projects.find(x=>x.id===id);const p=clone(s);p.id=uid('p');p.name=s.name+' (สำเนา)';delete p.draftOf;if(p.sv)p.sv=Object.assign({},p.sv,{state:'draft',base:[],rounds:[]});p.createdAt=Date.now();DB.projects.push(p);persistProject(p);renderView();toast('ทำสำเนาแล้ว');}
 function delProject(id){if(!fullOK())return;const p=DB.projects.find(x=>x.id===id);askConfirm(`ลบโปรเจกต์ <b>${esc(p.name)}</b> และงานทั้งหมด ${p.tasks.length} งาน? <br><span class="muted">แนะนำให้ "ส่งออก" เก็บไว้ก่อน</span>`,'ลบโปรเจกต์',()=>{
-  DB.projects=DB.projects.filter(x=>x.id!==id);removeProjectStore(id);if(UI.activeId===id)UI.activeId=DB.projects[0]?DB.projects[0].id:null;saveUI();renderAll();toast('ลบโปรเจกต์แล้ว');});}
+  DB.projects.filter(x=>x.draftOf===id).forEach(x=>removeProjectStore(x.id));DB.projects=DB.projects.filter(x=>x.id!==id&&x.draftOf!==id);removeProjectStore(id);if(UI.activeId===id)UI.activeId=DB.projects[0]?DB.projects[0].id:null;saveUI();renderAll();toast('ลบโปรเจกต์แล้ว');});}
 
 /* ═══════════════ IMPORT / EXPORT / MERGE ═══════════════ */
 async function exportFile(name,text){
@@ -1615,7 +1642,7 @@ async function exportFile(name,text){
 function packMembers(ids){return DB.members.filter(m=>ids.has(m.id));}
 function exportProject(id){const p=DB.projects.find(x=>x.id===id);const ids=new Set((p.team||[]).map(x=>x.id));p.tasks.forEach(t=>{t.assignees.forEach(i=>ids.add(i));Object.values(t.daily||{}).forEach(a=>a.forEach(i=>ids.add(i)));});
   exportFile((p.code||'project')+'_'+todayStr()+'.json',JSON.stringify({app:'PRIM',ver:6,exported:new Date().toISOString(),projects:[p],members:packMembers(ids)},null,1));}
-function exportAll(){exportFile('PRIM_all_'+todayStr()+'.json',JSON.stringify({app:'PRIM',ver:6,exported:new Date().toISOString(),projects:DB.projects,members:DB.members},null,1));}
+function exportAll(){exportFile('PRIM_all_'+todayStr()+'.json',JSON.stringify({app:'PRIM',ver:6,exported:new Date().toISOString(),projects:RP(),members:DB.members},null,1));}
 $('fileImp').onchange=e=>{const files=[...e.target.files];e.target.value='';let total=0;
   Promise.all(files.map(f=>f.text().then(txt=>{try{total+=mergeData(JSON.parse(txt));}catch(err){toast('ไฟล์ '+f.name+' ไม่ถูกต้อง');}}))).then(()=>{renderAll();if(total)toast('รวมเข้ามา '+total+' โปรเจกต์');});};
 function mergeData(d){
@@ -1627,7 +1654,7 @@ function mergeData(d){
     else{const nm={id:uid('m'),name:String(m.name),abbr:String(m.abbr||''),role:String(m.role||''),dept:String(m.dept||''),phone:String(m.phone||''),email:String(m.email||''),active:m.active!==false,color:m.color||COLORS[DB.members.length%COLORS.length],leaves:(m.leaves||[]).filter(isDate)};DB.members.push(nm);map[m.id]=nm.id;teamCh=true;}});
   let n=0;
   d.projects.forEach(raw=>{const p=sanitizeProject(raw);if(!p)return;
-    const exists=DB.projects.some(x=>x.id===p.id);p.id=exists?uid('p'):p.id;if(exists)p.name+=' (นำเข้า)';
+    const exists=DB.projects.some(x=>x.id===p.id);p.id=exists?uid('p'):p.id;delete p.draftOf;if(Store.mode!=='gs'){delete p.kind;delete p.sv;}else if(p.sv)p.sv=Object.assign({},p.sv,{state:'draft',base:[],rounds:[]});if(exists)p.name+=' (นำเข้า)';
     const mm=id=>map[id]||(memberById(id)?id:null);
     p.team=(p.team||[]).map(x=>({id:mm(x.id),role:x.role})).filter(x=>x.id);
     p.tasks.forEach(t=>{t.assignees=t.assignees.map(mm).filter(Boolean);Object.keys(t.daily).forEach(k=>{t.daily[k]=Array.isArray(t.daily[k])?t.daily[k].map(mm).filter(Boolean):[];});});
@@ -2422,6 +2449,7 @@ function gsTake(j){ // ผลจาก all / since → อัปเดตผู�
   if(j.full){const keep=new Set(j.docs.map(d=>d.key));const n=DB.projects.length;DB.projects=DB.projects.filter(p=>keep.has('projects/'+p.id)||(Store.dirty.has('projects/'+p.id)&&isFull()));if(n!==DB.projects.length)ch=true;}
   if(gsApply(j.docs))ch=true;
   if(j.shadow){SHADOW=j.shadow.map(sanitizeProject).filter(Boolean);ch=true;}
+  if(j.guests&&!eqJ(j.guests,GS.guests)){GS.guests=j.guests;ch=true;}
   if(j.links&&!eqJ(j.links,GS.links)){GS.links=j.links;ch=true;}
   GS.last=j.time;GS.scope=j.scope||'';return ch;
 }
@@ -2485,7 +2513,7 @@ function gsShowRegister(){
 async function gsCheckPending(){if(!GS.user||GS.user.role!=='admin')return;
   try{const j=await gsCall({action:'pendingCount'});GS.pending=j.count||0;renderUserChip();if(GS.pending)toast('มีคำขอสมัครใช้งานรออนุมัติ '+GS.pending+' รายการ — คลิกชื่อมุมขวาบน → จัดการผู้ใช้งาน');}catch(e){}}
 function gsHideLogin(){const el=$('loginOv');if(el)el.classList.add('hidden');}
-const ROLE_TH={admin:'ผู้ดูแลระบบ',manager:'ผู้จัดการ (Manager)',member:'สมาชิก',viewer:'ดูอย่างเดียว'};
+const ROLE_TH={admin:'ผู้ดูแลระบบ',manager:'ผู้จัดการ (Manager)',member:'สมาชิก',viewer:'ดูอย่างเดียว',contractor:'ผู้รับจ้าง (ภายนอก)',owner:'เจ้าของงาน (ภายนอก)'};
 function renderUserChip(){let c=$('userChip');if(!c){c=document.createElement('button');c.id='userChip';c.onclick=openUserMenu;$('syncChip').after(c);c.title='บัญชีผู้ใช้ — เปลี่ยนรหัสผ่าน / ออกจากระบบ';}
   c.innerHTML=GS.user?`${avatar({name:GS.user.displayName||GS.user.username,color:'#2f6fed'},22)} <span>${esc(GS.user.displayName||GS.user.username)}</span>${GS.pending?`<span class="pill red" title="คำขอสมัครรออนุมัติ">${GS.pending}</span>`:''}`:'';}
 function openUserMenu(){const u=GS.user;if(!u)return;
@@ -2524,7 +2552,7 @@ async function openUsers(){
       <td>${roleSel('member',esc(u.username))}</td><td>${linkSel(u,true)}</td>
       <td style="white-space:nowrap"><button class="btn s g" onclick="decideUser('${esc(u.username)}','approve')">อนุมัติ</button> <button class="btn s d" onclick="decideUser('${esc(u.username)}','reject')">ไม่อนุมัติ</button></td></tr>`).join('')}</tbody></table></div>`:'';
   openModal(`<div class="mh">จัดการผู้ใช้งาน<button class="x" onclick="closeModal()">×</button></div>
-  <div class="mb">${pendHtml}<div class="banner info"><b>ผู้ดูแลระบบ</b> = ทุกอย่าง + จัดการผู้ใช้ · <b>ผู้จัดการ</b> = เห็นและแก้ได้ทุกโครงการ · <b>สมาชิก</b> = เห็นเฉพาะโครงการที่อยู่ในทีม อัปเดต % งานของตัวเอง (แก้แผนได้ถ้าเป็นหัวหน้าโครงการ กำหนดที่ "ทีมโครงการ") · <b>ดูอย่างเดียว</b> = เห็นเฉพาะโครงการที่อยู่ในทีม แก้ไขไม่ได้</div>
+  <div class="mb">${pendHtml}<div class="banner info"><b>ผู้ดูแลระบบ</b> = ทุกอย่าง + จัดการผู้ใช้ · <b>ผู้จัดการ</b> = เห็นและแก้ได้ทุกโครงการ · <b>สมาชิก</b> = เห็นเฉพาะโครงการที่อยู่ในทีม อัปเดต % งานของตัวเอง (แก้แผนได้ถ้าเป็นหัวหน้าโครงการ กำหนดที่ "ทีมโครงการ") · <b>ดูอย่างเดียว</b> = เห็นเฉพาะโครงการที่อยู่ในทีม แก้ไขไม่ได้ · <b>ผู้รับจ้าง / เจ้าของงาน</b> = คนนอกบริษัท เห็นเฉพาะงานควบคุมงานที่เพิ่มชื่อไว้ ไม่เห็นบุคลากร ไม่ต้องเชื่อมกับบุคลากร</div>
   <div style="overflow:auto"><table class="t ust"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อที่แสดง</th><th>สิทธิ์</th><th>เชื่อมกับบุคลากร</th><th>ใช้งาน</th><th>ตั้งรหัสผ่านใหม่</th><th>เข้าใช้ล่าสุด</th><th></th></tr></thead><tbody>
   ${users.map(u=>`<tr style="${u.status==='rejected'?'opacity:.55':''}"><td class="mono">${esc(u.username)}${u.status==='rejected'?' <span class="pill gray">ไม่อนุมัติ</span>':''}</td><td><input class="inp" data-dn="${esc(u.username)}" value="${esc(u.displayName)}" style="width:140px"></td><td>${roleSel(u.role,esc(u.username))}</td><td>${linkSel(u,false)}</td>
     <td><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" data-act="${esc(u.username)}" ${u.active?'checked':''}><span class="ph">เปิดใช้งาน</span></label></td><td><input class="inp" type="password" autocomplete="new-password" data-pw="${esc(u.username)}" placeholder="(ไม่เปลี่ยน)" style="width:100px"></td>
@@ -2533,9 +2561,9 @@ async function openUsers(){
     <td><input class="inp" id="nuP" type="password" autocomplete="new-password" placeholder="รหัสผ่านเริ่มต้น" style="width:100px"></td><td></td><td><button class="btn s p" onclick="saveUserRow(null)">＋ เพิ่ม</button></td></tr>
   </tbody></table></div><div class="muted" style="font-size:12px;margin-top:8px">ทีมสมัครเองได้ที่ปุ่ม "สมัครใช้งาน" หน้าเข้าสู่ระบบ แล้วอนุมัติที่นี่ — หรือเพิ่มบัญชีให้เองที่แถวล่างสุด แล้วแจ้งชื่อผู้ใช้และรหัสผ่านเริ่มต้น (อย่างน้อย 8 ตัวอักษร)</div></div>`,'lg');
 }
-function linkArg(name,display,note){const v=document.querySelector(`[data-lk="${name}"]`).value;if(v==='+'){const [role,dept]=String(note||'').split(/\s*\/\s*/);return {newMember:{name:display,role:role||'',dept:dept||'',color:COLORS[DB.members.length%COLORS.length]}};}return {memberId:v};}
+function linkArg(name,display,note){if(['contractor','owner'].includes(document.querySelector(`[data-role="${name}"]`).value))return {memberId:''};const v=document.querySelector(`[data-lk="${name}"]`).value;if(v==='+'){const [role,dept]=String(note||'').split(/\s*\/\s*/);return {newMember:{name:display,role:role||'',dept:dept||'',color:COLORS[DB.members.length%COLORS.length]}};}return {memberId:v};}
 async function decideUser(name,decision){
-  const u=USERS.find(x=>x.username===name)||{},ok=decision==='approve';if(ok&&document.querySelector(`[data-lk="${name}"]`).value==='?'){toast('เลือกก่อนว่าจะเชื่อมกับบุคลากรคนไหน เพิ่มเป็นคนใหม่ หรือยังไม่เชื่อม');return;}
+  const u=USERS.find(x=>x.username===name)||{},ok=decision==='approve';if(ok&&!['contractor','owner'].includes(document.querySelector(`[data-role="${name}"]`).value)&&document.querySelector(`[data-lk="${name}"]`).value==='?'){toast('เลือกก่อนว่าจะเชื่อมกับบุคลากรคนไหน เพิ่มเป็นคนใหม่ หรือยังไม่เชื่อม');return;}
   try{await gsCall(Object.assign({action:'saveUser',username:name,displayName:document.querySelector(`[data-dn="${name}"]`).value,role:document.querySelector(`[data-role="${name}"]`).value,decision},ok?linkArg(name,u.displayName,u.note):{}));
     toast(ok?'อนุมัติ '+name+' แล้ว — แจ้งให้เข้าสู่ระบบได้เลย':'ไม่อนุมัติคำขอของ '+name);await gsPull();openUsers();}catch(e){toast(e.message);}}
 async function saveUserRow(name){
@@ -2999,7 +3027,7 @@ function drawVariance(p,S,per){
 function renderDash(){
   const el=$('v-dashboard');if(!DB.projects.length){noProject(el);return;}
   const dd=DD();const order={active:0,planning:1,onhold:2,closed:3};
-  const PS=DB.projects.slice().sort((a,b)=>(order[a.status]-order[b.status])||(a.code||a.name).localeCompare(b.code||b.name)).map(p=>{const st=projStats(p),S=st.S;return {p,st,S,delay:wdIndex(p,S.forecastFinish)-wdIndex(p,S.projFinish)};});
+  const PS=RP().sort((a,b)=>(order[a.status]-order[b.status])||(a.code||a.name).localeCompare(b.code||b.name)).map(p=>{const st=projStats(p),S=st.S;return {p,st,S,delay:wdIndex(p,S.forecastFinish)-wdIndex(p,S.projFinish)};});
   const open=PS.filter(x=>x.p.status!=='closed');
   const nLate=open.filter(x=>x.delay>0).length,tLate=open.reduce((s,x)=>s+x.st.late,0),tCrit=open.reduce((s,x)=>s+x.st.crit,0);
   const from=dd,to=addDays(dd,13),days=dateRange(from,to);const L=buildLoad(open.map(x=>x.p),from,to);
@@ -3009,6 +3037,7 @@ function renderDash(){
   el.innerHTML=`
   ${ddManual()?`<div class="banner warn">กำลังดูข้อมูล ณ ${fmtDw(dd)} (กำหนดเอง) — <a onclick="setDD('')" style="cursor:pointer;text-decoration:underline">กลับเป็นวันปัจจุบัน</a></div>`:''}
   ${clashM.length?`<div class="banner warn">⚠ บุคลากรที่มีงานชนช่วงเวลาเดียวกันใน 14 วันข้างหน้า: ${clashM.map(m=>esc(m.name)).join(', ')} — ตรวจสอบที่หน้า "ความว่างของทีม"</div>`:''}
+  ${RP().filter(p=>sitePend(p)||(siteDraft(p)&&siteDraft(p).sv.state==='sent')).map(p=>`<div class="banner info" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 200px"><b>${esc(p.code||p.name)}</b> มีรายการจากผู้รับจ้างรอตรวจ</span><button class="btn s p" onclick="UI.schView='site';useProject('${esc(p.id)}')">เปิดตรวจ</button></div>`).join('')}
   <div class="grid g4" style="margin-bottom:12px">
     <div class="card kpi"><div class="k">โครงการที่ยังไม่ปิด</div><div class="v c-blue">${open.length}</div><div class="s">${['active','planning','onhold'].map(s=>STATUS[s][0]+' '+open.filter(x=>x.p.status===s).length).join(' · ')}</div></div>
     <div class="card kpi"><div class="k">โครงการที่คาดว่าเสร็จช้ากว่าแผน</div><div class="v ${nLate?'c-red':'c-green'}">${nLate}</div><div class="s">ตามการคำนวณ CPM</div></div>
@@ -3037,20 +3066,20 @@ function isAdmin(){return Store.mode==='gs'&&!!GS.user&&GS.user.role==='admin';}
 function isFull(){return Store.mode!=='gs'||(!!GS.user&&['admin','manager'].includes(GS.user.role));}
 function myId(){return Store.mode==='gs'&&GS.user&&GS.user.memberId||'';}
 function meM(){return memberById(myId());}
-function isLead(p){const id=myId();return !!(p&&id&&GS.user.role==='member'&&(p.team||[]).some(x=>x.id===id&&x.lead));}
-function canPlan(p){return isFull()||isLead(p);}
+function isLead(p){const id=myId();return !!(p&&id&&siteOpen(p)&&GS.user.role==='member'&&(p.team||[]).some(x=>x.id===id&&x.lead));}
+function canPlan(p){return isFull()||isLead(p)||!!(p&&isCon()&&isSite(p)&&siteOpen(p));}
 const isMine=(t,mid)=>!!mid&&((t.assignees||[]).includes(mid)||Object.values(t.daily||{}).some(a=>a.includes(mid)));
-function canProg(p,t){return Store.mode==='gs'&&!!GS.user&&!isSum(t)&&(canPlan(p)||(GS.user.role==='member'&&isMine(t,myId())));}
+function canProg(p,t){return !isSite(p)&&Store.mode==='gs'&&!!GS.user&&!isSum(t)&&(canPlan(p)||(GS.user.role==='member'&&isMine(t,myId())));}
 function planOK(p){if(canPlan(p))return true;toast('คุณไม่มีสิทธิ์แก้แผนของโครงการนี้');return false;}
 function fullOK(){if(isFull())return true;toast('เฉพาะผู้ดูแลระบบและผู้จัดการ');return false;}
-function applyPerm(){const c=document.body.classList;c.toggle('no-gs',Store.mode!=='gs');c.toggle('no-full',!isFull());c.toggle('no-plan',!canPlan(proj()));c.toggle('no-lead',!(isFull()||DB.projects.some(canPlan)));}
+function applyPerm(){const c=document.body.classList;c.toggle('no-gs',Store.mode!=='gs');c.toggle('no-full',!isFull());c.toggle('no-plan',!canPlan(proj()));c.toggle('no-lead',isExt()||!(isFull()||DB.projects.some(canPlan)));c.toggle('ext',isExt());c.toggle('is-site',isSite(proj()));$('vSiteT').textContent=isCon()?'ส่งความก้าวหน้า':isFull()?'ตรวจความก้าวหน้า':'ความก้าวหน้า';}
 
 /* ═══════════════ งานของฉัน ═══════════════ */
 function myDates(p,t,i,mid){ // วันทำงานของฉันในงานนี้ (ช่วงตามแผน + ช่วงคาดการณ์)
   if(!i||i.cyc||i.empty)return [];const a=i.as||(i.ps<i.s?i.ps:i.s),b=i.f>i.pf?i.f:i.pf;
   return dateRange(a,b).filter(d=>isWorkDay(p,d)&&assigneesOn(t,d).includes(mid));}
 function myTasks(mid){const dd=DD(),G={late:[],today:[],next:[],later:[],done:[]};
-  DB.projects.filter(p=>p.status!=='closed').forEach(p=>{const S=sched(p);leaves(p).forEach(t=>{if(!isMine(t,mid))return;const i=S.info[t.id];if(!i||i.cyc)return;
+  RP().filter(p=>p.status!=='closed').forEach(p=>{const S=sched(p);leaves(p).forEach(t=>{if(!isMine(t,mid))return;const i=S.info[t.id];if(!i||i.cyc)return;
     const x={p,t,i,pc:tp(t),ds:myDates(p,t,i,mid)};
     if(x.pc>=100){G.done.push(x);return;}
     const main=(t.assignees||[]).includes(mid);x.nx=x.ds.find(d=>d>dd);x.now=x.ds.includes(dd);
@@ -3068,7 +3097,7 @@ function myRow(x,k){const {p,t,i}=x,mid=myId(),dd=DD();const day=k==='today'||(k
 function renderMy(){
   const el=$('v-my'),me=meM(),dd=DD();
   if(!me){el.innerHTML=`<div class="my"><div class="card empty">${isFull()?`<div style="font-size:16px;font-weight:600;margin-bottom:6px">บัญชีนี้ยังไม่ได้เชื่อมกับบุคลากร</div><div style="margin-bottom:14px">เชื่อมกับชื่อของคุณเพื่อดูงานที่ได้รับมอบหมายในหน้านี้ ส่วนเมนูอื่นใช้งานได้ตามปกติ</div>${isAdmin()?'<button class="btn p" onclick="openUsers()"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg> เชื่อมบัญชี</button>':'กรุณาแจ้งผู้ดูแลระบบ'}`:LINK_WAIT}</div></div>`;return;}
-  const G=myTasks(me.id),P=DB.projects.filter(p=>projTeam(p).some(x=>x.m.id===me.id)).sort((a,b)=>(a.status==='closed')-(b.status==='closed'));
+  const G=myTasks(me.id),P=RP().filter(p=>projTeam(p).some(x=>x.m.id===me.id)).sort((a,b)=>(a.status==='closed')-(b.status==='closed'));
   const sec=(k,l,c,empty)=>G[k].length||empty?`<div class="my-sec">${l} <span class="pill ${c}">${G[k].length}</span></div>${G[k].map(x=>myRow(x,k)).join('')||`<div class="muted">${empty}</div>`}`:'';
   const fold=(k,l,c)=>G[k].length?`<details style="margin-top:18px"${UI['myO_'+k]?' open':''} ontoggle="UI.myO_${k}=this.open"><summary style="cursor:pointer;font-weight:600;font-size:14px;margin-bottom:8px">${l} <span class="pill ${c}">${G[k].length}</span></summary>${G[k].slice(0,50).map(x=>myRow(x,k)).join('')}</details>`:'';
   const lv=(me.leaves||[]).filter(d=>d>=dd).slice(0,6);
@@ -3118,15 +3147,16 @@ document.addEventListener('keydown',e=>{const m=$('pMenu');if(m){if(e.key==='Esc
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const L=[...m.querySelectorAll('button,a')].filter(x=>x.offsetParent),k=L.indexOf(document.activeElement);(L[(k+(e.key==='ArrowDown'?1:-1)+L.length)%L.length]||L[0]).focus();}}
   if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click();}},true);
 function openNavMore(ev){popMenu(ev,`<a href="#availability" onclick="closePMenu()">${ic('cal')}ความว่างของทีม</a><a href="#team" class="need-full" onclick="closePMenu()">${ic('team')}บุคลากร</a>`);}
-function openSwitch(ev){const o={active:0,planning:1,onhold:2,closed:3},P=DB.projects.slice().sort((a,b)=>o[a.status]-o[b.status]||(a.code||a.name).localeCompare(b.code||b.name,'th'));
+function openSwitch(ev){const o={active:0,planning:1,onhold:2,closed:3},P=RP().sort((a,b)=>o[a.status]-o[b.status]||(a.code||a.name).localeCompare(b.code||b.name,'th'));
   popMenu(ev,P.map(p=>`<button class="${p.id===UI.activeId?'cur':''}" onclick="useProject('${esc(p.id)}')"><span class="dot" style="background:${p.color}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.code?'<b>'+esc(p.code)+'</b> ':''}${esc(p.name)}</span>${p.status!=='active'?`<small>${STATUS[p.status][0]}</small>`:''}</button>`).join('')+`<hr><a href="#projects" onclick="closePMenu()">${ic('proj')}ดูโปรเจกต์ทั้งหมด</a>`);}
 function toggleRail(){UI.rail=!UI.rail;saveUI();applyShell();if(UI.view==='schedule')renderGantt();}
 function applyShell(){document.body.classList.toggle('rail',!!UI.rail);document.documentElement.style.setProperty('--z',uz());VIEWS.forEach(v=>document.body.classList.toggle('v-'+v,v===UI.view));}
 function setTxt(d){const L=[.9,1,1.15,1.3];let k=L.indexOf(uz());if(k<0)k=1;UI.txt=L[Math.max(0,Math.min(3,k+d))];saveUI();applyShell();const o=$('txzV');if(o)o.textContent=Math.round(uz()*100)+'%';if(Store.loaded)renderView();}
 function renderHead(){const p=proj(),h=$('projHead');
-  h.innerHTML=UI.view!=='schedule'?`<h1>${TITLES[UI.view]||''}</h1>`:p?`<button class="psw" onclick="openSwitch(event)" title="${esc(p.name)} — คลิกเพื่อเปลี่ยนโปรเจกต์" aria-haspopup="true"><span class="dot" style="background:${p.color}"></span><span class="nm">${esc(p.name)}</span>${p.code?`<span class="cd">${esc(p.code)}</span>`:''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>${ic('chev')}</button>`:'<h1>แผนงาน</h1>';
+  h.innerHTML=UI.view!=='schedule'?`<h1>${TITLES[UI.view]||''}</h1>`:p?`<button class="psw" onclick="openSwitch(event)" title="${esc(p.name)} — คลิกเพื่อเปลี่ยนโปรเจกต์" aria-haspopup="true"><span class="dot" style="background:${p.color}"></span><span class="nm">${esc(p.name)}</span>${p.code?`<span class="cd">${esc(p.code)}</span>`:''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>${p.draftOf?`<span class="pill amber">ร่าง Rev.${p.sv.rev}</span>`:''}${ic('chev')}</button>`:'<h1>แผนงาน</h1>';
   document.title=(UI.view==='schedule'&&p?(p.code||p.name):TITLES[UI.view]||'')+' — PRIM';}
-function renderPtb(){const p=proj(),el=$('ptb');if(!p||!leaves(p).length){el.innerHTML='';return;}const st=projStats(p),S=st.S,dl=diffDays(S.projFinish,S.forecastFinish),spi=st.spi;
+function renderPtb(){const p=proj(),el=$('ptb');if(!p||!leaves(p).length){el.innerHTML='';return;}
+  if(isSite(p)&&!p.draftOf&&lastBase(p)){const v=siteTot(p,vp),b=lastBase(p),g=basePct(p,b,siteToday()),ci=conInfo(p),n=isExt()&&!isCon()?0:sitePend(p);el.innerHTML=`<div><small>รับรอง / แผน</small><span><b>${pct1(v)}%</b> <span style="color:var(--ink2)">/ ${pct1(g)}%</span></span></div><div class="o1"><small>แผนที่ใช้</small><b>Rev.${b.rev}</b></div>${ci.end?`<div><small>สิ้นสุดสัญญา</small><span><b>${fmtD(ci.end)}</b> <span class="${ci.over?'c-red':''}">${ci.over?'เกิน '+ci.over:'เหลือ '+Math.max(0,ci.left)} วัน</span></span></div>`:''}${isExt()&&!isCon()?'':`<button onclick="setSchView('site')"><small>รอตรวจ</small><b class="${n?'c-amber':''}">${n}</b></button>`}`;return;}const st=projStats(p),S=st.S,dl=diffDays(S.projFinish,S.forecastFinish),spi=st.spi;
   el.innerHTML=`<div><small>จริง / แผน</small><span><b>${pct1(st.actual)}%</b> <span style="color:var(--ink2)">/ ${pct1(st.plan)}%</span></span></div>
     <div class="o1"><small>SPI</small><b class="${spi==null?'':spi>=1?'c-green':spi>=.9?'c-amber':'c-red'}">${spi==null?'—':spi.toFixed(2)}</b></div>
     <div><small>คาดว่าเสร็จ</small><span><b>${fmtD(S.forecastFinish)}</b>${dl?` <span class="${dl>0?'c-red':'c-green'}">${dl>0?'ช้า '+dl:'เร็ว '+-dl} วัน</span>`:''}</span></div>
@@ -3179,6 +3209,192 @@ function pgFilter(all){UI.pgAll=all;const tb=document.querySelector('.pgt tbody'
   rows.forEach(r=>{if(r.dataset.row)r.classList.toggle('off',!all&&r.dataset.need!=='1'&&!r.dataset.dirty);});
   rows.forEach((r,i)=>{if(r.dataset.row)return;const lv=+r.dataset.lv;let any=false;for(let k=i+1;k<rows.length&&+rows[k].dataset.lv>lv;k++)if(rows[k].dataset.row&&!rows[k].classList.contains('off')){any=true;break;}r.classList.toggle('off',!all&&!any);});
   $('pgNone').classList.toggle('hidden',rows.some(r=>r.dataset.row&&!r.classList.contains('off')));}
+
+/* ═══════════════ งานควบคุมงานก่อสร้าง ═══════════════
+   % ในแผนงาน = ค่าที่รับรองแล้ว · ผู้รับจ้างเสนอ → ผู้ดูแลระบบ/ผู้จัดการรับรอง → ปิดรอบรายสัปดาห์ */
+var SE={},SF={f:'',q:''};
+function isExt(){return Store.mode==='gs'&&!!GS.user&&['contractor','owner'].includes(GS.user.role);}
+function isCon(){return isExt()&&GS.user.role==='contractor';}
+function isSite(p){return !!p&&p.kind==='site';}
+function siteOpen(p){return !isSite(p)||!p.sv||p.sv.state==='draft';}
+function RP(){return DB.projects.filter(p=>!p.draftOf);}
+const siteDraft=p=>DB.projects.find(x=>x.draftOf===p.id);
+const vp=t=>hasDP(t)?Math.min(100,Math.round(dpSum(t)*10)/10):(+t.pct||0);
+const lastBase=p=>{const b=p.sv&&p.sv.base||[];return b[b.length-1];};
+const baseFin=b=>Object.values(b.plan).reduce((m,a)=>a[1]>m?a[1]:m,'');
+function siteToday(){return todayStr();}
+function nextCut(p){const L=(p.sv.rounds||[]).filter(x=>x.closedAt).map(x=>x.id).sort().pop()||'';let d=siteToday();if(L>=d)d=addDays(L,1);const c=isFinite(+p.sv.cut)?+p.sv.cut:6;for(let i=0;i<7&&pd(d).getDay()!==c;i++)d=addDays(d,1);return d;}
+function siteRound(p){return (p.sv.rounds||[]).find(x=>!x.closedAt)||{id:nextCut(p),items:{}};}
+const closedR=p=>(p.sv&&p.sv.rounds||[]).filter(x=>x.closedAt);
+function baseFrac(p,a,d){if(d>=a[1])return 1;if(d<a[0])return 0;const s=wdIndex(p,a[0]),e=wdIndex(p,a[1]);return Math.max(0,Math.min(1,(wdIndex(p,d)-s+(isWorkDay(p,d)?1:0))/Math.max(1,e-s+1)));}
+function basePct(p,b,d){let w=0,v=0;Object.values(b.plan).forEach(a=>{w+=a[2];v+=a[2]*baseFrac(p,a,d);});return w?v/w*100:0;}
+function siteTot(p,fn){let w=0,a=0;leaves(p).forEach(t=>{const k=weightOf(t);w+=k;a+=k*fn(t)/100;});return w?a/w*100:0;}
+function roundTot(p,r){const I=r.items||{};return {ver:siteTot(p,t=>{const i=I[t.id];return i&&i.v!=null?i.v:vp(t);}),claim:siteTot(p,t=>{const i=I[t.id];return i&&i.c!=null&&i.s!=='d'?i.c:i&&i.v!=null?i.v:vp(t);})};}
+function conEnd(c){return c&&c.end?addDays(c.end,(c.ext||[]).reduce((s,x)=>s+(+x.days||0),0)):'';}
+function conInfo(p){const c=p.contract||{},end=conEnd(c),d=siteToday(),done=siteTot(p,vp)>=99.99;const fin=done?leaves(p).reduce((m,t)=>t.actualFinish>m?t.actualFinish:m,''):d;const over=end&&fin>end?diffDays(end,fin):0;
+  return {end,left:end?diffDays(d,end):null,over,done,ld:over&&c.ld>0&&c.value>0?over*c.ld/100*c.value:0};}
+const baht=n=>Math.round(+n||0).toLocaleString('th-TH');
+const qn=v=>(+v).toLocaleString('th-TH',{maximumFractionDigits:2});
+const fmtAt=a=>a?new Date(a).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'';
+function sitePend(p){return isSite(p)&&p.sv?(p.sv.state==='sent'?1:0)+Object.values(siteRound(p).items||{}).filter(i=>i.s==='s').length:0;}
+
+/* ── เรียกฐานข้อมูล ── */
+async function settle(key){for(let k=0;k<40&&Store.dirty.has(key);k++)await new Promise(r=>setTimeout(r,250));if(Store.dirty.has(key))throw {message:'ยังบันทึกแผนไม่เสร็จ ลองอีกครั้ง'};}
+async function siteCall(p,op,x,msg){const key='projects/'+p.id;
+  try{await settle(key);const j=await gsCall(Object.assign({action:'site',key,op},x||{}));if(j.gone){DB.projects=DB.projects.filter(q=>'projects/'+q.id!==j.gone);}if(j.doc){Store.deleted.delete(j.doc.key.slice(9));gsApply([j.doc]);}renderAll();if(msg)toast(msg);return j;}
+  catch(e){toast(e.message==='forbidden'?'คุณไม่มีสิทธิ์ทำรายการนี้':e.message==='network'?'ไม่มีสัญญาณอินเทอร์เน็ต ยังไม่ได้บันทึก':e.message||'ทำรายการไม่สำเร็จ');gsPull();return null;}}
+function askReason(title,label,okText,cb,o={}){openModal(`<div class="mh">${title}<button class="x" onclick="closeModal()">×</button></div><div class="mb">${o.html||''}<div class="f"><label for="arT">${label}</label><textarea id="arT" maxlength="500" placeholder="${esc(o.ph||'')}"></textarea></div><div id="arE" class="c-red" role="alert" style="font-size:13px;margin-top:4px"></div></div>
+  <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn ${o.d?'d':'p'}" id="arOk">${okText}</button></div>`,'sm');if(!isPhone())$('arT').focus();
+  $('arOk').onclick=()=>{const v=$('arT').value.trim();if(!v&&!o.opt){$('arE').textContent='กรุณาระบุเหตุผล';$('arT').focus();return;}closeModal();cb(v);};}
+
+/* ── แผน: ส่ง / อนุมัติ / ส่งกลับ / ปรับแผน ── */
+function siteSnap(p){const S=sched(p),o={},bad=[];leaves(p).forEach(t=>{const i=S.info[t.id];if(!i||i.cyc)bad.push(t.name);else o[t.id]=[i.ps,i.pf<i.ps?i.ps:i.pf];});return {o,bad};}
+function planDiff(p){const par=p.draftOf?DB.projects.find(x=>x.id===p.draftOf):p,b=par&&lastBase(par);if(!b)return null;const {o}=siteSnap(p),nm={};par.tasks.concat(p.tasks).forEach(t=>nm[t.id]=t.name);const ch=[];
+  Object.keys(o).forEach(k=>{const a=b.plan[k];if(!a)ch.push([nm[k],'งานใหม่',o[k]]);else if(a[0]!==o[k][0]||a[1]!==o[k][1])ch.push([nm[k],a,o[k]]);});Object.keys(b.plan).forEach(k=>{if(!o[k])ch.push([nm[k]||'งาน '+k,b.plan[k],'ตัดออก']);});
+  const f1=baseFin(b),f2=Object.values(o).reduce((m,a)=>a[1]>m?a[1]:m,'');return {b,ch,f1,f2};}
+function diffHtml(D){if(!D)return '';const r=a=>typeof a==='string'?a:fmtD(a[0])+' – '+fmtD(a[1]);const dl=diffDays(D.f1,D.f2);
+  return `<div style="margin-bottom:10px">เทียบกับ Rev.${D.b.rev}: วันเสร็จ ${fmtD(D.f1)} → <b>${fmtD(D.f2)}</b> ${dl?`<span class="${dl>0?'c-red':'c-green'}">(${dl>0?'ช้าลง '+dl:'เร็วขึ้น '+-dl} วัน)</span>`:'(เท่าเดิม)'}, เปลี่ยน ${D.ch.length} งาน</div>
+  ${D.ch.length?`<div style="max-height:240px;overflow:auto;margin-bottom:12px"><table class="stt k"><thead><tr><th>งาน</th><th>เดิม</th><th>ใหม่</th></tr></thead><tbody>${D.ch.slice(0,200).map(c=>`<tr><td>${esc(c[0])}</td><td>${r(c[1])}</td><td>${r(c[2])}</td></tr>`).join('')}</tbody></table></div>`:''}`;}
+function planSend(){const p=proj(),s=siteSnap(p);if(s.bad.length){toast('งานก่อนหน้าวนซ้ำ: '+s.bad[0]);return;}askReason('ส่งแผนขออนุมัติ','ข้อความถึงผู้ควบคุมงาน (ไม่บังคับ)','ส่งขออนุมัติ',v=>siteCall(p,'planSend',{note:v},'ส่งแผนแล้ว รอผู้ควบคุมงานอนุมัติ'),{opt:true,html:diffHtml(planDiff(p))});}
+function planReturn(){const p=proj();askReason('ส่งแผนกลับให้แก้ไข','เหตุผลที่ส่งกลับ','ส่งกลับ',v=>siteCall(p,'planReturn',{reason:v},'ส่งแผนกลับแล้ว'));}
+function planApprove(){const p=proj(),s=siteSnap(p),par=p.draftOf?DB.projects.find(x=>x.id===p.draftOf):p;if(s.bad.length){toast('คำนวณแผนไม่ได้ งานก่อนหน้าวนซ้ำ: '+s.bad[0]);return;}
+  const rev=(par.sv.base||[]).length,D=rev?planDiff(p):null;if(rev&&!D.ch.length&&!p.draftOf){toast('แผนไม่ต่างจาก Rev.'+(rev-1));return;}
+  askReason('อนุมัติแผน Rev.'+rev,rev?'เหตุผลที่ปรับแผน':'หมายเหตุ (ไม่บังคับ)','อนุมัติ Rev.'+rev,async v=>{const key='projects/'+p.id,pid=par.id;try{await settle(key);}catch(e){toast(e.message);return;}const j=await siteCall(p,'planApprove',{plan:siteSnap(p).o,reason:v,base:GS.rev[key]},'อนุมัติแผน Rev.'+rev+' แล้ว');if(j&&p.draftOf){UI.schView='site';useProject(pid);}},
+    {opt:!rev||!!p.draftOf,html:diffHtml(D)||`<div style="margin-bottom:12px">ล็อกแผน ${leaves(p).length} งาน เป็นแผนอ้างอิง หลังจากนี้การแก้แผนจะไม่เปลี่ยนเส้นแผนเดิม และผู้รับจ้างแก้แผนเองไม่ได้</div>`});}
+function planRevise(){const p=proj();askReason('ขอปรับแผน','เหตุผลที่ขอปรับแผน','เริ่มปรับแผน',async v=>{const j=await siteCall(p,'revise',{reason:v});if(j){UI.schView='gantt';useProject(j.doc.key.slice(9));toast('สร้างร่างแผนใหม่แล้ว แก้ในหน้านี้ได้ แผนเดิมยังใช้อยู่จนกว่าจะอนุมัติ');}},{ph:'เช่น ขยายเวลาตามมติครั้งที่ …'});}
+function planDiscard(){const p=proj(),pid=p.draftOf;askConfirm('ทิ้งร่างแผนนี้? แผนที่อนุมัติแล้วไม่เปลี่ยน','ทิ้งร่าง',async()=>{if(await siteCall(p,'discard'))useProject(pid);});}
+
+/* ── หน้าส่ง / ตรวจความก้าวหน้า ── */
+function renderSite(){
+  const el=$('sitewrap'),p=proj();if(!isSite(p)){el.innerHTML='';return;}
+  const af=document.activeElement;if(af&&el.contains(af)&&/INPUT|TEXTAREA/.test(af.tagName)&&el.dataset.p===p.id){el.dataset.stale='1';return;}
+  const top=el.dataset.p===p.id?el.scrollTop:0;el.dataset.p=p.id;el.dataset.stale='';
+  el.innerHTML='<div class="sw">'+planCard(p)+(p.sv.state==='ok'&&!p.draftOf?siteMain(p):'')+'</div>';el.scrollTop=top;
+  const c=$('sCv');if(c){const w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);siteCurve(x,0,0,w,h,p,{k:1});}
+}
+let sPtr=false;document.addEventListener('pointerdown',()=>{sPtr=true;},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>setTimeout(()=>{sPtr=false;},60),true));
+$('sitewrap').addEventListener('focusout',()=>{const go=()=>{if(sPtr){setTimeout(go,40);return;}const e=$('sitewrap'),a=document.activeElement;if(e.dataset.stale==='1'&&!(e.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)))renderSite();};setTimeout(go,50);});
+function planCard(p){const sv=p.sv,f=isFull(),c=isCon(),b=lastBase(p),dr=siteDraft(p),B=(cls,h,btn)=>`<div class="pstate ${cls}"><div>${h}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${btn||''}</div></div>`;
+  const nm=p.draftOf?'ร่างแผน Rev.'+(sv.rev||''):'แผนเริ่มต้น',go=`<button class="btn" onclick="setSchView('gantt')">${ic('gantt')}เปิด Gantt</button>`,why=p.draftOf&&sv.reason?`<div class="muted">เหตุผลที่ขอปรับ: ${esc(sv.reason)}</div>`:'',back=p.draftOf?`<button class="btn" onclick="UI.schView='site';useProject('${esc(p.draftOf)}')">กลับไปแผนปัจจุบัน</button>`:'';
+  if(sv.state==='draft')return B(sv.ret?'r':'',`<b>${nm} ยังเป็นร่าง</b>${why}${sv.ret?`<div class="c-red">ส่งกลับให้แก้ไข: ${esc(sv.ret.reason)} (${fmtAt(sv.ret.at)})</div>`:''}<div class="muted">${c?'จัดแผนใน Gantt ให้ครบ แล้วส่งให้ผู้ควบคุมงานอนุมัติ':f?'ผู้รับจ้างจัดแผนแล้วส่งมา หรือคุณอนุมัติจากแผนที่มีอยู่ได้เลย':'รอผู้รับจ้างส่งแผน'}</div>`,back+go+(c?`<button class="btn p" onclick="planSend()">ส่งขออนุมัติ</button>`:'')+(f?`<button class="btn p" onclick="planApprove()">อนุมัติแผน</button>`:'')+(p.draftOf&&(c||f)?'<button class="btn d" onclick="planDiscard()">ทิ้งร่าง</button>':''))+(p.draftOf||f||c?diffCard(p):'')+(f&&!p.draftOf?conCard(p):'');
+  if(sv.state==='sent')return B('w',`<b>${nm} รออนุมัติ</b>${why}<div class="muted">ส่งโดย ${esc(sv.sentBy||'ผู้รับจ้าง')} ${fmtAt(sv.sentAt)}</div>${sv.note?`<div>${esc(sv.note)}</div>`:''}`,back+go+(f?'<button class="btn" onclick="planReturn()">ส่งกลับ</button><button class="btn p" onclick="planApprove()">อนุมัติแผน</button>':''))+diffCard(p);
+  return dr?B(dr.sv.state==='sent'?'w':'',`<b>${dr.sv.state==='sent'?'มีแผนปรับปรุง Rev.'+dr.sv.rev+' รออนุมัติ':'กำลังจัดทำแผนปรับปรุง Rev.'+dr.sv.rev}</b><div class="muted">${esc(dr.sv.reason||'')} · ระหว่างนี้ใช้ Rev.${b.rev} ต่อ</div>`,`<button class="btn ${dr.sv.state==='sent'&&f?'p':''}" onclick="UI.schView='site';useProject('${esc(dr.id)}')">เปิดดูแผน</button>`):'';}
+function diffCard(p){const h=p.draftOf?diffHtml(planDiff(p)):'';return h?`<div class="card">${h}</div>`:'';}
+const SST={d:['ยังไม่ส่ง','gray'],s:['รอตรวจ','amber'],ok:['ยืนยัน','green'],adj:['ปรับ %','amber'],ret:['ส่งกลับ','red']};
+function siteMain(p){
+  const f=isFull(),c=isCon(),own=isExt()&&!c,b=lastBase(p),r=siteRound(p),I=r.items||{},T=roundTot(p,r),cur=siteTot(p,vp),pl=basePct(p,b,siteToday()),ci=conInfo(p),L=closedR(p),lst=L[L.length-1],self=p.sv.mode==='self';
+  const nS=Object.values(I).filter(i=>i.s==='s').length,diff=cur-pl;
+  const M=`<div class="smx"><div><small>แผน ณ วันนี้</small><b>${pct1(pl)}%</b><span>Rev.${b.rev}</span></div>${own||self?'':`<div><small>ผู้รับจ้างเสนอ</small><b>${pct1(Object.values(I).some(i=>i.c!=null&&i.s!=='d'&&i.s!=='ret')?T.claim:lst&&lst.claim!=null?Math.max(lst.claim,cur):cur)}%</b><span>รอบ ${fmtD(r.id)}</span></div>`}
+    <div><small>รับรองแล้ว</small><b class="c-blue">${pct1(cur)}%</b><span>${lst?'ปิดรอบ '+fmtD(lst.id):'ยอดตั้งต้น'}</span></div><div><small>เทียบแผน</small><b class="${diff<-.05?'c-red':diff>.05?'c-green':''}">${Math.abs(diff)<.05?'ตามแผน':(diff<0?'ช้า ':'เร็ว ')+pct1(Math.abs(diff))+'%'}</b></div>
+    <div><small>สิ้นสุดสัญญา</small><b>${ci.end?fmtD(ci.end):'—'}</b><span class="${ci.over?'c-red':''}">${!ci.end?(f?'ยังไม่ได้กรอกข้อมูลสัญญา':''):ci.over?'เกินกำหนด '+ci.over+' วัน':ci.done?'งานครบ 100%':'เหลือ '+ci.left+' วัน'}</span></div></div>`;
+  return M+(own?'':siteTable(p,r,b,{f,c,self,nS,T}))+`<div class="card"><h3>S-Curve</h3><canvas id="sCv" role="img" aria-label="S-Curve แผน ${pct1(pl)}% รับรองแล้ว ${pct1(cur)}%"></canvas></div>`+histCard(p,{f,own,self})+`<div class="g2s">${conCard(p)}${revCard(p,{f,c})}</div>`;}
+function siteTable(p,r,b,o){
+  const I=r.items||{},E=SE[p.id]=SE[p.id]||{},{f,c,self,nS,T}=o,ed=c&&!self||f,TR=tree(p),S=sched(p);
+  const due=t=>{const a=b.plan[t.id];return I[t.id]||E[t.id]||(vp(t)<100&&(!a||a[0]<=r.id));};
+  const F=SF.f||(f&&nS?'wait':'due'),q=SF.q.toLowerCase(),keep=new Set(),LV=leaves(p).filter(t=>(q?(t.name+' '+(t.wbs||'')).toLowerCase().includes(q):F==='all'||(F==='wait'?I[t.id]&&I[t.id].s!=='d':due(t))));LV.forEach(t=>keep.add(t.id));
+  let last=null;const rows=[];TR.rows.forEach(({t,num})=>{if(isSum(t)||!keep.has(t.id))return;const par=TR.byId[t.parent];if(par&&par!==last){const path=[];let z=par;while(z){path.unshift(z.name);z=TR.byId[z.parent];}rows.push(`<tr class="grp"><td colspan="6">${esc(path.join(' › '))}</td></tr>`);last=par;}rows.push(siteRow(p,t,num,I[t.id],E[t.id]||{},o));});
+  const nE=Object.keys(E).length,nD=Object.values(I).filter(i=>i.s==='d').length,nR=Object.values(I).filter(i=>i.s==='ret').length,chip=(k,l)=>`<button class="chk${F===k&&!q?' on':''}" onclick="SF.f='${k}';SF.q='';renderSite()">${l}</button>`;
+  return `<div class="card"><h3>${c?'ส่งความก้าวหน้า':f?'ตรวจความก้าวหน้า':'ความก้าวหน้า'} รอบ ${fmtDw(r.id)} ${nS?`<span class="pill amber">รอตรวจ ${nS}</span>`:''}${c&&nR?`<span class="pill red">ส่งกลับ ${nR}</span>`:''}${r.sentAt&&!c?`<span class="muted" style="font-weight:400;font-size:13px">ผู้รับจ้างส่งล่าสุด ${fmtAt(r.sentAt)}</span>`:''}</h3>
+    ${(r.log||[]).length&&f?`<div class="banner warn">เปิดรอบใหม่: ${esc(r.log[r.log.length-1].reason)} (เดิมรับรอง ${pct1(r.log[r.log.length-1].ver)}%)</div>`:''}
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${f&&!self?chip('wait','ที่ส่งมาตรวจ'):''}${chip('due','ถึงกำหนดตามแผน')}${chip('all','ทุกงาน')}<input class="inp" type="search" id="sQ" placeholder="ค้นหางาน" aria-label="ค้นหางาน" value="${esc(SF.q)}" onchange="SF.q=this.value.trim();this.blur();renderSite()" style="flex:0 1 180px"></div>
+    ${rows.length?`<div style="overflow:auto"><table class="stt"><thead><tr><th>รายการ</th><th class="n">รับรองครั้งก่อน</th>${self?'':'<th class="n">ผู้รับจ้างเสนอ</th>'}${c?'<th>หมายเหตุ</th>':`<th class="n">รับรอง</th>`}<th>ผล</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:`<div class="empty">${F==='wait'?'ผู้รับจ้างยังไม่ได้ส่งรายการในรอบนี้':'ไม่มีรายการที่ตรงกับตัวกรอง'}</div>`}
+    ${ed?`<div class="sfoot">${c?`<span class="muted">${nE?'แก้ไว้ยังไม่บันทึก '+nE+' รายการ':nD?'ร่างที่ยังไม่ส่ง '+nD+' รายการ':''}</span><span class="sp"></span><button class="btn" onclick="claimSave(false)">บันทึกร่าง</button><button class="btn p" onclick="claimSave(true)">ส่งให้ตรวจ${nE||nD?' ('+new Set([...Object.keys(E),...Object.keys(I).filter(k=>I[k].s==='d')]).size+')':''}</button>`
+      :`<span class="muted">ถ้าปิดรอบตอนนี้ ยอดรับรองจะเป็น <b style="color:var(--ink)">${pct1(T.ver)}%</b></span><span class="sp"></span>${nE?`<button class="btn" onclick="verSave()">บันทึกที่กรอก (${nE})</button>`:''}${nS?`<button class="btn" onclick="verAll()">ยืนยันที่เหลือทั้งหมด (${nS})</button>`:''}<button class="btn p" onclick="roundClose()">ปิดรอบ</button>`}</div>`:''}</div>`;}
+function siteRow(p,t,num,i,e,o){const {f,c,self}=o,pv=vp(t),st=i&&i.s,canC=c&&!self&&(!st||st==='d'||st==='ret'),hq=+t.qty>0,id=t.id;
+  const val=k=>e[k]!==undefined?e[k]:i&&i[k]!=null?i[k]:'';const inp=(k,ph,ex='')=>`<input class="inp" type="number" inputmode="decimal" min="0" step="any" value="${esc(val(k))}" placeholder="${ph}" aria-label="${esc(t.name)}" onchange="sEdit(${id},'${k}',this.value)"${ex}>`;
+  const cl=i&&i.c!=null&&(st!=='d'||c)?pct1(i.c)+'%'+(i.q!=null?`<div class="sub">${qn(i.q)} / ${qn(t.qty)} ${esc(t.unit||'')}</div>`:''):'—';
+  const sub=[hq?`ปริมาณ ${qn(t.qty)} ${esc(t.unit||'')}`:'',i&&i.n&&!canC?'ผู้รับจ้าง: '+esc(i.n):'',i&&i.rn?`<span class="${st==='ret'?'c-red':'c-amber'}">ผู้ควบคุมงาน: ${esc(i.rn)}</span>`:''].filter(Boolean).join('<br>');
+  const pill=st&&!(st==='d'&&!c)?`<span class="pill ${SST[st][1]}">${SST[st][0]}</span>`:'';
+  let a='',v='';
+  if(c)a=pill;
+  else if(f){if(st==='s'){v=`<input class="inp" type="number" inputmode="decimal" min="0" max="100" step="any" id="sv${id}" value="${e.v!==undefined?esc(e.v):i.c}" aria-label="% รับรอง ${esc(t.name)}" onchange="sEdit(${id},'v',this.value,true)">`;a=`<button class="btn s p" onclick="verOne(${id})">ยืนยัน</button> <button class="btn s" onclick="verRet(${id})">ส่งกลับ</button>`;}
+    else if(st==='ok'||st==='adj'){v=`<b>${pct1(i.v)}%</b>`;a=pill+` <button class="btn s q" onclick="verUndo(${id})">แก้</button>`;}
+    else if(st==='ret')a=pill+` <button class="btn s q" onclick="verUndo(${id})">ยกเลิก</button>`;
+    else v=`<input class="inp" type="number" inputmode="decimal" min="0" max="100" step="any" value="${e.v!==undefined?esc(e.v):''}" placeholder="${pct1(pv)}" aria-label="% รับรอง ${esc(t.name)}" onchange="sEdit(${id},'v',this.value)">`;}
+  else{v=i&&i.v!=null?pct1(i.v)+'%':'—';a=pill;}
+  return `<tr><td><div class="nm">${num} ${esc(t.name)}</div>${sub?`<div class="sub">${sub}</div>`:''}</td><td class="n" data-l="ครั้งก่อน">${pct1(pv)}%</td>${self?'':`<td class="n" data-l="เสนอ">${canC?(hq?inp('q',esc(t.unit||'ปริมาณ'),` max="${t.qty}"`)+`<div class="sub">จาก ${qn(t.qty)} ${esc(t.unit||'')}</div>`:inp('c','%',' max="100"')):cl}</td>`}
+    ${c?`<td class="w">${canC?`<input class="inp nt" value="${esc(val('n'))}" maxlength="500" placeholder="หมายเหตุ" aria-label="หมายเหตุ ${esc(t.name)}" onchange="sEdit(${id},'n',this.value)">`:''}</td>`:`<td class="n" data-l="รับรอง">${v}</td>`}<td class="act${f&&st==='s'?' w':''}">${a}</td></tr>`;}
+function sEdit(id,k,v,quiet){const p=proj(),E=SE[p.id]=SE[p.id]||{},e=E[id]=E[id]||{};e[k]=v;const i=siteRound(p).items[id]||{};if(k!=='n'&&v===''&&!(i.c!=null))delete e[k];if(!Object.keys(e).length)delete E[id];if(quiet){e._s=1;return;}$('sitewrap').dataset.stale='1';}
+const pend=(p,fn)=>Object.keys(SE[p.id]||{}).filter(k=>fn(SE[p.id][k]));
+async function claimSave(send){const p=proj(),r=siteRound(p),E=SE[p.id]||{},items={};
+  for(const k in E){const t=p.tasks.find(x=>x.id===+k),i=r.items[k]||{},e=E[k];if(!t)continue;const hq=+t.qty>0,x={n:e.n!==undefined?e.n:i.n||''};if(hq)x.q=e.q!==undefined?e.q:i.q!=null?i.q:'';else x.c=e.c!==undefined?e.c:i.c!=null?i.c:'';if((hq?x.q:x.c)===''){toast('กรอก'+(hq?'ปริมาณ':' %')+'ของ "'+t.name+'" ด้วย');return;}items[k]=x;}
+  const go=async()=>{if(await siteCall(p,'claim',{round:r.id,items,send},send?'ส่งให้ผู้ควบคุมงานตรวจแล้ว':'บันทึกร่างแล้ว')){SE[p.id]={};renderSite();}};
+  if(!send){if(!Object.keys(items).length){toast('ยังไม่มีรายการที่แก้');return;}return go();}const n=new Set([...Object.keys(items),...Object.keys(r.items).filter(k=>r.items[k].s==='d')]).size;if(!n){toast('กรอกความก้าวหน้าอย่างน้อย 1 รายการก่อนส่ง');return;}askConfirm(`ส่งความก้าวหน้า <b>${n}</b> รายการ รอบ ${fmtD(r.id)} ให้ผู้ควบคุมงานตรวจ? ส่งแล้วแก้ไม่ได้จนกว่าจะถูกส่งกลับ`,'ส่งให้ตรวจ',go);}
+async function verSend(items,msg){const p=proj();if(await siteCall(p,'verify',{round:siteRound(p).items&&(p.sv.rounds||[]).some(x=>!x.closedAt)?siteRound(p).id:undefined,items},msg)){Object.keys(items).forEach(k=>delete (SE[p.id]||{})[k]);renderSite();}}
+function verOne(id){const p=proj(),t=p.tasks.find(x=>x.id===id),i=siteRound(p).items[id],v=+$('sv'+id).value;if($('sv'+id).value===''||!(v>=0&&v<=100)){toast('% ต้องอยู่ระหว่าง 0–100');return;}
+  if(Math.abs(v-i.c)>.01||v<vp(t)-.01)askReason('ปรับ % ที่รับรอง',`เหตุผล (${esc(t.name)}: เสนอ ${pct1(i.c)}% → รับรอง ${pct1(v)}%)`,'ยืนยัน '+pct1(v)+'%',rn=>verSend({[id]:{v,rn}}));else verSend({[id]:{v}});}
+function verRet(id){const t=proj().tasks.find(x=>x.id===id);askReason('ส่งกลับให้แก้ไข','เหตุผล ('+esc(t.name)+')','ส่งกลับ',rn=>verSend({[id]:{s:'ret',rn}}));}
+function verUndo(id){verSend({[id]:null});}
+function verAll(){const p=proj(),I=siteRound(p).items,items={};let skip=0;Object.keys(I).forEach(k=>{if(I[k].s!=='s')return;const t=p.tasks.find(x=>x.id===+k),e=(SE[p.id]||{})[k];if(!t)return;if((e&&e.v!==undefined&&Math.abs(+e.v-I[k].c)>.01)||I[k].c<vp(t)-.01){skip++;return;}items[k]={v:I[k].c};});
+  if(!Object.keys(items).length){toast('รายการที่เหลือมีการปรับ % ต้องยืนยันทีละรายการพร้อมเหตุผล');return;}askConfirm(`ยืนยันตามที่ผู้รับจ้างเสนอ <b>${Object.keys(items).length}</b> รายการ?${skip?`<br>อีก ${skip} รายการที่ปรับ % ต้องยืนยันเองพร้อมเหตุผล`:''}`,'ยืนยัน',()=>verSend(items,'ยืนยันแล้ว'));}
+function verSave(){const p=proj(),E=SE[p.id]||{},I=siteRound(p).items,items={},low=[];for(const k in E){if(E[k].v===undefined||E[k].v===''||(I[k]&&I[k].s==='s'))continue;const t=p.tasks.find(x=>x.id===+k),v=+E[k].v;if(!t)continue;if(!(v>=0&&v<=100)){toast('% ของ "'+t.name+'" ต้องอยู่ระหว่าง 0–100');return;}items[k]={v};if(v<vp(t)-.01)low.push(k);}
+  if(!Object.keys(items).length){toast('รายการที่ผู้รับจ้างส่งมา ให้กด "ยืนยัน" ในแถวนั้น');return;}if(low.length)askReason('มีรายการที่ลดลงจากครั้งก่อน','เหตุผลที่ลด % ('+low.length+' รายการ)','บันทึก',rn=>{low.forEach(k=>items[k].rn=rn);verSend(items,'บันทึกแล้ว');});else verSend(items,'บันทึกแล้ว');}
+function roundClose(){const p=proj(),r=siteRound(p),I=r.items||{},n=Object.values(I).filter(i=>i.s==='s').length;if(n){toast('ยังมีรายการรอตรวจ '+n+' รายการ');SF.f='wait';SF.q='';renderSite();return;}
+  const ne=pend(p,e=>e.v!==undefined&&!e._s).length;if(ne){toast('มี '+ne+' รายการที่กรอกแล้วยังไม่ได้บันทึก');return;}const T=roundTot(p,r),k=Object.values(I),c=s=>k.filter(i=>i.s===s).length;
+  askReason('ปิดรอบ '+fmtD(r.id),'สรุปประจำสัปดาห์ (ไม่บังคับ แสดงในรายงาน)','ปิดรอบ',v=>{const est={};Object.keys(I).forEach(id=>{const t=p.tasks.find(x=>x.id===+id);if(t&&!hasDP(t)&&+t.pct>0)est[id]=dpEstimate(p,t,siteToday());});siteCall(p,'close',{round:(p.sv.rounds||[]).some(x=>!x.closedAt)?r.id:undefined,est,remark:v},'ปิดรอบแล้ว').then(j=>{if(j){SE[p.id]={};SF.f='';renderSite();}});},
+    {opt:true,html:`<div style="margin-bottom:12px">รับรอง <b>${pct1(siteTot(p,vp))}% → ${pct1(T.ver)}%</b><br>ยืนยัน ${c('ok')}, ปรับ % ${c('adj')}, ส่งกลับ ${c('ret')} รายการ${k.length?'':'<br><span class="c-amber">รอบนี้ไม่มีรายการที่เปลี่ยน</span>'}</div>`,ph:'เช่น ฝนตก 2 วัน เร่งงานเสาเข็มสัปดาห์หน้า'});}
+function roundReopen(){const p=proj();askReason('เปิดรอบล่าสุดเพื่อแก้ไข','เหตุผลที่เปิดรอบใหม่','เปิดรอบ',v=>siteCall(p,'reopen',{reason:v},'เปิดรอบแล้ว แก้ไขเสร็จให้ปิดรอบอีกครั้ง'));}
+function histCard(p,{f,own,self}){const L=closedR(p).slice().reverse(),b=lastBase(p);if(!L.length)return '';
+  return `<div class="card"><h3>รอบที่ปิดแล้ว <span class="pill gray">${L.length}</span></h3><div class="rds"><table class="stt rdt"><thead><tr><th>รอบ</th><th class="n">แผน</th>${own||self?'':'<th class="n">เสนอ</th>'}<th class="n">รับรอง</th><th></th></tr></thead><tbody>${L.map((r,k)=>`<tr><td>${fmtD(r.id)}${r.remark?`<div class="sub">${esc(r.remark)}</div>`:''}</td><td class="n" data-l="แผน">${pct1(basePct(p,b,r.id))}%</td>${own||self?'':`<td class="n" data-l="เสนอ">${pct1(r.claim)}%</td>`}<td class="n" data-l="รับรอง"><b>${pct1(r.ver)}%</b></td><td class="act rda"><button class="btn s" onclick="siteReport('${r.id}')">${ic('down')}รายงาน</button>${f&&!k?` <button class="btn s q" onclick="roundReopen()">แก้ไข</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`;}
+function conCard(p){const c=p.contract||{},ci=conInfo(p),f=isFull(),x=(c.ext||[]);return `<div class="card"><h3>สัญญา${f?'<span style="flex:1"></span><button class="btn s" onclick="openSiteSet()">แก้ไข</button>':''}</h3><dl class="dl2">
+    ${[['เลขที่สัญญา',esc(c.no)],['เจ้าของงาน',esc(c.owner)],['ผู้รับจ้าง',esc(c.contractor)],['มูลค่า',c.value?baht(c.value)+' บาท':''],['ระยะเวลา',c.start&&c.end?fmtD(c.start)+' – '+fmtD(c.end):''],['ขยายเวลา',x.length?x.map(e=>`ครั้งที่ ${esc(e.no)} จำนวน ${+e.days||0} วัน${e.reason?' <span class="muted">'+esc(e.reason)+'</span>':''}`).join('<br>'):''],['สิ้นสุดหลังขยาย',x.length&&ci.end?fmtD(ci.end):''],['ค่าปรับโดยประมาณ',ci.ld?`<span class="c-red">${baht(ci.ld)} บาท</span> <span class="muted">(${ci.over} วัน × ${c.ld}% ใช้ดูแนวโน้มเท่านั้น)</span>`:'']].filter(a=>a[1]).map(a=>`<dt>${a[0]}</dt><dd>${a[1]}</dd>`).join('')||'<dt>ยังไม่ได้กรอกข้อมูลสัญญา</dt>'}</dl>${f?`<div class="muted" style="margin-top:10px;font-size:13px">${p.sv.mode==='self'?'ผู้ควบคุมงานกรอกเอง':'ผู้รับจ้างเข้าระบบ'} ตัดรอบทุกวัน${TH_DF[p.sv.cut??6]} ${(p.guests||[]).length?'บุคคลภายนอก: '+p.guests.map(g=>esc(g.name)).join(', '):'ยังไม่ได้เพิ่มผู้ใช้ภายนอก'}</div>`:''}</div>`;}
+const TH_DF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+function revCard(p,{f,c}){const L=(p.sv.base||[]).slice().reverse(),live=f&&!siteDraft(p)?planDiff(p):null;return `<div class="card"><h3>แผนที่อนุมัติ${(f||c)&&!siteDraft(p)?'<span style="flex:1"></span><button class="btn s" onclick="planRevise()">ขอปรับแผน</button>':''}</h3>
+  ${live&&live.ch.length?`<div class="banner warn">แผนใน Gantt ต่างจาก Rev.${live.b.rev} ${live.ch.length} งาน <button class="btn s" onclick="planApprove()">อนุมัติเป็น Rev.${live.b.rev+1}</button></div>`:''}
+  <table class="stt k"><tbody>${L.map((b,k)=>`<tr><td style="white-space:nowrap"><b>Rev.${b.rev}</b>${k?'':' <span class="pill green">ใช้อยู่</span>'}</td><td>${esc(b.reason||'')}<div class="sub">${fmtAt(b.at)}${b.by?' โดย '+esc(b.by):''}</div></td><td class="n">เสร็จ ${fmtD(baseFin(b))}</td></tr>`).join('')}</tbody></table></div>`;}
+
+/* ── ข้อมูลสัญญา รอบ และผู้ใช้ภายนอก ── */
+function openSiteSet(){const p=proj(),c=p.contract||{},g=new Set((p.guests||[]).map(x=>x.u)),G=GS.guests||[];
+  const er=e=>`<div class="extr"><input class="inp" data-e="no" value="${esc(e.no||'')}" placeholder="ครั้งที่" aria-label="ครั้งที่"><input class="inp" data-e="days" type="number" min="0" value="${esc(e.days||'')}" placeholder="จำนวนวัน" aria-label="จำนวนวัน"><input class="inp" data-e="reason" value="${esc(e.reason||'')}" placeholder="เหตุผล / มติ" aria-label="เหตุผล"><button class="btn d" onclick="this.parentNode.remove()" aria-label="ลบ">✕</button></div>`;window.__er=er;const F=(k,l,v,ex='')=>`<div class="f"><label for="c_${k}">${l}</label><input id="c_${k}" value="${esc(v??'')}" ${ex}></div>`;
+  openModal(`<div class="mh">ตั้งค่างานควบคุมงาน<button class="x" onclick="closeModal()">×</button></div><div class="mb">
+   <div class="sec" style="margin-top:0">การรายงาน</div><div class="fr"><div class="f"><label for="c_mode">ใครกรอกความก้าวหน้า</label><select id="c_mode"><option value="portal">ผู้รับจ้างเข้าระบบมาส่งเอง</option><option value="self"${p.sv.mode==='self'?' selected':''}>ผู้ควบคุมงานกรอกเอง</option></select></div><div class="f"><label for="c_cut">ตัดรอบทุกวัน</label><select id="c_cut">${[1,2,3,4,5,6,0].map(d=>`<option value="${d}"${(+p.sv.cut===d)?' selected':''}>${TH_DF[d]}</option>`).join('')}</select></div></div>
+   <div class="sec">ผู้ใช้ภายนอกที่เห็นโครงการนี้</div>${G.length?`<div class="chk-list">${G.map(x=>`<label class="chk${g.has(x.u)?' on':''}"><input type="checkbox" data-g="${esc(x.u)}" ${g.has(x.u)?'checked':''} onchange="this.parentNode.classList.toggle('on',this.checked)"> ${esc(x.name)} <span class="muted">${ROLE_TH[x.role]}</span></label>`).join('')}</div>`:`<div class="muted">ยังไม่มีบัญชีผู้รับจ้างหรือเจ้าของงาน ให้เขาสมัครใช้งาน แล้วผู้ดูแลระบบอนุมัติโดยเลือกสิทธิ์ "ผู้รับจ้าง" หรือ "เจ้าของงาน"</div>`}
+   <div class="sec">สัญญา</div><div class="fr">${F('no','เลขที่สัญญา',c.no)}${F('owner','เจ้าของงาน',c.owner)}${F('contractor','ผู้รับจ้าง',c.contractor)}</div><div class="fr">${F('value','มูลค่า (บาท)',c.value,'type="number" min="0" step="any"')}${F('start','วันเริ่มสัญญา',c.start,'type="date"')}${F('end','วันสิ้นสุดเดิม',c.end,'type="date"')}${F('ld','ค่าปรับ (% ต่อวัน)',c.ld,'type="number" min="0" step="any" placeholder="เช่น 0.10"')}</div>
+   <div class="sec">ขยายเวลา</div><div id="c_ext">${(c.ext||[]).map(er).join('')}</div><button class="btn s" onclick="$('c_ext').insertAdjacentHTML('beforeend',__er({no:$('c_ext').children.length+1}))">${ic('plus')}เพิ่มครั้ง</button></div>
+   <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" id="c_ok">บันทึก</button></div>`);
+  $('c_ok').onclick=()=>{const v=k=>$('c_'+k).value.trim(),n=k=>v(k)===''?'':+v(k);if(v('start')&&v('end')&&v('end')<v('start')){toast('วันสิ้นสุดอยู่ก่อนวันเริ่ม');return;}
+    p.contract={no:v('no'),owner:v('owner'),contractor:v('contractor'),value:n('value'),start:v('start'),end:v('end'),ld:n('ld'),ext:[...$('c_ext').children].map(r=>{const q=k=>r.querySelector(`[data-e=${k}]`).value.trim();return {no:q('no'),days:+q('days')||0,reason:q('reason')};}).filter(e=>e.days)};
+    const sel=new Set([...document.querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g));p.guests=[...(p.guests||[]).filter(x=>!G.some(y=>y.u===x.u)),...G.filter(x=>sel.has(x.u)).map(x=>({u:x.u,name:x.name,role:x.role}))];p.sv=Object.assign({},p.sv,{mode:v('mode'),cut:+v('cut')});persistProject(p);closeModal();renderAll();toast('บันทึกแล้ว');};}
+
+/* ── S-Curve 3 เส้น (ใช้ทั้งหน้าจอและรายงาน) ── */
+function siteCurve(x,X0,Y0,W,H,p,o){const k=o.k||1,B=p.sv.base,b=B[B.length-1],ci=conEnd(p.contract),till=o.till||siteToday(),own=isExt()&&!isCon(),FN='"IBM Plex Sans Thai",Tahoma,sans-serif',S=sched(p);
+  const st=[p.startDate,...Object.values(b.plan).map(a=>a[0])].sort()[0],en=[baseFin(b),ci||'',till,...(o.till?[]:[S.forecastFinish])].sort().pop(),sp=Math.max(1,diffDays(st,en)),L=X0+38*k,R=X0+W-10*k,T=Y0+26*k,Bt=Y0+H-24*k;
+  const X=d=>L+Math.max(0,diffDays(st,d))/sp*(R-L),Y=v=>Bt-Math.min(100,v)/100*(Bt-T);x.lineJoin='round';x.font=`400 ${11*k}px ${FN}`;x.textBaseline='middle';
+  for(let i=0;i<=4;i++){x.strokeStyle='#e3e8ec';x.lineWidth=k;x.beginPath();x.moveTo(L,Y(i*25));x.lineTo(R,Y(i*25));x.stroke();x.fillStyle='#5b6974';x.textAlign='right';x.fillText(i*25+'%',L-6*k,Y(i*25));}
+  const nl=Math.max(2,Math.min(8,Math.floor((R-L)/(100*k))));x.textAlign='center';for(let i=0;i<=nl;i++){const d=addDays(st,Math.round(sp*i/nl));x.textAlign=i===nl?'right':i?'center':'left';x.fillText(fmtD(d),X(d),Bt+13*k);}
+  const line=(P,c,w,da)=>{if(!P.length)return;x.strokeStyle=c;x.lineWidth=w*k;x.setLineDash(da||[]);x.beginPath();P.forEach(([d,v],i)=>i?x.lineTo(X(d),Y(v)):x.moveTo(X(d),Y(v)));x.stroke();x.setLineDash([]);};
+  const pts=q=>{const a=[],n=Math.min(sp,120);for(let i=0;i<=n;i++){const d=addDays(st,Math.round(sp*i/n));a.push([d,basePct(p,q,d)]);}return a;};
+  if(B.length>1)line(pts(B[0]),'#a3afb9',1.3,[4*k,3*k]);line(pts(b),'#1c5bb0',2);
+  const act=actualSeries(p,S,till<st?st:till);line(act,'#1a7a4c',2.4);const cl=closedR(p).filter(r=>r.claim!=null&&r.id<=till);
+  if(!own&&p.sv.mode!=='self'){line(cl.map(r=>[r.id,r.claim]),'#c77700',1.6,[2*k,3*k]);cl.forEach(r=>{x.fillStyle='#c77700';x.beginPath();x.arc(X(r.id),Y(r.claim),2.6*k,0,7);x.fill();});}
+  const v=(d,c,t)=>{if(!d||d<st||d>en)return;x.strokeStyle=c;x.lineWidth=k;x.setLineDash([3*k,3*k]);x.beginPath();x.moveTo(X(d),T);x.lineTo(X(d),Bt);x.stroke();x.setLineDash([]);x.fillStyle=c;const rt=X(d)>(L+R)/2;x.textAlign=rt?'right':'left';x.fillText(t,X(d)+(rt?-5:5)*k,T+(Bt-T)*.62);};v(ci,'#c02f3e','สิ้นสุดสัญญา');
+  let lx=L;[['#1c5bb0','แผน Rev.'+b.rev],...(B.length>1?[['#a3afb9','แผน Rev.0']]:[]),...(own||p.sv.mode==='self'?[]:[['#c77700','ผู้รับจ้างเสนอ']]),['#1a7a4c','รับรองแล้ว']].forEach(([c,t])=>{x.fillStyle=c;x.fillRect(lx,Y0+8*k,14*k,3*k);x.fillStyle='#17242f';x.textAlign='left';x.fillText(t,lx+18*k,Y0+10*k);lx+=x.measureText(t).width+34*k;});x.textAlign='left';x.textBaseline='alphabetic';}
+
+/* ── รายงานประจำสัปดาห์ (PDF A4 แนวตั้ง) ── */
+async function siteReportPages(p,rid,dpi){try{await Promise.all(['400','600'].map(w=>document.fonts.load(w+' 20px "IBM Plex Sans Thai"','กขค')));}catch(e){}
+  const L=closedR(p),ix=L.findIndex(r=>r.id===rid),r=L[ix],pr=L[ix-1],own=isExt()&&!isCon(),self=p.sv.mode==='self',hideC=own||self,c=p.contract||{},b=p.sv.base.filter(q=>q.at<=r.closedAt).pop()||lastBase(p),K=4,W=210*K,H=297*K,M=14*K,CW=W-2*M,BOT=H-16*K,RS=dpi/25.4/K,FN='"IBM Plex Sans Thai",Tahoma,sans-serif',px=s=>s*.3528*K;
+  const pages=[];let x,y;const T=(s,X,Y,o={})=>{x.font=`${o.b?600:400} ${px(o.s||9.5)}px ${FN}`;x.fillStyle=o.c||'#17242f';x.textAlign=o.a||'left';x.textBaseline='middle';s=String(s??'');if(o.w&&x.measureText(s).width>o.w){while(s.length>1&&x.measureText(s+'…').width>o.w)s=s.slice(0,-1);s+='…';}x.fillText(s,X,Y);};
+  const np=()=>{const cv=document.createElement('canvas');cv.width=Math.round(W*RS);cv.height=Math.round(H*RS);x=cv.getContext('2d');x.scale(RS,RS);x.fillStyle='#fff';x.fillRect(0,0,W,H);pages.push(cv);T('Performax Building Service Co., Ltd.',M,11*K,{s:9,b:1,c:'#14293d'});T('รายงานความก้าวหน้าประจำสัปดาห์',W-M,11*K,{s:9,a:'right',c:'#4a5966'});x.fillStyle='#14293d';x.fillRect(M,14.5*K,CW,.5*K);y=20*K;};
+  const need=h=>{if(y+h>BOT)np();},sec=t=>{need(20*K);T(t,M,y+3*K,{s:11.5,b:1,c:'#14293d'});y+=8*K;},para=(s,o={})=>wrapLines(x,s,o.w||CW,px(o.s||9.5),FN).forEach(l=>{need(6*K);T(l,(o.x||M),y+2.5*K,o);y+=5.4*K;});
+  np();const plan=basePct(p,b,r.id),planP=pr?basePct(p,b,pr.id):null,prv=pr?pr.ver:null;wrapLines(x,p.name,CW,px(15),FN).slice(0,2).forEach(l=>{T(l,M,y+3*K,{s:15,b:1});y+=7.5*K;});
+  T(`รายงานครั้งที่ ${ix+1}   ช่วงวันที่ ${fmtD(pr?addDays(pr.id,1):addDays(r.id,-6))} – ${fmtD(r.id)}`,M,y+2*K,{s:10,c:'#4a5966'});y+=8*K;
+  const ce=conEnd(c),info=[['เลขที่สัญญา',c.no],['เจ้าของงาน',c.owner],['ผู้รับจ้าง',c.contractor],['มูลค่าสัญญา',c.value?baht(c.value)+' บาท':''],['ระยะเวลา',c.start&&ce?fmtD(c.start)+' – '+fmtD(ce)+((c.ext||[]).length?` (ขยายเวลา ${c.ext.length} ครั้ง)`:''):''],['กำหนดเวลา',ce?(r.id>ce?`เกินกำหนด ${diffDays(ce,r.id)} วัน`:`เหลือ ${diffDays(r.id,ce)} วัน`):'']].filter(a=>a[1]);
+  info.forEach((a,i)=>{const X=M+(i%2)*CW/2;T(a[0],X,y+2.5*K,{s:9,c:'#4a5966'});T(a[1],X+24*K,y+2.5*K,{s:9,b:1,w:CW/2-26*K});if(i%2||i===info.length-1)y+=6*K;});y+=3*K;
+  const mt=[['แผนสะสม',pct1(plan)+'%',planP!=null?'สัปดาห์นี้ '+pct1(plan-planP)+'%':'แผน Rev.'+b.rev],...(hideC?[]:[['ผู้รับจ้างเสนอ',pct1(r.claim)+'%','']]),['รับรองสะสม',pct1(r.ver)+'%',prv!=null?'สัปดาห์นี้ '+pct1(r.ver-prv)+'%':''],['เทียบแผน',Math.abs(r.ver-plan)<.05?'ตามแผน':(r.ver<plan?'ช้า ':'เร็ว ')+pct1(Math.abs(r.ver-plan))+'%','']],mw=CW/mt.length;
+  x.strokeStyle='#bcc6cf';x.lineWidth=.25*K;mt.forEach((m,i)=>{x.strokeRect(M+i*mw,y,mw,19*K);T(m[0],M+i*mw+3*K,y+4*K,{s:9,c:'#4a5966'});T(m[1],M+i*mw+3*K,y+10*K,{s:15,b:1,c:i===mt.length-1?(r.ver<plan-.05?'#c02f3e':'#1a7a4c'):'#17242f'});T(m[2],M+i*mw+3*K,y+15.7*K,{s:8,c:'#4a5966'});});y+=25*K;
+  sec('S-Curve');siteCurve(x,M,y,CW,44*K,p,{k:K*.3,till:r.id});y+=48*K;
+  if(r.remark){sec('สรุปประจำสัปดาห์');para(r.remark);y+=4*K;}
+  const nm={},TR=tree(p);TR.rows.forEach(q=>nm[q.t.id]=q);const it=TR.rows.filter(q=>r.items[q.t.id]).map(q=>[q,r.items[q.t.id]]);
+  const cols=hideC?[['รายการ',CW-60*K],['ครั้งก่อน',30*K],['รับรอง',30*K]]:[['รายการ',CW-88*K],['ครั้งก่อน',20*K],['เสนอ',20*K],['รับรอง',20*K],['ผล',28*K]];
+  const hd=()=>{x.fillStyle='#e8edf1';x.fillRect(M,y,CW,7*K);let X=M;cols.forEach(([t,w],i)=>{T(t,i&&t!=='ผล'?X+w-2*K:X+2*K,y+3.5*K,{s:9,b:1,a:i&&t!=='ผล'?'right':'left'});X+=w;});y+=7*K;};
+  sec(`รายการที่มีความก้าวหน้า (${it.length})`);if(!it.length)para('ไม่มีรายการที่เปลี่ยนในรอบนี้',{c:'#4a5966'});else{hd();it.forEach(([q,i])=>{const sub=!own&&i.rn?wrapLines(x,'เหตุผล: '+i.rn,cols[0][1]-6*K,px(8),FN):[],nl=wrapLines(x,q.num+' '+q.t.name,cols[0][1]-4*K,px(9.5),FN),h=(nl.length*4.8+sub.length*4.2+2.6)*K;if(y+h>BOT){np();hd();}
+    nl.forEach((l,j)=>T(l,M+2*K,y+(3.6+j*4.8)*K));sub.forEach((l,j)=>T(l,M+4*K,y+(3.4+nl.length*4.8+j*4.2)*K,{s:8,c:'#8a5200'}));let X=M+cols[0][1];const V=[pct1(i.p??0)+'%',...(hideC?[]:[i.c!=null?pct1(i.c)+'%':'—']),i.v!=null?pct1(i.v)+'%':'—'];V.forEach((v,j)=>{const w=cols[j+1][1];T(v,X+w-2*K,y+3.6*K,{a:'right',b:j===V.length-1});X+=w;});if(!hideC)T((SST[i.s]||[''])[0],X+2*K,y+3.6*K,{s:9});
+    y+=h;x.fillStyle='#dde3e8';x.fillRect(M,y,CW,.2*K);});}y+=5*K;
+  const n1=addDays(r.id,1),n7=addDays(r.id,7),nx=TR.rows.filter(({t})=>{const a=b.plan[t.id];return !isSum(t)&&a&&a[0]<=n7&&((r.items[t.id]&&r.items[t.id].v!=null?r.items[t.id].v:Object.keys(t.dp||{}).length?Math.min(100,dpSum(t,r.id)):+t.pct||0)<99.95);});
+  sec(`งานตามแผนสัปดาห์ถัดไป และงานที่ค้าง (${nx.length})`);nx.slice(0,40).forEach(({t,num})=>{need(6*K);const a=b.plan[t.id];T(num+' '+t.name,M+2*K,y+2.5*K,{w:CW-70*K});T(fmtD(a[0])+' – '+fmtD(a[1]),W-M-24*K,y+2.5*K,{s:9,a:'right',c:'#4a5966'});if(a[1]<n1)T('เลยกำหนด',W-M,y+2.5*K,{s:9,a:'right',c:'#c02f3e'});y+=5.6*K;});if(nx.length>40)para(`และอีก ${nx.length-40} รายการ`,{c:'#4a5966'});if(!nx.length)para('ไม่มี',{c:'#4a5966'});
+  need(38*K);y+=1*K;[['ผู้รับจ้าง',c.contractor||''],['ผู้ควบคุมงาน','Performax Building Service Co., Ltd.']].forEach(([t,n],i)=>{const X=M+i*CW/2,m=X+CW/4;x.strokeStyle='#4a5966';x.lineWidth=.2*K;x.beginPath();x.moveTo(X+14*K,y+14*K);x.lineTo(X+CW/2-14*K,y+14*K);x.stroke();T('('+' '.repeat(44)+')',m,y+19*K,{a:'center'});T(t,m,y+25*K,{a:'center',b:1});T(n,m,y+30.5*K,{a:'center',s:8.5,c:'#4a5966',w:CW/2-8*K});T('วันที่ ......../......../........',m,y+36*K,{a:'center',s:8.5,c:'#4a5966'});});
+  pages.forEach((cv,i)=>{x=cv.getContext('2d');T(`${p.code?p.code+' ':''}รอบ ${fmtD(r.id)}`,M,H-9*K,{s:8,c:'#647380'});T(`หน้า ${i+1} / ${pages.length}`,W-M,H-9*K,{s:8,a:'right',c:'#647380'});});return pages;}
+async function siteReport(rid){const p=proj();toast('กำลังสร้างรายงาน…');try{const pg=await siteReportPages(p,rid,200);const pdf=makePDF(pg,{paper:'A4',orient:'portrait',title:'รายงานความก้าวหน้าประจำสัปดาห์'},p);exportFile((p.code||p.name).replace(/[\\/:*?"<>|]/g,' ').trim()+'_รายงานสัปดาห์_'+rid+'.pdf',pdf);}catch(e){console.error(e);toast('สร้างรายงานไม่สำเร็จ: '+e.message);}}
 
 initStore();
 </script>
@@ -3233,7 +3449,8 @@ function hash_(salt, pass) {
   return d.map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
 }
 // สิทธิ์: admin = ผู้ดูแลระบบ · manager = ทุกโครงการ · member = เฉพาะโครงการที่อยู่ในทีม · viewer = ดูอย่างเดียว (เฉพาะโครงการที่อยู่ในทีม)
-const ROLES = ['admin', 'manager', 'member', 'viewer'];
+// บุคคลภายนอก (งานควบคุมงาน): contractor = ผู้รับจ้าง · owner = เจ้าของงาน — เห็นเฉพาะโครงการควบคุมงานที่ถูกเพิ่มชื่อ และไม่เห็นบุคลากรของบริษัท
+const ROLES = ['admin', 'manager', 'member', 'viewer', 'contractor', 'owner'];
 const PW_MIN = 8;                          // ความยาวขั้นต่ำของรหัสผ่านที่ตั้งใหม่
 function role_(r) { r = String(r || ''); return r === 'editor' || !r ? 'member' : ROLES.indexOf(r) >= 0 ? r : 'viewer'; }   // 'editor' (รุ่นเดิม) → member
 function users_() {
@@ -3285,7 +3502,12 @@ const pid_ = key => String(key).replace(/^projects\//, '');
 const arr_ = a => Array.isArray(a) ? a : [];
 function assigned_(t, mid) { return !!mid && (arr_(t.assignees).indexOf(mid) >= 0 || Object.keys(t.daily || {}).some(d => arr_(t.daily[d]).indexOf(mid) >= 0)); }
 function inProject_(p, mid) { return !!mid && (arr_(p.team).some(x => x && x.id === mid) || arr_(p.tasks).some(t => assigned_(t, mid))); }
-function leads_(u, p) { return u.role === 'member' && !!u.memberId && arr_(p.team).some(x => x && x.id === u.memberId && x.lead === true); }
+const isSite_ = p => !!p && p.kind === 'site';
+const ext_ = u => u.role === 'contractor' || u.role === 'owner';
+const guest_ = (u, p) => ext_(u) && isSite_(p) && arr_(p.guests).some(g => g && g.u === u.username);
+const planOpen_ = p => !isSite_(p) || !p.sv || p.sv.state === 'draft';   // งานควบคุมงาน: แก้แผนได้เฉพาะตอนเป็นร่าง
+function leads_(u, p) { return planOpen_(p) && u.role === 'member' && !!u.memberId && arr_(p.team).some(x => x && x.id === u.memberId && x.lead === true); }
+function conPlan_(u, p) { return u.role === 'contractor' && guest_(u, p) && planOpen_(p); }
 function canPlan_(u, p) { return full_(u) || leads_(u, p); }
 function doc_(key) { return readAll_(0).find(d => d.key === key) || null; }
 function members_() { const d = doc_('team/main'); return d && d.data ? arr_(d.data.members) : []; }
@@ -3297,10 +3519,11 @@ function shadow_(p) {
 }
 function sync_(u, since, scope) {
   const time = Date.now(); const links = {};
+  if (ext_(u)) return syncExt_(u, since, scope);
   if (full_(u)) {
-    users_().forEach(x => { if (x.memberId) links[x.memberId] = x.username; });
+    const guests = []; users_().forEach(x => { if (x.memberId) links[x.memberId] = x.username; if (ext_(x) && x.active) guests.push({ u: x.username, name: x.displayName, role: x.role }); });
     const sc = u.role + '|' + u.memberId; const isFull = !since || (scope !== undefined && scope !== sc);
-    return { ok: true, time: time, full: isFull, scope: sc, docs: readAll_(isFull ? 0 : since), user: pub_(u), links: links };
+    return { ok: true, time: time, full: isFull, scope: sc, docs: readAll_(isFull ? 0 : since), user: pub_(u), links: links, guests: guests };
   }
   const all = readAll_(0); const team = all.find(d => d.key === 'team/main'); const members = team && team.data ? arr_(team.data.members) : [];
   const mid = members.some(m => m.id === u.memberId) ? u.memberId : '';
@@ -3319,7 +3542,7 @@ function sync_(u, since, scope) {
     docs.push({ key: 'team/main', updatedAt: team.updatedAt, updatedBy: '', deleted: false, data: { members: list } });
   }
   const out = { ok: true, time: time, full: isFull, scope: sc, docs: docs, user: Object.assign(pub_(u), { memberId: mid }) };
-  if (isFull || hid.some(d => d.updatedAt > since)) out.shadow = led.length ? hid.filter(d => d.data.status !== 'closed').map(d => shadow_(d.data)) : [];
+  if (isFull || hid.some(d => d.updatedAt > since)) out.shadow = led.length ? hid.filter(d => d.data.status !== 'closed' && !isSite_(d.data)).map(d => shadow_(d.data)) : [];
   return out;
 }
 
@@ -3329,41 +3552,170 @@ const isDate_ = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 function dpKeys_(t) { return Object.keys(t && t.dp || {}).filter(isDate_).sort(); }
 function pctOf_(t) { const k = dpKeys_(t); return k.length ? Math.min(100, Math.round(k.reduce((s, d) => s + (+t.dp[d] || 0), 0) * 10) / 10) : (+(t && t.pct) || 0); }
 function plog_(t, u, from, to, date, note) { t.plog = arr_(t.plog).concat([{ at: Date.now(), by: u.displayName || u.username, d: date || '', from: from, to: to, note: note || '' }]).slice(-LOG_MAX); }
+function dpInit_(t, est, d) { // งานเดิมที่มีแค่ % สะสม → ใช้ค่ากระจายรายวันที่โปรแกรมคำนวณมา (ตรวจผลรวมก่อนใช้)
+  if (dpKeys_(t).length) return; const from = pctOf_(t); t.dp = {}; if (!(from > 0)) return;
+  Object.keys(est || {}).filter(isDate_).forEach(k => { const n = +est[k]; if (isFinite(n) && n >= 0) t.dp[k] = n; });
+  if (Math.abs(dpKeys_(t).reduce((s, k) => s + t.dp[k], 0) - from) > 0.5) { t.dp = {}; t.dp[isDate_(t.actualStart) && t.actualStart <= d ? t.actualStart : d] = from; }
+}
+function dpSync_(t) {
+  let c = 0, hit = ''; const ks = dpKeys_(t); ks.forEach(k => { c += +t.dp[k] || 0; if (!hit && c >= 99.995) hit = k; });
+  t.pct = Math.min(100, Math.round(c * 10) / 10); const first = ks.find(k => +t.dp[k] > 0);
+  if (first && (!t.actualStart || first < t.actualStart)) t.actualStart = first; t.actualFinish = hit || '';
+}
 function progress_(u, q) {
-  if (u.role === 'viewer') return { ok: false, error: 'read_only' };
+  if (u.role === 'viewer' || ext_(u)) return { ok: false, error: 'read_only' };
   const key = String(q.key); const ex = /^projects\//.test(key) ? doc_(key) : null; if (!ex || !ex.data) return { ok: false, error: 'forbidden' };
-  const p = ex.data; const t = arr_(p.tasks).find(x => +x.id === +q.taskId && x.type !== 'summary');
+  const p = ex.data; if (isSite_(p)) return { ok: false, error: 'โครงการนี้เป็นงานควบคุมงาน — บันทึก % ผ่านหน้าตรวจความก้าวหน้า' };
+  const t = arr_(p.tasks).find(x => +x.id === +q.taskId && x.type !== 'summary');
   if (!t || !(canPlan_(u, p) || (assigned_(t, u.memberId) && members_().some(m => m.id === u.memberId)))) return { ok: false, error: 'forbidden' };
   const d = String(q.date), v0 = Number(q.value); const max = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
   if (!isDate_(d) || d > max || !isFinite(v0) || v0 < 0 || v0 > 100) return { ok: false, error: 'วันที่หรือ % ไม่ถูกต้อง' };
   const from = pctOf_(t);
-  if (!dpKeys_(t).length) { t.dp = {}; const est = q.est || {}; if (from > 0) Object.keys(est).filter(isDate_).forEach(k => { const n = +est[k]; if (isFinite(n) && n >= 0) t.dp[k] = n; });
-    if (from > 0 && Math.abs(dpKeys_(t).reduce((s, k) => s + t.dp[k], 0) - from) > 0.5) { t.dp = {}; t.dp[isDate_(t.actualStart) && t.actualStart <= d ? t.actualStart : d] = from; } }
+  dpInit_(t, q.est, d);
   const other = dpKeys_(t).reduce((s, k) => k === d ? s : s + (+t.dp[k] || 0), 0);
   t.dp[d] = Math.round(Math.max(0, Math.min(v0, 100 - other)) * 100) / 100;
-  let c = 0, hit = ''; const ks = dpKeys_(t); ks.forEach(k => { c += +t.dp[k] || 0; if (!hit && c >= 99.995) hit = k; });
-  t.pct = Math.min(100, Math.round(c * 10) / 10); const first = ks.find(k => +t.dp[k] > 0);
-  if (first && (!t.actualStart || first < t.actualStart)) t.actualStart = first; t.actualFinish = hit || '';
+  dpSync_(t);
   plog_(t, u, from, t.pct, d, String(q.note || '').trim().slice(0, 500)); p.updatedAt = Date.now();
   const ts = write_(key, p, u.username, false); log_(u.username, 'progress', key + '#' + t.id + ' ' + from + '→' + t.pct);
   return { ok: true, doc: { key: key, updatedAt: ts, updatedBy: u.username, deleted: false, data: p } };
 }
 function set_(u, q) {
   const key = String(q.key), del = q.action === 'delete', isP = key.indexOf('projects/') === 0; const ex = doc_(key); const old = ex && !ex.deleted ? ex.data : null;
-  if (!full_(u) && !(isP && !del && old && leads_(u, old))) return { ok: false, error: 'forbidden' };
+  const con = !!old && conPlan_(u, old) && isP && !del;
+  if (!full_(u) && !con && !(isP && !del && old && leads_(u, old))) return { ok: false, error: 'forbidden' };
   if (del) { const ts = write_(key, null, u.username, true); log_(u.username, 'delete', key); return { ok: true, updatedAt: ts }; }
   if (!q.data || typeof q.data !== 'object') return { ok: false, error: 'bad_data' };
   // กันบันทึกทับ: ถ้ามีคนอื่นบันทึกหลังจากที่เครื่องนี้โหลดไป ให้ส่งข้อมูลล่าสุดกลับไปรวมก่อน
   if (ex && q.base === undefined) return { ok: false, error: 'โปรแกรมเป็นรุ่นเก่า กรุณารีเฟรชหน้าเว็บ (Ctrl+F5)' };
-  if (ex && Number(q.base) !== ex.updatedAt) return { ok: true, conflict: true, doc: ex };
-  const data = q.data;
+  if (ex && Number(q.base) !== ex.updatedAt) return { ok: true, conflict: true, doc: view_(u, ex) };
+  const data = con ? conMerge_(old, q.data) : q.data;
   if (isP) {
+    siteKeep_(u, old, data);
     const was = {}; arr_(old && old.tasks).forEach(t => { was[t.id] = t; });
     arr_(data.tasks).forEach(t => { const o = was[t.id]; if (o && o.plog) t.plog = o.plog; else delete t.plog; const a = pctOf_(o), b = pctOf_(t); if (t.type !== 'summary' && a !== b) plog_(t, u, a, b); });
-    if (!full_(u)) { const L = {}; arr_(old.team).forEach(x => { if (x.lead === true) L[x.id] = 1; }); // หัวหน้าโครงการแต่งตั้งหัวหน้าเพิ่มเองไม่ได้
+    if (!full_(u) && !con) { const L = {}; arr_(old.team).forEach(x => { if (x.lead === true) L[x.id] = 1; }); // หัวหน้าโครงการแต่งตั้งหัวหน้าเพิ่มเองไม่ได้
       data.team = arr_(data.team).map(x => { const o = Object.assign({}, x); if (L[x.id]) o.lead = true; else delete o.lead; return o; }); }
   }
   const ts = write_(key, data, u.username, false); log_(u.username, 'set', key); return { ok: true, updatedAt: ts };
+}
+
+/* ═══════ งานควบคุมงานก่อสร้าง (kind = 'site') ═══════
+ * sv.state: draft = ร่างแผน · sent = รออนุมัติ · ok = อนุมัติแล้ว (ล็อก)
+ * sv.base[]: แผนที่อนุมัติแต่ละ Rev. {rev, at, by, reason, plan: {taskId: [วันเริ่ม, วันเสร็จ, น้ำหนัก]}}
+ * sv.rounds[]: รอบรายสัปดาห์ {id: วันตัดรอบ, items: {taskId: {c: % เสนอ, q: ปริมาณ, n: หมายเหตุ, s: d|s|ok|adj|ret, v: % รับรอง, rn: เหตุผล, p: ครั้งก่อน}}}
+ * % ในแผนงาน (dp/pct) = ค่าที่รับรองแล้วเท่านั้น และเปลี่ยนได้เฉพาะตอนปิดรอบโดยผู้ดูแลระบบ/ผู้จัดการ */
+const today_ = () => Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+const addDay_ = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+function nextCut_(sv) {
+  const last = arr_(sv.rounds).filter(x => x.closedAt).map(x => x.id).sort().pop() || ''; let d = today_(); if (last >= d) d = addDay_(last, 1);
+  const cut = isFinite(+sv.cut) ? +sv.cut : 6; for (let i = 0; i < 7; i++) { if (new Date(d + 'T00:00:00Z').getUTCDay() === cut) break; d = addDay_(d, 1); } return d;
+}
+const w_ = t => t.weight !== '' && t.weight != null && isFinite(+t.weight) ? +t.weight : Math.max(1, +t.dur || 0);
+const leaf_ = p => arr_(p.tasks).filter(t => t.type !== 'summary');
+function total_(p, fn) { let w = 0, a = 0; leaf_(p).forEach(t => { const k = w_(t); w += k; a += k * fn(t) / 100; }); return w ? Math.round(a / w * 10000) / 100 : 0; }
+const PLAN_F = ['id', 'type', 'parent', 'name', 'abbr', 'wbs', 'dur', 'plannedStart', 'weight', 'note', 'preds', 'qty', 'unit'];
+function conMerge_(old, inp) { // ผู้รับจ้างแก้ได้เฉพาะข้อมูลแผน ส่วนอื่นใช้ค่าในฐานข้อมูล
+  const d = JSON.parse(JSON.stringify(old)); const was = {}; arr_(old.tasks).forEach(t => { was[t.id] = t; });
+  d.tasks = arr_(inp.tasks).map(t => { const o = Object.assign({ actualStart: '', actualFinish: '', pct: 0, assignees: [], daily: {}, slots: ['AM', 'PM'], pslots: {} }, was[t.id] ? JSON.parse(JSON.stringify(was[t.id])) : {}); PLAN_F.forEach(k => { if (t[k] !== undefined) o[k] = t[k]; }); return o; });
+  ['startDate', 'workdays', 'holidays', 'nextTask'].forEach(k => { if (inp[k] !== undefined) d[k] = inp[k]; }); d.updatedAt = Date.now(); return d;
+}
+function siteKeep_(u, old, data) { // สิ่งที่เปลี่ยนผ่านการบันทึกแผนปกติไม่ได้
+  if (!isSite_(old)) { if (isSite_(data)) data.sv = Object.assign({ mode: 'portal', cut: 6 }, data.sv || {}, { state: 'draft', base: [], rounds: [] }); return; }
+  if (data.kind !== 'site' && !(full_(u) && data.kind === 'team' && !arr_(old.sv && old.sv.base).length)) data.kind = 'site';
+  if (data.kind !== 'site') return;
+  const n = data.sv || {}; data.sv = JSON.parse(JSON.stringify(old.sv || { state: 'draft', base: [], rounds: [] }));
+  if (full_(u)) { if (n.mode === 'portal' || n.mode === 'self') data.sv.mode = n.mode; if (n.cut !== undefined && +n.cut >= 0 && +n.cut <= 6) data.sv.cut = +n.cut; }
+  ['contract', 'guests', 'draftOf'].forEach(k => { if (k === 'draftOf' || !full_(u) || data[k] === undefined) { if (old[k] === undefined) delete data[k]; else data[k] = old[k]; } });
+  if (data.sv.state === 'ok' || !full_(u)) { const was = {}; arr_(old.tasks).forEach(t => { was[t.id] = t; });
+    arr_(data.tasks).forEach(t => { const o = was[t.id] || {}; ['pct', 'actualStart', 'actualFinish'].forEach(k => { t[k] = o[k] === undefined ? (k === 'pct' ? 0 : '') : o[k]; }); if (o.dp) t.dp = o.dp; else delete t.dp; }); }
+}
+function view_(u, d) { // ข้อมูลที่บุคคลภายนอกเห็น
+  if (!d || !d.data || !ext_(u)) return d; const p = JSON.parse(JSON.stringify(d.data)); const own = u.role === 'owner';
+  p.team = []; p.owner = ''; p.guests = arr_(p.guests).filter(g => g.u === u.username);
+  arr_(p.tasks).forEach(t => { t.assignees = []; t.daily = {}; t.pslots = {}; delete t.plog; });
+  const sv = p.sv || {}; arr_(sv.base).forEach(b => { delete b.by; });
+  sv.rounds = arr_(sv.rounds).filter(x => !own || x.closedAt).map(x => { delete x.prev; delete x.closedBy;
+    if (own) { delete x.claim; delete x.sentBy; delete x.sentAt; delete x.log; Object.keys(x.items || {}).forEach(k => { const i = x.items[k]; if (i.s === 'ret' || i.v === undefined) delete x.items[k]; else x.items[k] = { v: i.v, p: i.p, s: 'ok' }; }); }
+    else Object.keys(x.items || {}).forEach(k => { const i = x.items[k]; if (i.s === 'ok' || i.s === 'adj') { if (!x.closedAt && i.c === undefined) delete x.items[k]; } });
+    return x; });
+  if (own) { delete sv.note; delete sv.sentBy; } p.sv = sv;
+  return { key: d.key, updatedAt: d.updatedAt, updatedBy: '', deleted: false, data: p };
+}
+function syncExt_(u, since, scope) {
+  const time = Date.now(); const vis = readAll_(0).filter(d => d.key.indexOf('projects/') === 0 && !d.deleted && d.data && guest_(u, d.data) && !(u.role === 'owner' && d.data.draftOf));
+  const sc = hash_('scope', u.role + '|' + vis.map(d => d.key).join(',')); const isFull = !since || scope !== sc;
+  return { ok: true, time: time, full: isFull, scope: sc, docs: vis.filter(d => isFull || d.updatedAt > since).map(d => view_(u, d)).concat(isFull ? [{ key: 'team/main', updatedAt: 1, updatedBy: '', deleted: false, data: { members: [] } }] : []), user: Object.assign(pub_(u), { memberId: '' }), shadow: [] };
+}
+function site_(u, q) {
+  const bad = m => ({ ok: false, error: m }); const key = String(q.key), op = String(q.op); const ex = doc_(key); const p = ex && !ex.deleted && ex.data;
+  if (!isSite_(p) || !(full_(u) || guest_(u, p))) return bad('forbidden');
+  const sv = p.sv = p.sv || { state: 'draft' }; sv.base = arr_(sv.base); sv.rounds = arr_(sv.rounds);
+  const full = full_(u), con = u.role === 'contractor', who = u.displayName || u.username, now = Date.now(), byId = {}; leaf_(p).forEach(t => { byId[t.id] = t; });
+  const txt = (x, n) => String(x || '').trim().slice(0, n || 500);
+  const done = extra => { p.updatedAt = now; const ts = write_(key, p, u.username, false); log_(u.username, 'site_' + op, key + (extra ? ' ' + extra : '')); return { ok: true, doc: view_(u, { key: key, updatedAt: ts, updatedBy: u.username, deleted: false, data: p }) }; };
+  // ── แผน ──
+  if (op === 'planSend') { if (!con && !full) return bad('forbidden'); if (sv.state !== 'draft') return bad('แผนนี้ส่งไปแล้ว'); if (!leaf_(p).length) return bad('ยังไม่มีงานในแผน');
+    sv.state = 'sent'; sv.sentAt = now; sv.sentBy = who; sv.note = txt(q.note); delete sv.ret; return done(); }
+  if (op === 'planReturn') { if (!full) return bad('forbidden'); if (sv.state !== 'sent') return bad('ไม่มีแผนรออนุมัติ'); if (!txt(q.reason)) return bad('กรุณาระบุเหตุผล'); sv.state = 'draft'; sv.ret = { at: now, by: who, reason: txt(q.reason) }; return done(); }
+  if (op === 'planApprove') {
+    if (!full) return bad('forbidden'); if (Number(q.base) !== ex.updatedAt) return bad('แผนมีการแก้ไขระหว่างนี้ — ตรวจแผนล่าสุดแล้วอนุมัติอีกครั้ง');
+    const snap = {}; for (const id in byId) { const a = (q.plan || {})[id]; if (!Array.isArray(a) || !isDate_(a[0]) || !isDate_(a[1]) || a[1] < a[0]) return bad('คำนวณวันของงาน "' + byId[id].name + '" ไม่ได้ — ตรวจงานก่อนหน้าที่วนซ้ำ'); snap[id] = [a[0], a[1], w_(byId[id])]; }
+    if (!Object.keys(snap).length) return bad('ยังไม่มีงานในแผน');
+    if (!p.draftOf) { const rev = sv.base.length; if (rev && !txt(q.reason)) return bad('กรุณาระบุเหตุผลที่ปรับแผน'); sv.base.push({ rev: rev, at: now, by: who, reason: txt(q.reason) || (rev ? '' : 'แผนเริ่มต้น'), plan: snap }); sv.state = 'ok'; delete sv.ret; delete sv.note; return done('Rev.' + rev); }
+    const pk = 'projects/' + p.draftOf, pex = doc_(pk), par = pex && !pex.deleted && pex.data; if (!isSite_(par)) return bad('ไม่พบโครงการหลัก');
+    const has = {}; arr_(p.tasks).forEach(t => { has[t.id] = t; }); const lost = leaf_(par).filter(t => pctOf_(t) > 0 && (!has[t.id] || has[t.id].type === 'summary')); if (lost.length) return bad('แผนใหม่ไม่มีงานที่รับรองความก้าวหน้าไปแล้ว: ' + lost.slice(0, 3).map(t => t.name).join(', '));
+    const was = {}; arr_(par.tasks).forEach(t => { was[t.id] = t; });
+    par.tasks = arr_(p.tasks).map(t => { const o = was[t.id], n = Object.assign({}, t); ['pct', 'actualStart', 'actualFinish', 'dp', 'plog', 'assignees', 'daily', 'pslots', 'slots'].forEach(k => { if (o && o[k] !== undefined) n[k] = o[k]; else if (k === 'dp' || k === 'plog') delete n[k]; else if (k === 'pct') n[k] = 0; else if (k === 'actualStart' || k === 'actualFinish') n[k] = ''; }); return n; });
+    ['startDate', 'workdays', 'holidays', 'nextTask'].forEach(k => { par[k] = p[k]; }); par.sv.base = arr_(par.sv.base); const rev = par.sv.base.length;
+    par.sv.base.push({ rev: rev, at: now, by: who, reason: txt(q.reason) || sv.reason || '', plan: snap }); par.updatedAt = now;
+    const ts = write_(pk, par, u.username, false); write_(key, null, u.username, true); log_(u.username, 'site_planApprove', pk + ' Rev.' + rev);
+    return { ok: true, doc: { key: pk, updatedAt: ts, updatedBy: u.username, deleted: false, data: par }, gone: key };
+  }
+  if (op === 'revise') {
+    if (!con && !full) return bad('forbidden'); if (p.draftOf || sv.state !== 'ok') return bad('ปรับแผนได้หลังจากแผนเดิมอนุมัติแล้ว'); if (!txt(q.reason)) return bad('กรุณาระบุเหตุผลที่ขอปรับแผน');
+    const id = String(p.id) + '-r' + sv.base.length, dk = 'projects/' + id, dx = doc_(dk); if (dx && !dx.deleted) return bad('มีแผนที่กำลังปรับอยู่แล้ว');
+    const d = JSON.parse(JSON.stringify(p)); d.id = id; d.draftOf = p.id; d.createdAt = now; d.updatedAt = now; d.sv = { state: 'draft', mode: sv.mode, cut: sv.cut, reason: txt(q.reason), rev: sv.base.length, base: [], rounds: [] };
+    const ts = write_(dk, d, u.username, false); log_(u.username, 'site_revise', dk); return { ok: true, doc: view_(u, { key: dk, updatedAt: ts, updatedBy: u.username, deleted: false, data: d }) };
+  }
+  if (op === 'discard') { if (!p.draftOf || !(full || (con && sv.state === 'draft'))) return bad('forbidden'); write_(key, null, u.username, true); log_(u.username, 'site_discard', key); return { ok: true, gone: key }; }
+  // ── รอบรายสัปดาห์ ──
+  if (p.draftOf || sv.state !== 'ok') return bad('ต้องอนุมัติแผนก่อนจึงบันทึกความก้าวหน้าได้');
+  let rd = sv.rounds.find(x => !x.closedAt); const open = () => { if (!rd) { rd = { id: nextCut_(sv), items: {} }; sv.rounds.push(rd); } rd.items = rd.items || {}; return rd; };
+  if (q.round && rd && rd.id !== q.round) return bad('รอบนี้ปิดแล้ว — โหลดข้อมูลล่าสุด');
+  if (op === 'claim') {
+    if (!con) return bad('forbidden'); if (sv.mode === 'self') return bad('โครงการนี้ผู้ควบคุมงานเป็นผู้กรอก'); open();
+    for (const id in q.items || {}) { const t = byId[id], x = q.items[id]; if (!t) continue; const i = rd.items[id] || {}; if (i.s && i.s !== 'd' && i.s !== 'ret') return bad('"' + t.name + '" ส่งให้ตรวจแล้ว แก้ไม่ได้');
+      if (x === null) { if (i.s === 'd') delete rd.items[id]; continue; } let c = Number(x.c); const qn = x.q === '' || x.q == null ? null : Number(x.q);
+      if (qn !== null) { if (!isFinite(qn) || qn < 0 || !(+t.qty > 0) || qn > +t.qty) return bad('ปริมาณของ "' + t.name + '" ไม่ถูกต้อง'); c = Math.round(qn / +t.qty * 1000) / 10; }
+      if (!isFinite(c) || c < 0 || c > 100) return bad('% ของ "' + t.name + '" ต้องอยู่ระหว่าง 0–100'); const o = { c: c, n: txt(x.n), s: 'd' }; if (qn !== null) o.q = qn; if (i.rn) o.rn = i.rn; rd.items[id] = o; }
+    let n = 0; if (q.send) { Object.keys(rd.items).forEach(k => { if (rd.items[k].s === 'd') { rd.items[k].s = 's'; n++; } }); if (!n) return bad('ยังไม่มีรายการที่จะส่ง'); rd.sentAt = now; rd.sentBy = who; }
+    return done(rd.id + (q.send ? ' ส่ง ' + n : '')); }
+  if (!full) return bad('forbidden');   // ตรวจ/รับรอง/ปิดรอบ: เฉพาะผู้ดูแลระบบและผู้จัดการ
+  if (op === 'verify') {
+    open();
+    for (const id in q.items || {}) { const t = byId[id], x = q.items[id]; if (!t) continue; const i = rd.items[id] || {};
+      if (x === null) { if (i.c === undefined) delete rd.items[id]; else { delete i.v; i.s = 's'; delete i.rn; } continue; }
+      if (x.s === 'ret') { if (i.c === undefined) return bad('รายการนี้ผู้รับจ้างยังไม่ได้ส่ง'); if (!txt(x.rn)) return bad('กรุณาระบุเหตุผลที่ส่งกลับ'); i.s = 'ret'; i.rn = txt(x.rn); delete i.v; continue; }
+      const v = Number(x.v); if (!isFinite(v) || v < 0 || v > 100) return bad('% ของ "' + t.name + '" ต้องอยู่ระหว่าง 0–100'); const adj = i.c !== undefined && i.s !== 'd' && Math.abs(v - i.c) > 0.01;
+      if (i.s === 'd') { delete i.c; delete i.q; delete i.n; } if ((adj || v < pctOf_(t) - 0.01) && !txt(x.rn)) return bad('กรุณาระบุเหตุผลที่ปรับ % ของ "' + t.name + '"');
+      i.v = Math.round(v * 100) / 100; i.s = adj ? 'adj' : 'ok'; if (txt(x.rn)) i.rn = txt(x.rn); else delete i.rn; rd.items[id] = i; }
+    return done(rd.id); }
+  if (op === 'close') {
+    if (!rd) { open(); } const I = rd.items; if (Object.keys(I).some(k => I[k].s === 's')) return bad('ยังมีรายการรอตรวจ'); const at = rd.id < today_() ? rd.id : today_();
+    rd.claim = total_(p, t => { const i = I[t.id]; return i && i.c !== undefined && i.s !== 'd' ? i.c : i && i.v !== undefined ? i.v : pctOf_(t); }); rd.prev = {}; const carry = {};
+    Object.keys(I).forEach(k => { const t = byId[k], i = I[k]; if (!t) { delete I[k]; return; } i.p = pctOf_(t); if (i.s === 'd') { carry[k] = i; delete I[k]; return; } if (i.s === 'ret') { carry[k] = { c: i.c, n: i.n, s: 'ret', rn: i.rn }; if (i.q !== undefined) carry[k].q = i.q; return; }
+      rd.prev[k] = [t.dp || null, t.pct || 0, t.actualStart || '', t.actualFinish || '']; dpInit_(t, (q.est || {})[k], at); let sum = dpKeys_(t).reduce((s, d) => s + (+t.dp[d] || 0), 0); const from = pctOf_(t);
+      if (i.v >= sum) t.dp[at] = Math.round(((+t.dp[at] || 0) + i.v - sum) * 100) / 100; else { let cut = sum - i.v; dpKeys_(t).reverse().forEach(d => { const x = Math.min(cut, +t.dp[d] || 0); t.dp[d] = Math.round((t.dp[d] - x) * 100) / 100; cut -= x; if (!t.dp[d]) delete t.dp[d]; }); }
+      if (!dpKeys_(t).length) { delete t.dp; t.pct = 0; t.actualFinish = ''; } else dpSync_(t); if (from !== pctOf_(t)) plog_(t, u, from, pctOf_(t), at, 'ปิดรอบ ' + rd.id + (i.rn ? ' — ' + i.rn : '')); });
+    rd.ver = total_(p, pctOf_); rd.closedAt = now; rd.closedBy = who; rd.at = at; rd.remark = txt(q.remark, 2000);
+    if (Object.keys(carry).length) sv.rounds.push({ id: nextCut_(sv), items: carry }); return done(rd.id + ' ' + rd.ver + '%'); }
+  if (op === 'reopen') {
+    if (!txt(q.reason)) return bad('กรุณาระบุเหตุผลที่เปิดรอบใหม่'); const L = sv.rounds.filter(x => x.closedAt), last = L[L.length - 1]; if (!last) return bad('ยังไม่มีรอบที่ปิด');
+    if (rd && Object.keys(rd.items || {}).some(k => rd.items[k].s !== 'ret' && rd.items[k].s !== 'd')) return bad('รอบถัดไปมีรายการส่งหรือตรวจแล้ว เปิดรอบก่อนหน้าไม่ได้');
+    Object.keys(last.prev || {}).forEach(k => { const t = byId[k], a = last.prev[k]; if (!t) return; const from = pctOf_(t); if (a[0]) t.dp = a[0]; else delete t.dp; t.pct = a[1]; t.actualStart = a[2]; t.actualFinish = a[3]; plog_(t, u, from, pctOf_(t), last.at, 'เปิดรอบ ' + last.id + ' ใหม่ — ' + txt(q.reason)); });
+    if (rd) { Object.keys(rd.items || {}).forEach(k => { if (rd.items[k].s === 'd' && !last.items[k]) last.items[k] = rd.items[k]; }); sv.rounds = sv.rounds.filter(x => x !== rd); }
+    last.log = arr_(last.log).concat([{ at: now, by: who, reason: txt(q.reason), ver: last.ver }]); ['closedAt', 'closedBy', 'prev', 'claim', 'ver', 'at'].forEach(k => { delete last[k]; }); return done(last.id); }
+  return bad('unknown_action');
 }
 
 /* ═══════ เชื่อมบัญชีผู้ใช้ ↔ บุคลากร ═══════ */
@@ -3504,11 +3856,11 @@ function route_(q) {
     const salt = Utilities.getUuid(); sheet_('users', USER_H).getRange(u.row, 4, 1, 2).setValues([[salt, hash_(salt, String(q.newPassword))]]); log_(u.username, 'change_password');
     return { ok: true };
   }
-  if (a === 'set' || a === 'delete' || a === 'progress') {
+  if (a === 'set' || a === 'delete' || a === 'progress' || a === 'site') {
     if (u.role === 'viewer') return { ok: false, error: 'read_only' };
     if (!/^(projects\/[\w.:@+~-]+|team\/main)$/.test(String(q.key))) return { ok: false, error: 'bad_key' };
     const lock = LockService.getScriptLock(); lock.waitLock(20000);
-    try { return a === 'progress' ? progress_(u, q) : set_(u, q); } finally { lock.releaseLock(); }
+    try { return a === 'progress' ? progress_(u, q) : a === 'site' ? site_(u, q) : set_(u, q); } finally { lock.releaseLock(); }
   }
   if (a === 'calStatus' || a === 'calPush' || a === 'calUndo') {
     const okP = {}; // โครงการที่ผู้ใช้มีสิทธิ์กับปฏิทิน: ดูสถานะ = อยู่ในทีม, ลง/ลบนัด = วางแผนได้
@@ -3538,7 +3890,7 @@ function saveUser_(u, q) {
     if (ex) {
       if (ex.username === u.username && (role !== 'admin' || q.active === false)) return { ok: false, error: 'เปลี่ยนสิทธิ์หรือปิดบัญชีของตัวเองไม่ได้' };
       if (q.password && short(q.password)) return { ok: false, error: 'รหัสผ่านต้องมีอย่างน้อย ' + PW_MIN + ' ตัวอักษร' };
-      const mid = q.decision === 'reject' ? undefined : resolveLink_(q, name, u.username); if (mid !== undefined) sh.getRange(ex.row, 11).setValue(mid);
+      const mid = q.decision === 'reject' ? undefined : role === 'contractor' || role === 'owner' ? '' : resolveLink_(q, name, u.username); if (mid !== undefined) sh.getRange(ex.row, 11).setValue(mid);
       sh.getRange(ex.row, 2, 1, 2).setValues([[q.displayName || name, role]]); sh.getRange(ex.row, 6).setValue(q.active !== false);
       if (q.decision === 'approve') { sh.getRange(ex.row, 6).setValue(true); sh.getRange(ex.row, 9).setValue(''); }
       else if (q.decision === 'reject') { sh.getRange(ex.row, 6).setValue(false); sh.getRange(ex.row, 9).setValue('rejected'); }
@@ -3546,7 +3898,7 @@ function saveUser_(u, q) {
       if (q.password) { const salt = Utilities.getUuid(); sh.getRange(ex.row, 4, 1, 2).setValues([[salt, hash_(salt, String(q.password))]]); }
     } else {
       if (short(q.password)) return { ok: false, error: 'ต้องกำหนดรหัสผ่านเริ่มต้น (อย่างน้อย ' + PW_MIN + ' ตัวอักษร)' };
-      const mid = resolveLink_(q, name, u.username) || '';
+      const mid = role === 'contractor' || role === 'owner' ? '' : resolveLink_(q, name, u.username) || '';
       const salt = Utilities.getUuid(); sh.appendRow([name, q.displayName || name, role, salt, hash_(salt, String(q.password)), true, new Date(), '', '', '', mid]);
     }
     log_(u.username, q.decision ? q.decision + '_user' : 'save_user', name); return { ok: true, users: users_().map(pub_) };

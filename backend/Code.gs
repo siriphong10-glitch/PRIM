@@ -49,7 +49,8 @@ function hash_(salt, pass) {
   return d.map(b => ('0' + (b & 255).toString(16)).slice(-2)).join('');
 }
 // สิทธิ์: admin = ผู้ดูแลระบบ · manager = ทุกโครงการ · member = เฉพาะโครงการที่อยู่ในทีม · viewer = ดูอย่างเดียว (เฉพาะโครงการที่อยู่ในทีม)
-const ROLES = ['admin', 'manager', 'member', 'viewer'];
+// บุคคลภายนอก (งานควบคุมงาน): contractor = ผู้รับจ้าง · owner = เจ้าของงาน — เห็นเฉพาะโครงการควบคุมงานที่ถูกเพิ่มชื่อ และไม่เห็นบุคลากรของบริษัท
+const ROLES = ['admin', 'manager', 'member', 'viewer', 'contractor', 'owner'];
 const PW_MIN = 8;                          // ความยาวขั้นต่ำของรหัสผ่านที่ตั้งใหม่
 function role_(r) { r = String(r || ''); return r === 'editor' || !r ? 'member' : ROLES.indexOf(r) >= 0 ? r : 'viewer'; }   // 'editor' (รุ่นเดิม) → member
 function users_() {
@@ -101,7 +102,12 @@ const pid_ = key => String(key).replace(/^projects\//, '');
 const arr_ = a => Array.isArray(a) ? a : [];
 function assigned_(t, mid) { return !!mid && (arr_(t.assignees).indexOf(mid) >= 0 || Object.keys(t.daily || {}).some(d => arr_(t.daily[d]).indexOf(mid) >= 0)); }
 function inProject_(p, mid) { return !!mid && (arr_(p.team).some(x => x && x.id === mid) || arr_(p.tasks).some(t => assigned_(t, mid))); }
-function leads_(u, p) { return u.role === 'member' && !!u.memberId && arr_(p.team).some(x => x && x.id === u.memberId && x.lead === true); }
+const isSite_ = p => !!p && p.kind === 'site';
+const ext_ = u => u.role === 'contractor' || u.role === 'owner';
+const guest_ = (u, p) => ext_(u) && isSite_(p) && arr_(p.guests).some(g => g && g.u === u.username);
+const planOpen_ = p => !isSite_(p) || !p.sv || p.sv.state === 'draft';   // งานควบคุมงาน: แก้แผนได้เฉพาะตอนเป็นร่าง
+function leads_(u, p) { return planOpen_(p) && u.role === 'member' && !!u.memberId && arr_(p.team).some(x => x && x.id === u.memberId && x.lead === true); }
+function conPlan_(u, p) { return u.role === 'contractor' && guest_(u, p) && planOpen_(p); }
 function canPlan_(u, p) { return full_(u) || leads_(u, p); }
 function doc_(key) { return readAll_(0).find(d => d.key === key) || null; }
 function members_() { const d = doc_('team/main'); return d && d.data ? arr_(d.data.members) : []; }
@@ -113,10 +119,11 @@ function shadow_(p) {
 }
 function sync_(u, since, scope) {
   const time = Date.now(); const links = {};
+  if (ext_(u)) return syncExt_(u, since, scope);
   if (full_(u)) {
-    users_().forEach(x => { if (x.memberId) links[x.memberId] = x.username; });
+    const guests = []; users_().forEach(x => { if (x.memberId) links[x.memberId] = x.username; if (ext_(x) && x.active) guests.push({ u: x.username, name: x.displayName, role: x.role }); });
     const sc = u.role + '|' + u.memberId; const isFull = !since || (scope !== undefined && scope !== sc);
-    return { ok: true, time: time, full: isFull, scope: sc, docs: readAll_(isFull ? 0 : since), user: pub_(u), links: links };
+    return { ok: true, time: time, full: isFull, scope: sc, docs: readAll_(isFull ? 0 : since), user: pub_(u), links: links, guests: guests };
   }
   const all = readAll_(0); const team = all.find(d => d.key === 'team/main'); const members = team && team.data ? arr_(team.data.members) : [];
   const mid = members.some(m => m.id === u.memberId) ? u.memberId : '';
@@ -135,7 +142,7 @@ function sync_(u, since, scope) {
     docs.push({ key: 'team/main', updatedAt: team.updatedAt, updatedBy: '', deleted: false, data: { members: list } });
   }
   const out = { ok: true, time: time, full: isFull, scope: sc, docs: docs, user: Object.assign(pub_(u), { memberId: mid }) };
-  if (isFull || hid.some(d => d.updatedAt > since)) out.shadow = led.length ? hid.filter(d => d.data.status !== 'closed').map(d => shadow_(d.data)) : [];
+  if (isFull || hid.some(d => d.updatedAt > since)) out.shadow = led.length ? hid.filter(d => d.data.status !== 'closed' && !isSite_(d.data)).map(d => shadow_(d.data)) : [];
   return out;
 }
 
@@ -145,41 +152,170 @@ const isDate_ = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 function dpKeys_(t) { return Object.keys(t && t.dp || {}).filter(isDate_).sort(); }
 function pctOf_(t) { const k = dpKeys_(t); return k.length ? Math.min(100, Math.round(k.reduce((s, d) => s + (+t.dp[d] || 0), 0) * 10) / 10) : (+(t && t.pct) || 0); }
 function plog_(t, u, from, to, date, note) { t.plog = arr_(t.plog).concat([{ at: Date.now(), by: u.displayName || u.username, d: date || '', from: from, to: to, note: note || '' }]).slice(-LOG_MAX); }
+function dpInit_(t, est, d) { // งานเดิมที่มีแค่ % สะสม → ใช้ค่ากระจายรายวันที่โปรแกรมคำนวณมา (ตรวจผลรวมก่อนใช้)
+  if (dpKeys_(t).length) return; const from = pctOf_(t); t.dp = {}; if (!(from > 0)) return;
+  Object.keys(est || {}).filter(isDate_).forEach(k => { const n = +est[k]; if (isFinite(n) && n >= 0) t.dp[k] = n; });
+  if (Math.abs(dpKeys_(t).reduce((s, k) => s + t.dp[k], 0) - from) > 0.5) { t.dp = {}; t.dp[isDate_(t.actualStart) && t.actualStart <= d ? t.actualStart : d] = from; }
+}
+function dpSync_(t) {
+  let c = 0, hit = ''; const ks = dpKeys_(t); ks.forEach(k => { c += +t.dp[k] || 0; if (!hit && c >= 99.995) hit = k; });
+  t.pct = Math.min(100, Math.round(c * 10) / 10); const first = ks.find(k => +t.dp[k] > 0);
+  if (first && (!t.actualStart || first < t.actualStart)) t.actualStart = first; t.actualFinish = hit || '';
+}
 function progress_(u, q) {
-  if (u.role === 'viewer') return { ok: false, error: 'read_only' };
+  if (u.role === 'viewer' || ext_(u)) return { ok: false, error: 'read_only' };
   const key = String(q.key); const ex = /^projects\//.test(key) ? doc_(key) : null; if (!ex || !ex.data) return { ok: false, error: 'forbidden' };
-  const p = ex.data; const t = arr_(p.tasks).find(x => +x.id === +q.taskId && x.type !== 'summary');
+  const p = ex.data; if (isSite_(p)) return { ok: false, error: 'โครงการนี้เป็นงานควบคุมงาน — บันทึก % ผ่านหน้าตรวจความก้าวหน้า' };
+  const t = arr_(p.tasks).find(x => +x.id === +q.taskId && x.type !== 'summary');
   if (!t || !(canPlan_(u, p) || (assigned_(t, u.memberId) && members_().some(m => m.id === u.memberId)))) return { ok: false, error: 'forbidden' };
   const d = String(q.date), v0 = Number(q.value); const max = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
   if (!isDate_(d) || d > max || !isFinite(v0) || v0 < 0 || v0 > 100) return { ok: false, error: 'วันที่หรือ % ไม่ถูกต้อง' };
   const from = pctOf_(t);
-  if (!dpKeys_(t).length) { t.dp = {}; const est = q.est || {}; if (from > 0) Object.keys(est).filter(isDate_).forEach(k => { const n = +est[k]; if (isFinite(n) && n >= 0) t.dp[k] = n; });
-    if (from > 0 && Math.abs(dpKeys_(t).reduce((s, k) => s + t.dp[k], 0) - from) > 0.5) { t.dp = {}; t.dp[isDate_(t.actualStart) && t.actualStart <= d ? t.actualStart : d] = from; } }
+  dpInit_(t, q.est, d);
   const other = dpKeys_(t).reduce((s, k) => k === d ? s : s + (+t.dp[k] || 0), 0);
   t.dp[d] = Math.round(Math.max(0, Math.min(v0, 100 - other)) * 100) / 100;
-  let c = 0, hit = ''; const ks = dpKeys_(t); ks.forEach(k => { c += +t.dp[k] || 0; if (!hit && c >= 99.995) hit = k; });
-  t.pct = Math.min(100, Math.round(c * 10) / 10); const first = ks.find(k => +t.dp[k] > 0);
-  if (first && (!t.actualStart || first < t.actualStart)) t.actualStart = first; t.actualFinish = hit || '';
+  dpSync_(t);
   plog_(t, u, from, t.pct, d, String(q.note || '').trim().slice(0, 500)); p.updatedAt = Date.now();
   const ts = write_(key, p, u.username, false); log_(u.username, 'progress', key + '#' + t.id + ' ' + from + '→' + t.pct);
   return { ok: true, doc: { key: key, updatedAt: ts, updatedBy: u.username, deleted: false, data: p } };
 }
 function set_(u, q) {
   const key = String(q.key), del = q.action === 'delete', isP = key.indexOf('projects/') === 0; const ex = doc_(key); const old = ex && !ex.deleted ? ex.data : null;
-  if (!full_(u) && !(isP && !del && old && leads_(u, old))) return { ok: false, error: 'forbidden' };
+  const con = !!old && conPlan_(u, old) && isP && !del;
+  if (!full_(u) && !con && !(isP && !del && old && leads_(u, old))) return { ok: false, error: 'forbidden' };
   if (del) { const ts = write_(key, null, u.username, true); log_(u.username, 'delete', key); return { ok: true, updatedAt: ts }; }
   if (!q.data || typeof q.data !== 'object') return { ok: false, error: 'bad_data' };
   // กันบันทึกทับ: ถ้ามีคนอื่นบันทึกหลังจากที่เครื่องนี้โหลดไป ให้ส่งข้อมูลล่าสุดกลับไปรวมก่อน
   if (ex && q.base === undefined) return { ok: false, error: 'โปรแกรมเป็นรุ่นเก่า กรุณารีเฟรชหน้าเว็บ (Ctrl+F5)' };
-  if (ex && Number(q.base) !== ex.updatedAt) return { ok: true, conflict: true, doc: ex };
-  const data = q.data;
+  if (ex && Number(q.base) !== ex.updatedAt) return { ok: true, conflict: true, doc: view_(u, ex) };
+  const data = con ? conMerge_(old, q.data) : q.data;
   if (isP) {
+    siteKeep_(u, old, data);
     const was = {}; arr_(old && old.tasks).forEach(t => { was[t.id] = t; });
     arr_(data.tasks).forEach(t => { const o = was[t.id]; if (o && o.plog) t.plog = o.plog; else delete t.plog; const a = pctOf_(o), b = pctOf_(t); if (t.type !== 'summary' && a !== b) plog_(t, u, a, b); });
-    if (!full_(u)) { const L = {}; arr_(old.team).forEach(x => { if (x.lead === true) L[x.id] = 1; }); // หัวหน้าโครงการแต่งตั้งหัวหน้าเพิ่มเองไม่ได้
+    if (!full_(u) && !con) { const L = {}; arr_(old.team).forEach(x => { if (x.lead === true) L[x.id] = 1; }); // หัวหน้าโครงการแต่งตั้งหัวหน้าเพิ่มเองไม่ได้
       data.team = arr_(data.team).map(x => { const o = Object.assign({}, x); if (L[x.id]) o.lead = true; else delete o.lead; return o; }); }
   }
   const ts = write_(key, data, u.username, false); log_(u.username, 'set', key); return { ok: true, updatedAt: ts };
+}
+
+/* ═══════ งานควบคุมงานก่อสร้าง (kind = 'site') ═══════
+ * sv.state: draft = ร่างแผน · sent = รออนุมัติ · ok = อนุมัติแล้ว (ล็อก)
+ * sv.base[]: แผนที่อนุมัติแต่ละ Rev. {rev, at, by, reason, plan: {taskId: [วันเริ่ม, วันเสร็จ, น้ำหนัก]}}
+ * sv.rounds[]: รอบรายสัปดาห์ {id: วันตัดรอบ, items: {taskId: {c: % เสนอ, q: ปริมาณ, n: หมายเหตุ, s: d|s|ok|adj|ret, v: % รับรอง, rn: เหตุผล, p: ครั้งก่อน}}}
+ * % ในแผนงาน (dp/pct) = ค่าที่รับรองแล้วเท่านั้น และเปลี่ยนได้เฉพาะตอนปิดรอบโดยผู้ดูแลระบบ/ผู้จัดการ */
+const today_ = () => Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd');
+const addDay_ = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+function nextCut_(sv) {
+  const last = arr_(sv.rounds).filter(x => x.closedAt).map(x => x.id).sort().pop() || ''; let d = today_(); if (last >= d) d = addDay_(last, 1);
+  const cut = isFinite(+sv.cut) ? +sv.cut : 6; for (let i = 0; i < 7; i++) { if (new Date(d + 'T00:00:00Z').getUTCDay() === cut) break; d = addDay_(d, 1); } return d;
+}
+const w_ = t => t.weight !== '' && t.weight != null && isFinite(+t.weight) ? +t.weight : Math.max(1, +t.dur || 0);
+const leaf_ = p => arr_(p.tasks).filter(t => t.type !== 'summary');
+function total_(p, fn) { let w = 0, a = 0; leaf_(p).forEach(t => { const k = w_(t); w += k; a += k * fn(t) / 100; }); return w ? Math.round(a / w * 10000) / 100 : 0; }
+const PLAN_F = ['id', 'type', 'parent', 'name', 'abbr', 'wbs', 'dur', 'plannedStart', 'weight', 'note', 'preds', 'qty', 'unit'];
+function conMerge_(old, inp) { // ผู้รับจ้างแก้ได้เฉพาะข้อมูลแผน ส่วนอื่นใช้ค่าในฐานข้อมูล
+  const d = JSON.parse(JSON.stringify(old)); const was = {}; arr_(old.tasks).forEach(t => { was[t.id] = t; });
+  d.tasks = arr_(inp.tasks).map(t => { const o = Object.assign({ actualStart: '', actualFinish: '', pct: 0, assignees: [], daily: {}, slots: ['AM', 'PM'], pslots: {} }, was[t.id] ? JSON.parse(JSON.stringify(was[t.id])) : {}); PLAN_F.forEach(k => { if (t[k] !== undefined) o[k] = t[k]; }); return o; });
+  ['startDate', 'workdays', 'holidays', 'nextTask'].forEach(k => { if (inp[k] !== undefined) d[k] = inp[k]; }); d.updatedAt = Date.now(); return d;
+}
+function siteKeep_(u, old, data) { // สิ่งที่เปลี่ยนผ่านการบันทึกแผนปกติไม่ได้
+  if (!isSite_(old)) { if (isSite_(data)) data.sv = Object.assign({ mode: 'portal', cut: 6 }, data.sv || {}, { state: 'draft', base: [], rounds: [] }); return; }
+  if (data.kind !== 'site' && !(full_(u) && data.kind === 'team' && !arr_(old.sv && old.sv.base).length)) data.kind = 'site';
+  if (data.kind !== 'site') return;
+  const n = data.sv || {}; data.sv = JSON.parse(JSON.stringify(old.sv || { state: 'draft', base: [], rounds: [] }));
+  if (full_(u)) { if (n.mode === 'portal' || n.mode === 'self') data.sv.mode = n.mode; if (n.cut !== undefined && +n.cut >= 0 && +n.cut <= 6) data.sv.cut = +n.cut; }
+  ['contract', 'guests', 'draftOf'].forEach(k => { if (k === 'draftOf' || !full_(u) || data[k] === undefined) { if (old[k] === undefined) delete data[k]; else data[k] = old[k]; } });
+  if (data.sv.state === 'ok' || !full_(u)) { const was = {}; arr_(old.tasks).forEach(t => { was[t.id] = t; });
+    arr_(data.tasks).forEach(t => { const o = was[t.id] || {}; ['pct', 'actualStart', 'actualFinish'].forEach(k => { t[k] = o[k] === undefined ? (k === 'pct' ? 0 : '') : o[k]; }); if (o.dp) t.dp = o.dp; else delete t.dp; }); }
+}
+function view_(u, d) { // ข้อมูลที่บุคคลภายนอกเห็น
+  if (!d || !d.data || !ext_(u)) return d; const p = JSON.parse(JSON.stringify(d.data)); const own = u.role === 'owner';
+  p.team = []; p.owner = ''; p.guests = arr_(p.guests).filter(g => g.u === u.username);
+  arr_(p.tasks).forEach(t => { t.assignees = []; t.daily = {}; t.pslots = {}; delete t.plog; });
+  const sv = p.sv || {}; arr_(sv.base).forEach(b => { delete b.by; });
+  sv.rounds = arr_(sv.rounds).filter(x => !own || x.closedAt).map(x => { delete x.prev; delete x.closedBy;
+    if (own) { delete x.claim; delete x.sentBy; delete x.sentAt; delete x.log; Object.keys(x.items || {}).forEach(k => { const i = x.items[k]; if (i.s === 'ret' || i.v === undefined) delete x.items[k]; else x.items[k] = { v: i.v, p: i.p, s: 'ok' }; }); }
+    else Object.keys(x.items || {}).forEach(k => { const i = x.items[k]; if (i.s === 'ok' || i.s === 'adj') { if (!x.closedAt && i.c === undefined) delete x.items[k]; } });
+    return x; });
+  if (own) { delete sv.note; delete sv.sentBy; } p.sv = sv;
+  return { key: d.key, updatedAt: d.updatedAt, updatedBy: '', deleted: false, data: p };
+}
+function syncExt_(u, since, scope) {
+  const time = Date.now(); const vis = readAll_(0).filter(d => d.key.indexOf('projects/') === 0 && !d.deleted && d.data && guest_(u, d.data) && !(u.role === 'owner' && d.data.draftOf));
+  const sc = hash_('scope', u.role + '|' + vis.map(d => d.key).join(',')); const isFull = !since || scope !== sc;
+  return { ok: true, time: time, full: isFull, scope: sc, docs: vis.filter(d => isFull || d.updatedAt > since).map(d => view_(u, d)).concat(isFull ? [{ key: 'team/main', updatedAt: 1, updatedBy: '', deleted: false, data: { members: [] } }] : []), user: Object.assign(pub_(u), { memberId: '' }), shadow: [] };
+}
+function site_(u, q) {
+  const bad = m => ({ ok: false, error: m }); const key = String(q.key), op = String(q.op); const ex = doc_(key); const p = ex && !ex.deleted && ex.data;
+  if (!isSite_(p) || !(full_(u) || guest_(u, p))) return bad('forbidden');
+  const sv = p.sv = p.sv || { state: 'draft' }; sv.base = arr_(sv.base); sv.rounds = arr_(sv.rounds);
+  const full = full_(u), con = u.role === 'contractor', who = u.displayName || u.username, now = Date.now(), byId = {}; leaf_(p).forEach(t => { byId[t.id] = t; });
+  const txt = (x, n) => String(x || '').trim().slice(0, n || 500);
+  const done = extra => { p.updatedAt = now; const ts = write_(key, p, u.username, false); log_(u.username, 'site_' + op, key + (extra ? ' ' + extra : '')); return { ok: true, doc: view_(u, { key: key, updatedAt: ts, updatedBy: u.username, deleted: false, data: p }) }; };
+  // ── แผน ──
+  if (op === 'planSend') { if (!con && !full) return bad('forbidden'); if (sv.state !== 'draft') return bad('แผนนี้ส่งไปแล้ว'); if (!leaf_(p).length) return bad('ยังไม่มีงานในแผน');
+    sv.state = 'sent'; sv.sentAt = now; sv.sentBy = who; sv.note = txt(q.note); delete sv.ret; return done(); }
+  if (op === 'planReturn') { if (!full) return bad('forbidden'); if (sv.state !== 'sent') return bad('ไม่มีแผนรออนุมัติ'); if (!txt(q.reason)) return bad('กรุณาระบุเหตุผล'); sv.state = 'draft'; sv.ret = { at: now, by: who, reason: txt(q.reason) }; return done(); }
+  if (op === 'planApprove') {
+    if (!full) return bad('forbidden'); if (Number(q.base) !== ex.updatedAt) return bad('แผนมีการแก้ไขระหว่างนี้ — ตรวจแผนล่าสุดแล้วอนุมัติอีกครั้ง');
+    const snap = {}; for (const id in byId) { const a = (q.plan || {})[id]; if (!Array.isArray(a) || !isDate_(a[0]) || !isDate_(a[1]) || a[1] < a[0]) return bad('คำนวณวันของงาน "' + byId[id].name + '" ไม่ได้ — ตรวจงานก่อนหน้าที่วนซ้ำ'); snap[id] = [a[0], a[1], w_(byId[id])]; }
+    if (!Object.keys(snap).length) return bad('ยังไม่มีงานในแผน');
+    if (!p.draftOf) { const rev = sv.base.length; if (rev && !txt(q.reason)) return bad('กรุณาระบุเหตุผลที่ปรับแผน'); sv.base.push({ rev: rev, at: now, by: who, reason: txt(q.reason) || (rev ? '' : 'แผนเริ่มต้น'), plan: snap }); sv.state = 'ok'; delete sv.ret; delete sv.note; return done('Rev.' + rev); }
+    const pk = 'projects/' + p.draftOf, pex = doc_(pk), par = pex && !pex.deleted && pex.data; if (!isSite_(par)) return bad('ไม่พบโครงการหลัก');
+    const has = {}; arr_(p.tasks).forEach(t => { has[t.id] = t; }); const lost = leaf_(par).filter(t => pctOf_(t) > 0 && (!has[t.id] || has[t.id].type === 'summary')); if (lost.length) return bad('แผนใหม่ไม่มีงานที่รับรองความก้าวหน้าไปแล้ว: ' + lost.slice(0, 3).map(t => t.name).join(', '));
+    const was = {}; arr_(par.tasks).forEach(t => { was[t.id] = t; });
+    par.tasks = arr_(p.tasks).map(t => { const o = was[t.id], n = Object.assign({}, t); ['pct', 'actualStart', 'actualFinish', 'dp', 'plog', 'assignees', 'daily', 'pslots', 'slots'].forEach(k => { if (o && o[k] !== undefined) n[k] = o[k]; else if (k === 'dp' || k === 'plog') delete n[k]; else if (k === 'pct') n[k] = 0; else if (k === 'actualStart' || k === 'actualFinish') n[k] = ''; }); return n; });
+    ['startDate', 'workdays', 'holidays', 'nextTask'].forEach(k => { par[k] = p[k]; }); par.sv.base = arr_(par.sv.base); const rev = par.sv.base.length;
+    par.sv.base.push({ rev: rev, at: now, by: who, reason: txt(q.reason) || sv.reason || '', plan: snap }); par.updatedAt = now;
+    const ts = write_(pk, par, u.username, false); write_(key, null, u.username, true); log_(u.username, 'site_planApprove', pk + ' Rev.' + rev);
+    return { ok: true, doc: { key: pk, updatedAt: ts, updatedBy: u.username, deleted: false, data: par }, gone: key };
+  }
+  if (op === 'revise') {
+    if (!con && !full) return bad('forbidden'); if (p.draftOf || sv.state !== 'ok') return bad('ปรับแผนได้หลังจากแผนเดิมอนุมัติแล้ว'); if (!txt(q.reason)) return bad('กรุณาระบุเหตุผลที่ขอปรับแผน');
+    const id = String(p.id) + '-r' + sv.base.length, dk = 'projects/' + id, dx = doc_(dk); if (dx && !dx.deleted) return bad('มีแผนที่กำลังปรับอยู่แล้ว');
+    const d = JSON.parse(JSON.stringify(p)); d.id = id; d.draftOf = p.id; d.createdAt = now; d.updatedAt = now; d.sv = { state: 'draft', mode: sv.mode, cut: sv.cut, reason: txt(q.reason), rev: sv.base.length, base: [], rounds: [] };
+    const ts = write_(dk, d, u.username, false); log_(u.username, 'site_revise', dk); return { ok: true, doc: view_(u, { key: dk, updatedAt: ts, updatedBy: u.username, deleted: false, data: d }) };
+  }
+  if (op === 'discard') { if (!p.draftOf || !(full || (con && sv.state === 'draft'))) return bad('forbidden'); write_(key, null, u.username, true); log_(u.username, 'site_discard', key); return { ok: true, gone: key }; }
+  // ── รอบรายสัปดาห์ ──
+  if (p.draftOf || sv.state !== 'ok') return bad('ต้องอนุมัติแผนก่อนจึงบันทึกความก้าวหน้าได้');
+  let rd = sv.rounds.find(x => !x.closedAt); const open = () => { if (!rd) { rd = { id: nextCut_(sv), items: {} }; sv.rounds.push(rd); } rd.items = rd.items || {}; return rd; };
+  if (q.round && rd && rd.id !== q.round) return bad('รอบนี้ปิดแล้ว — โหลดข้อมูลล่าสุด');
+  if (op === 'claim') {
+    if (!con) return bad('forbidden'); if (sv.mode === 'self') return bad('โครงการนี้ผู้ควบคุมงานเป็นผู้กรอก'); open();
+    for (const id in q.items || {}) { const t = byId[id], x = q.items[id]; if (!t) continue; const i = rd.items[id] || {}; if (i.s && i.s !== 'd' && i.s !== 'ret') return bad('"' + t.name + '" ส่งให้ตรวจแล้ว แก้ไม่ได้');
+      if (x === null) { if (i.s === 'd') delete rd.items[id]; continue; } let c = Number(x.c); const qn = x.q === '' || x.q == null ? null : Number(x.q);
+      if (qn !== null) { if (!isFinite(qn) || qn < 0 || !(+t.qty > 0) || qn > +t.qty) return bad('ปริมาณของ "' + t.name + '" ไม่ถูกต้อง'); c = Math.round(qn / +t.qty * 1000) / 10; }
+      if (!isFinite(c) || c < 0 || c > 100) return bad('% ของ "' + t.name + '" ต้องอยู่ระหว่าง 0–100'); const o = { c: c, n: txt(x.n), s: 'd' }; if (qn !== null) o.q = qn; if (i.rn) o.rn = i.rn; rd.items[id] = o; }
+    let n = 0; if (q.send) { Object.keys(rd.items).forEach(k => { if (rd.items[k].s === 'd') { rd.items[k].s = 's'; n++; } }); if (!n) return bad('ยังไม่มีรายการที่จะส่ง'); rd.sentAt = now; rd.sentBy = who; }
+    return done(rd.id + (q.send ? ' ส่ง ' + n : '')); }
+  if (!full) return bad('forbidden');   // ตรวจ/รับรอง/ปิดรอบ: เฉพาะผู้ดูแลระบบและผู้จัดการ
+  if (op === 'verify') {
+    open();
+    for (const id in q.items || {}) { const t = byId[id], x = q.items[id]; if (!t) continue; const i = rd.items[id] || {};
+      if (x === null) { if (i.c === undefined) delete rd.items[id]; else { delete i.v; i.s = 's'; delete i.rn; } continue; }
+      if (x.s === 'ret') { if (i.c === undefined) return bad('รายการนี้ผู้รับจ้างยังไม่ได้ส่ง'); if (!txt(x.rn)) return bad('กรุณาระบุเหตุผลที่ส่งกลับ'); i.s = 'ret'; i.rn = txt(x.rn); delete i.v; continue; }
+      const v = Number(x.v); if (!isFinite(v) || v < 0 || v > 100) return bad('% ของ "' + t.name + '" ต้องอยู่ระหว่าง 0–100'); const adj = i.c !== undefined && i.s !== 'd' && Math.abs(v - i.c) > 0.01;
+      if (i.s === 'd') { delete i.c; delete i.q; delete i.n; } if ((adj || v < pctOf_(t) - 0.01) && !txt(x.rn)) return bad('กรุณาระบุเหตุผลที่ปรับ % ของ "' + t.name + '"');
+      i.v = Math.round(v * 100) / 100; i.s = adj ? 'adj' : 'ok'; if (txt(x.rn)) i.rn = txt(x.rn); else delete i.rn; rd.items[id] = i; }
+    return done(rd.id); }
+  if (op === 'close') {
+    if (!rd) { open(); } const I = rd.items; if (Object.keys(I).some(k => I[k].s === 's')) return bad('ยังมีรายการรอตรวจ'); const at = rd.id < today_() ? rd.id : today_();
+    rd.claim = total_(p, t => { const i = I[t.id]; return i && i.c !== undefined && i.s !== 'd' ? i.c : i && i.v !== undefined ? i.v : pctOf_(t); }); rd.prev = {}; const carry = {};
+    Object.keys(I).forEach(k => { const t = byId[k], i = I[k]; if (!t) { delete I[k]; return; } i.p = pctOf_(t); if (i.s === 'd') { carry[k] = i; delete I[k]; return; } if (i.s === 'ret') { carry[k] = { c: i.c, n: i.n, s: 'ret', rn: i.rn }; if (i.q !== undefined) carry[k].q = i.q; return; }
+      rd.prev[k] = [t.dp || null, t.pct || 0, t.actualStart || '', t.actualFinish || '']; dpInit_(t, (q.est || {})[k], at); let sum = dpKeys_(t).reduce((s, d) => s + (+t.dp[d] || 0), 0); const from = pctOf_(t);
+      if (i.v >= sum) t.dp[at] = Math.round(((+t.dp[at] || 0) + i.v - sum) * 100) / 100; else { let cut = sum - i.v; dpKeys_(t).reverse().forEach(d => { const x = Math.min(cut, +t.dp[d] || 0); t.dp[d] = Math.round((t.dp[d] - x) * 100) / 100; cut -= x; if (!t.dp[d]) delete t.dp[d]; }); }
+      if (!dpKeys_(t).length) { delete t.dp; t.pct = 0; t.actualFinish = ''; } else dpSync_(t); if (from !== pctOf_(t)) plog_(t, u, from, pctOf_(t), at, 'ปิดรอบ ' + rd.id + (i.rn ? ' — ' + i.rn : '')); });
+    rd.ver = total_(p, pctOf_); rd.closedAt = now; rd.closedBy = who; rd.at = at; rd.remark = txt(q.remark, 2000);
+    if (Object.keys(carry).length) sv.rounds.push({ id: nextCut_(sv), items: carry }); return done(rd.id + ' ' + rd.ver + '%'); }
+  if (op === 'reopen') {
+    if (!txt(q.reason)) return bad('กรุณาระบุเหตุผลที่เปิดรอบใหม่'); const L = sv.rounds.filter(x => x.closedAt), last = L[L.length - 1]; if (!last) return bad('ยังไม่มีรอบที่ปิด');
+    if (rd && Object.keys(rd.items || {}).some(k => rd.items[k].s !== 'ret' && rd.items[k].s !== 'd')) return bad('รอบถัดไปมีรายการส่งหรือตรวจแล้ว เปิดรอบก่อนหน้าไม่ได้');
+    Object.keys(last.prev || {}).forEach(k => { const t = byId[k], a = last.prev[k]; if (!t) return; const from = pctOf_(t); if (a[0]) t.dp = a[0]; else delete t.dp; t.pct = a[1]; t.actualStart = a[2]; t.actualFinish = a[3]; plog_(t, u, from, pctOf_(t), last.at, 'เปิดรอบ ' + last.id + ' ใหม่ — ' + txt(q.reason)); });
+    if (rd) { Object.keys(rd.items || {}).forEach(k => { if (rd.items[k].s === 'd' && !last.items[k]) last.items[k] = rd.items[k]; }); sv.rounds = sv.rounds.filter(x => x !== rd); }
+    last.log = arr_(last.log).concat([{ at: now, by: who, reason: txt(q.reason), ver: last.ver }]); ['closedAt', 'closedBy', 'prev', 'claim', 'ver', 'at'].forEach(k => { delete last[k]; }); return done(last.id); }
+  return bad('unknown_action');
 }
 
 /* ═══════ เชื่อมบัญชีผู้ใช้ ↔ บุคลากร ═══════ */
@@ -320,11 +456,11 @@ function route_(q) {
     const salt = Utilities.getUuid(); sheet_('users', USER_H).getRange(u.row, 4, 1, 2).setValues([[salt, hash_(salt, String(q.newPassword))]]); log_(u.username, 'change_password');
     return { ok: true };
   }
-  if (a === 'set' || a === 'delete' || a === 'progress') {
+  if (a === 'set' || a === 'delete' || a === 'progress' || a === 'site') {
     if (u.role === 'viewer') return { ok: false, error: 'read_only' };
     if (!/^(projects\/[\w.:@+~-]+|team\/main)$/.test(String(q.key))) return { ok: false, error: 'bad_key' };
     const lock = LockService.getScriptLock(); lock.waitLock(20000);
-    try { return a === 'progress' ? progress_(u, q) : set_(u, q); } finally { lock.releaseLock(); }
+    try { return a === 'progress' ? progress_(u, q) : a === 'site' ? site_(u, q) : set_(u, q); } finally { lock.releaseLock(); }
   }
   if (a === 'calStatus' || a === 'calPush' || a === 'calUndo') {
     const okP = {}; // โครงการที่ผู้ใช้มีสิทธิ์กับปฏิทิน: ดูสถานะ = อยู่ในทีม, ลง/ลบนัด = วางแผนได้
@@ -354,7 +490,7 @@ function saveUser_(u, q) {
     if (ex) {
       if (ex.username === u.username && (role !== 'admin' || q.active === false)) return { ok: false, error: 'เปลี่ยนสิทธิ์หรือปิดบัญชีของตัวเองไม่ได้' };
       if (q.password && short(q.password)) return { ok: false, error: 'รหัสผ่านต้องมีอย่างน้อย ' + PW_MIN + ' ตัวอักษร' };
-      const mid = q.decision === 'reject' ? undefined : resolveLink_(q, name, u.username); if (mid !== undefined) sh.getRange(ex.row, 11).setValue(mid);
+      const mid = q.decision === 'reject' ? undefined : role === 'contractor' || role === 'owner' ? '' : resolveLink_(q, name, u.username); if (mid !== undefined) sh.getRange(ex.row, 11).setValue(mid);
       sh.getRange(ex.row, 2, 1, 2).setValues([[q.displayName || name, role]]); sh.getRange(ex.row, 6).setValue(q.active !== false);
       if (q.decision === 'approve') { sh.getRange(ex.row, 6).setValue(true); sh.getRange(ex.row, 9).setValue(''); }
       else if (q.decision === 'reject') { sh.getRange(ex.row, 6).setValue(false); sh.getRange(ex.row, 9).setValue('rejected'); }
@@ -362,7 +498,7 @@ function saveUser_(u, q) {
       if (q.password) { const salt = Utilities.getUuid(); sh.getRange(ex.row, 4, 1, 2).setValues([[salt, hash_(salt, String(q.password))]]); }
     } else {
       if (short(q.password)) return { ok: false, error: 'ต้องกำหนดรหัสผ่านเริ่มต้น (อย่างน้อย ' + PW_MIN + ' ตัวอักษร)' };
-      const mid = resolveLink_(q, name, u.username) || '';
+      const mid = role === 'contractor' || role === 'owner' ? '' : resolveLink_(q, name, u.username) || '';
       const salt = Utilities.getUuid(); sh.appendRow([name, q.displayName || name, role, salt, hash_(salt, String(q.password)), true, new Date(), '', '', '', mid]);
     }
     log_(u.username, q.decision ? q.decision + '_user' : 'save_user', name); return { ok: true, users: users_().map(pub_) };

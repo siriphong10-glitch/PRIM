@@ -2,21 +2,22 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14293d">
 <title>PRIM — Project & Resource Integrated Management</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f5f7;--panel:#fff;--line:#e3e6eb;--line2:#d0d5dd;
-  --ink:#1d2433;--ink2:#5b6476;--ink3:#98a1b2;
-  --navy:#16213a;--blue:#2f6fed;--blue-l:#e7efff;
-  --green:#1f9d62;--green-l:#e5f6ec;--red:#d93a4a;--red-l:#fde8ea;
-  --amber:#d98a00;--amber-l:#fff4dc;--purple:#7a4fe0;--purple-l:#efe9fd;
-  --gray-l:#eceef2;
+  --bg:#f1f4f6;--panel:#fff;--line:#dde3e8;--line2:#bcc6cf;
+  --ink:#17242f;--ink2:#4a5966;--ink3:#647380;
+  --navy:#14293d;--blue:#1c5bb0;--blue-l:#e4eefa;
+  --green:#1a7a4c;--green-l:#e0f3e8;--red:#c02f3e;--red-l:#fce6e8;
+  --amber:#a86500;--amber-l:#fdf1d8;--purple:#6a45c4;--purple-l:#efe9fd;
+  --gray-l:#e8edf1;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --sans:'IBM Plex Sans Thai',system-ui,sans-serif;
-  --r:8px;
+  --r:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -24,40 +25,11 @@ body{font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--bg
 button,input,select,textarea{font:inherit;color:inherit}
 .hidden{display:none!important}
 
-/* top bar — 3 ชั้น: (1) โปรแกรม/โปรเจกต์ทั้งหมด/บัญชี (2) ชื่อโปรเจกต์/Data Date (3) เมนูของโปรเจกต์ */
-#top{flex-shrink:0;color:#fff;box-shadow:0 1px 0 var(--line)}
-.t1{display:flex;align-items:center;gap:12px;background:var(--navy);padding:0 16px;height:44px}
-.brand{font-weight:700;font-size:17px;letter-spacing:.02em;white-space:nowrap}
-.brand b{color:#7fa8ff}
-.brand{display:flex;align-items:baseline;gap:8px;color:#fff}.brand small{font-family:var(--mono);font-size:10px;color:#7f8fb0;font-weight:400}
-.brand .tag{font-family:var(--sans);font-size:11px;color:#9fb0d0;letter-spacing:.02em;border-left:1px solid #33456d;padding-left:8px}
-@media(max-width:1100px){.brand .tag{display:none}}
-.t1btn{display:flex;align-items:center;gap:6px;color:#d6deef;text-decoration:none;font-weight:500;padding:5px 12px;border-radius:6px;border:1px solid #33456d;background:#1d2a47;white-space:nowrap}
-.t1btn:hover{background:#26365a;color:#fff}
-.t1btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.t1r{margin-left:auto;display:flex;align-items:center;gap:8px}
-#syncChip{position:relative;display:flex;align-items:center;justify-content:center;width:32px;height:28px;border-radius:6px;background:#22304f;color:#b9c3d8;cursor:default}
-#syncChip svg{width:19px;height:19px}
-#syncChip i{position:absolute;right:4px;bottom:4px;width:8px;height:8px;border-radius:50%;background:#98a1b2;border:2px solid #22304f}
-#syncChip.ok i{background:#3ccf86}#syncChip.busy i{background:#ffc247;animation:syncP 1s ease-in-out infinite}#syncChip.err i{background:#ff6b7a}#syncChip.loc svg{opacity:.6}
+#syncChip{position:relative;display:flex;align-items:center;justify-content:center;cursor:default}
+#syncChip svg{width:20px;height:20px}
+#syncChip i{position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-radius:50%;border:2px solid #fff}
+#syncChip.ok i{background:#1f9d62}#syncChip.busy i{background:#d98a00;animation:syncP 1s ease-in-out infinite}#syncChip.err i{background:#d93a4a}#syncChip.loc svg{opacity:.6}
 @keyframes syncP{50%{opacity:.25}}
-.t2{display:flex;align-items:center;gap:12px;background:#1d2a47;padding:0 16px;min-height:46px;border-top:1px solid #26365a}
-#projHead{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-#projHead .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
-#projHead .nm{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#projHead .cd{font-family:var(--mono);font-size:12px;color:#9fb0d0;white-space:nowrap}
-#projHead .none{color:#9fb0d0}#projHead .none a{color:#9cc0ff}
-.top-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.top-r input{background:#22304f;border:1px solid #33456d;color:#fff;border-radius:6px;padding:5px 8px;color-scheme:dark}
-.top-r label{font-size:11px;color:#9fb0d0;white-space:nowrap}
-#nav{display:flex;align-items:stretch;gap:2px;background:var(--panel);padding:0 10px;height:40px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line)}
-#nav a{display:flex;align-items:center;gap:6px;padding:0 12px;color:var(--ink2);text-decoration:none;font-weight:500;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer;user-select:none}
-#nav a:hover{color:var(--ink);background:#f6f7f9}
-#nav a.on{color:var(--blue);border-bottom-color:var(--blue)}
-#nav a.dis{color:var(--ink3);pointer-events:none}
-#nav .navsep{width:1px;background:var(--line2);margin:9px 8px;flex-shrink:0}
-#nav .navgrp{display:flex;align-items:center;font-size:11px;color:var(--ink3);padding:0 4px 0 2px;white-space:nowrap}
-@media(max-width:700px){.t1,.t2{padding:0 10px}.t1btn span{display:none}.t2{flex-wrap:wrap;padding-top:6px;padding-bottom:6px;gap:6px}#projHead{flex-basis:100%}#userChip>span:not(.av):not(.pill){display:none}}
 /* หน้าโปรเจกต์ทั้งหมด — มุมมองรายการ */
 .vtog{display:inline-flex;border:1px solid var(--line2);border-radius:6px;overflow:hidden}
 .vtog button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-weight:500;color:var(--ink2)}
@@ -241,7 +213,6 @@ canvas{display:block;width:100%}
 .lv-chips{display:flex;flex-wrap:wrap;gap:4px}
 .lv-chips span{background:var(--gray-l);border-radius:4px;padding:2px 6px;font-size:11px;cursor:pointer}
 .lv-chips span:hover{background:var(--red-l);color:var(--red)}
-@media(max-width:700px){.brand small{display:none}.top-r label{display:none}}
 body.no-full .need-full,body.no-plan .need-plan,body.no-lead .need-lead,body.no-gs .gs-only{display:none!important}
 body.no-plan .addsub{display:none}
 /* งานของฉัน */
@@ -256,37 +227,244 @@ body.no-plan .addsub{display:none}
 .sugg{border:1px dashed var(--blue);background:var(--blue-l);color:var(--blue);border-radius:14px;padding:2px 9px;font-size:11.5px;cursor:pointer;margin-top:4px}
 .plog{font-size:12px;border-top:1px solid var(--line);padding:6px 0}
 @media(max-width:700px){.mt{flex-wrap:wrap}.mt .bd{flex-basis:100%}.mt .pr{flex:1}.my .btn{min-height:38px}#mdl{max-width:100%}}
+/* ═══════════ โครงหน้าจอ: เมนูบริษัทด้านซ้าย + แถบหัวเรื่อง + เนื้อหา ═══════════ */
+html{height:100%;-webkit-text-size-adjust:100%}
+body{zoom:var(--z,1);height:calc(100vh / var(--z,1));height:calc(100dvh / var(--z,1));flex-direction:row;font-size:14px;line-height:1.45}
+button,input,select,textarea{line-height:1.35}
+.i{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.btn .i,.pmenu .i{width:16px;height:16px;vertical-align:-3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#side{width:212px;flex-shrink:0;background:var(--navy);color:#c6d2de;display:flex;flex-direction:column;overflow:hidden}
+#side .brand{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;color:#fff;font-weight:700;font-size:18px;letter-spacing:.03em;text-decoration:none;flex-shrink:0}
+#side .brand .mk{width:22px;height:22px;flex-shrink:0}
+#nav{display:flex;flex-direction:column;gap:2px;padding:8px;flex:1;overflow:auto}
+#nav a,#nav button{display:flex;align-items:center;gap:11px;height:40px;padding:0 11px;border-radius:5px;color:#c6d2de;text-decoration:none;font-weight:500;white-space:nowrap;border:0;background:none;cursor:pointer;text-align:left;width:100%}
+#nav a:hover,#nav button:hover{background:#21384e;color:#fff}
+#nav a.on{background:#fff;color:var(--navy);font-weight:600}
+#nav a.dis{opacity:.45;pointer-events:none}
+#nav .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:0 7px;line-height:18px}
+#nav hr{border:0;border-top:1px solid #2c445b;margin:8px 4px}
+#sideT{display:flex;align-items:center;gap:11px;height:44px;margin:0 8px;padding:0 11px;border:0;background:none;color:#9fb1c2;cursor:pointer;border-radius:5px;white-space:nowrap}
+#sideT:hover{background:#21384e;color:#fff}
+#side .rev{padding:4px 20px 12px;font-size:11px;color:#8fa3b6;white-space:nowrap}
+#side :focus-visible{outline-color:#fff;outline-offset:-2px}
+body.rail #side{width:56px}body.rail #side .tx,body.rail #side .rev,body.rail #nav .cnt{display:none}
+#navMore{display:none!important}
+#shell{flex:1;min-width:0;display:flex;flex-direction:column}
+#top{display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);flex-shrink:0;color:var(--ink);box-shadow:none}
+#projHead{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+#projHead h1{font-size:18px;font-weight:600;white-space:nowrap}
+.psw{display:flex;align-items:center;gap:9px;min-width:0;border:1px solid transparent;background:none;border-radius:5px;padding:5px 8px;margin-left:-8px;cursor:pointer}
+.psw:hover{background:var(--bg);border-color:var(--line)}
+.psw .dot{width:11px;height:11px;border-radius:2px;flex-shrink:0}
+.psw .nm{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.psw .cd{color:var(--ink2);white-space:nowrap}
+#top{height:calc(52px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.top-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-r label{font-size:12px;color:var(--ink2);white-space:nowrap}
+.top-r input{background:#fff;border:1px solid var(--line2);color:var(--ink);border-radius:4px;padding:5px 8px;color-scheme:light}
+.ddchip{background:var(--gray-l);color:var(--ink2);border-radius:4px}.ddchip.man{background:var(--amber-l);color:#7a4a00;font-weight:600}
+#syncChip{background:none;color:var(--ink2);width:32px;height:32px}#syncChip i{border-color:#fff;background:#8796a5}
+#userChip{background:none;border:1px solid var(--line);color:var(--ink);border-radius:18px;padding:3px 12px 3px 4px;font-size:13px;min-height:32px}#userChip:hover{background:var(--bg)}
+#drawer{top:0;z-index:90}
+
+/* ═══════════ ชิ้นส่วนพื้นฐาน ═══════════ */
+.view{padding:16px 20px 24px}
+.btn{border-radius:4px;padding:7px 12px;min-height:34px;display:inline-flex;align-items:center;gap:6px;justify-content:center;color:var(--ink);text-decoration:none}
+.btn.s{min-height:28px;padding:3px 10px;font-size:13px}
+.btn.p:hover{background:#164a94}.btn.g:hover{background:#156540}
+.btn.d{border-color:#e3b3b7}.btn.q{border-color:transparent;background:none}.btn.q:hover{background:var(--gray-l)}
+.btn.ic{width:34px;padding:0}
+.inp,.sel{border-radius:4px;min-height:34px}
+.f input,.f select,.f textarea{border-radius:4px;min-height:36px}.f label{color:var(--ink);font-weight:500;font-size:13px;margin-bottom:4px}
+.inp:focus,.sel:focus,textarea:focus,.f input:focus,.f select:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.card{border-radius:6px}.kpi .v{font-size:24px;font-weight:600}.kpi .k{font-size:13px}.kpi .s{font-size:12px;color:var(--ink2)}
+.pill{border-radius:4px;padding:1px 7px;font-size:12px}
+.pill.amber{color:#7a4a00}
+.num,.plist .num,.kpi .v{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:inherit}
+.kpi .v{font-size:24px}.lrow .num{font-size:12px}
+table.t th{font-size:12.5px;padding:8px;background:#fff;border-bottom:1px solid var(--line2);color:var(--ink2)}table.t td{padding:8px}
+.mb table.t thead th{position:sticky;top:-16px;z-index:2}
+table.t tbody tr[onclick]:hover td{background:#f3f7fc}
+.banner{border-radius:4px;font-size:13px}.banner.info{background:#eaf1f9;color:#153f73}
+.empty{color:var(--ink2)}
+.vtog,.segbtn{border-radius:4px}.vtog button,.segbtn button{min-height:32px;color:var(--ink2)}.vtog button.on,.segbtn button.on{background:var(--navy);color:#fff}
+.modal{border-radius:8px}.mh{font-size:16px;padding:12px 18px;min-height:52px}.mh .x{width:36px;height:36px;border-radius:4px;color:var(--ink2);margin:-4px -8px -4px auto}.mh .x:hover{background:var(--gray-l)}
+#toast{font-size:14px;border-radius:5px;padding:11px 18px;max-width:calc(100vw - 32px);bottom:28px}
+.pmenu{border-radius:6px;min-width:210px;max-width:min(420px,calc(100vw - 16px));max-height:70vh;overflow:auto}
+.pmenu button,.pmenu a{display:flex;align-items:center;gap:10px;min-height:38px;width:100%;padding:7px 10px;border:0;background:none;text-align:left;color:var(--ink);text-decoration:none;border-radius:4px;cursor:pointer}
+.pmenu a:hover{background:#f2f5fa}.pmenu .cur{background:var(--blue-l)}.pmenu .dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}.pmenu small{color:var(--ink2);margin-left:auto;white-space:nowrap}
+.plist{border-radius:6px}.plist th{background:#fff}.plist td{padding:9px 10px}.plist tr.pr{cursor:pointer}.plist tr.grp td{color:var(--ink)}
+.chk{border-radius:4px;min-height:30px;padding:3px 10px 3px 8px}
+.muted{color:var(--ink3)}
+.dirtybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--amber-l);color:#7a4a00;padding:9px 18px;border-top:1px solid #efd9ab;font-weight:500}
+.lg-card{border-radius:8px;box-shadow:none}#loginOv{background:var(--navy)}
+#loginOv .btn{min-height:42px}#loginOv .f input{min-height:42px}
+
+a{color:var(--blue)}.btn{vertical-align:middle}.plist .avs{flex-wrap:nowrap}.plist td .avs{vertical-align:middle}
+.pcard{border-top-width:1px;border-top-color:var(--line)!important;border-radius:6px}.pcard:hover{border-color:var(--blue)!important}
+#gLeg{display:flex;gap:6px 16px;flex-wrap:wrap}
+.lk{font-size:12px;padding-left:26px;color:var(--ink2)}
+/* ═══════════ แผนงาน ═══════════ */
+.pstrip{display:flex;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);flex-shrink:0;min-height:46px}
+.tabs{display:flex;padding:0 8px}
+.tabs button{border:0;background:none;padding:0 14px;cursor:pointer;font-weight:500;color:var(--ink2);border-bottom:3px solid transparent;border-top:3px solid transparent;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}.tabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+/* ช่องสรุปแบบ title block ในแบบก่อสร้าง */
+.tblock{display:flex;margin-left:auto;border-left:1px solid var(--line)}
+.tblock>*{display:flex;flex-direction:column;justify-content:center;padding:3px 14px;border:0;border-right:1px solid var(--line);background:none;text-align:left;color:var(--ink);white-space:nowrap;line-height:1.25}
+.tblock>*:last-child{border-right:0}.tblock button{cursor:pointer}.tblock button:hover{background:var(--bg)}
+.tblock small{font-size:11.5px;color:var(--ink2)}.tblock b{font-weight:600;font-variant-numeric:tabular-nums}
+#v-schedule .bar{padding:8px 12px;gap:6px}
+#v-schedule .bar .inp,#v-schedule .bar .sel{min-height:34px}
+#gq{width:170px}.fon{border-color:var(--blue)!important;background:var(--blue-l)!important;font-weight:600}
+.zbar{display:flex;align-items:center;gap:14px;background:#fff;border-top:1px solid var(--line);padding:6px 12px;flex-shrink:0;min-height:48px}
+.zbar .legend{flex:1;font-size:12.5px}
+.zm{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.zm .g{display:inline-flex;border:1px solid var(--line2);border-radius:4px;overflow:hidden;background:#fff}
+.zm .g button{width:44px;height:36px;border:0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.zm .g button:hover{background:var(--blue-l);color:var(--blue)}.zm .g button:disabled{color:#b3bdc7;background:#fff;cursor:default}
+.zm .g select,.zm .g output{border:0;border-left:1px solid var(--line2);border-right:1px solid var(--line2);height:36px;background:#fff;min-width:96px;text-align:center;font-weight:600;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:0}
+#gwrap,#netwrap,#avGrid{touch-action:pan-x pan-y;overscroll-behavior:contain}
+#ggrid.gc .lrow,#ggrid.gc .lhead{grid-template-columns:40px 1fr 40px 84px}
+#ggrid.gc .lrow>:is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(8)),#ggrid.gc .lhead>:is(:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(8)){display:none}
+#ggrid.gm .lrow,#ggrid.gm .lhead{grid-template-columns:1fr 38px}
+#ggrid.gm .lrow>:is(:nth-child(1),:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(7),:nth-child(8)),#ggrid.gm .lhead>:is(:nth-child(1),:nth-child(3),:nth-child(4),:nth-child(5),:nth-child(7),:nth-child(8)){display:none}
+#ggrid{width:max-content;min-width:100%}
+.lrow{font-size:13px}.lhead{font-size:12px}.caret{width:16px;font-size:12px}
+.addsub{opacity:.0}.lrow:hover .addsub,.addsub:focus{opacity:1}
+/* แท็บในฟอร์มงาน */
+.ftabs{display:flex;border-bottom:1px solid var(--line);padding:0 10px;flex-shrink:0;overflow-x:auto}
+.ftabs button{border:0;background:none;padding:10px 12px;font-weight:500;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.ftabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.fpane{display:none}.fpane.on{display:block}
+details.adv{margin:4px 0 14px}details.adv>summary{cursor:pointer;color:var(--blue);font-weight:500;padding:6px 0}
+/* การ์ดโปรเจกต์ */
+.pc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:10px;position:relative}
+.pc:hover{border-color:var(--blue)}.pc .hd{display:flex;gap:10px;align-items:flex-start;padding-right:34px}
+.pc .hd .dot{width:12px;height:12px;border-radius:2px;margin-top:5px;flex-shrink:0}.pc .hd b{font-size:15px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .mo{position:absolute;top:8px;right:8px}.pc .ft{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:13px;color:var(--ink2)}
+.pc dl{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px}.pc dt{color:var(--ink2)}.pc dd{font-weight:500;font-variant-numeric:tabular-nums}
+.pbar{height:8px;background:var(--gray-l);position:relative;border-radius:2px}.pbar i{display:block;height:100%;border-radius:2px;background:var(--blue)}.pbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.prog{border-radius:2px}
+/* งานของฉัน */
+.mt{border-radius:5px}.mt .nm{font-size:15px}.mt .meta{font-size:13px}.mt .pr{font-size:13px}.mt .pr .mono{font-family:var(--sans);font-weight:600;font-variant-numeric:tabular-nums}
+.my .hd h2{font-size:18px}
+.pgt tr.off{display:none}
+.ph{display:none}
+.txz{display:flex;align-items:center;gap:10px;justify-content:space-between}
+
+/* ═══════════ จอแคบ / โทรศัพท์ ═══════════ */
+@media(max-width:1180px){.tblock .o2,.ddchip:not(.man),.top-r label,#userChip>span:not(.av):not(.pill){display:none}#userChip{padding-right:4px}}
+@media(max-width:1000px) and (min-width:701px){#side{width:56px}#side .tx,#side .rev,#nav .cnt,#sideT{display:none}.tblock .o1{display:none}#userChip span:not(.av):not(.pill){display:none}#userChip{padding-right:4px}}
+@media(max-width:700px){
+  body{flex-direction:column-reverse}
+  #side,body.rail #side{width:100%;height:auto;padding-bottom:env(safe-area-inset-bottom)}
+  #side .brand,#side .rev,#sideT,#nav hr{display:none}
+  #nav{flex-direction:row;gap:0;padding:0 4px;overflow:hidden}
+  #nav a,#nav button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:2px;height:56px;padding:0 2px;font-size:11.5px;border-radius:0}
+  #nav .tx,body.rail #side .tx{display:block}#nav a.on{background:none;color:#fff;box-shadow:inset 0 3px 0 #fff}
+  #nav .i{width:22px;height:22px}#nav a.mm{display:none!important}#navMore{display:flex!important}body.no-lead #navMore{display:none!important}
+  #nav .cnt{position:absolute;margin:2px 0 0 26px}
+  #shell{min-height:0}
+  #top{padding-left:12px;padding-right:10px;gap:4px}.top-r label,.ddchip:not(.man),#userChip>span:not(.av):not(.pill){display:none}
+  .top-r input#ddInp{width:128px;padding:5px 4px;font-size:13px!important}
+  #ddWrap{display:none!important}
+  #userChip{padding:3px;border:0;min-height:44px}#userChip .av{width:32px!important;height:32px!important;font-size:12px!important}
+  .psw{padding:6px 4px;margin-left:-4px;min-height:44px}.psw .cd,.psw .pill{display:none}
+  .view{padding:12px 12px 20px}
+  .inp,.sel,.f input,.f select,.f textarea,.mb input,.mb select,.mb textarea,#loginOv input{font-size:16px!important}
+  .btn,.inp,.sel,.f input,.f select{min-height:44px}.btn.s{min-height:40px;padding:4px 12px}.btn.ic{width:44px}
+  .chk{min-height:40px;padding:4px 12px}.vtog button,.segbtn button{min-height:42px}
+  .pmenu button,.pmenu a{min-height:46px}.mh .x{width:44px;height:44px}
+  .g2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr;gap:8px}.g4 .card{padding:10px 12px}
+  .bar{gap:8px}.bar .sp{display:none}
+  .modal-bg{padding:0;align-items:flex-end}.modal,.modal.sm,.modal.lg{width:100%;max-height:94vh;max-height:calc(94dvh / var(--z,1));border-radius:12px 12px 0 0}
+  .mb{padding:14px}.mf{padding:10px 14px calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}.mf .sp{display:none}.mf .btn.p,.mf .btn.g{flex:1}
+  .fr{grid-template-columns:1fr 1fr}.fr .f[style*="span 2"]{grid-column:1/-1!important}
+  .prow{grid-template-columns:1fr 74px 62px 44px}
+  .pstrip{flex-direction:column}.tabs{padding:0}.tabs button{flex:1;justify-content:center;min-height:44px;padding:0 6px}.tblock{margin:0;border-left:0;border-top:1px solid var(--line);overflow-x:auto}.tblock>*{flex:1 0 auto;padding:4px 12px}
+  #v-schedule .bar{flex-wrap:nowrap;overflow-x:auto;padding:7px 10px;scrollbar-width:none}#v-schedule .bar::-webkit-scrollbar{display:none}#v-schedule .bar>*{flex-shrink:0}#gq{width:130px}
+  .zbar{padding:6px 10px;justify-content:center}.zbar .legend{display:none}
+  .zm{width:100%;justify-content:center}.zm .g button{width:54px;height:46px}.zm .g select,.zm .g output{height:46px;font-size:15px!important;min-height:0}
+  .lrow{height:40px}
+  .xcard{flex-wrap:wrap}.xcard .btn{width:100%}.xcard .tx{flex:1 1 200px}
+  /* ตารางบุคลากร → การ์ด */
+  .tmt thead,.pgt thead{display:none}
+  .tmt tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.tmt td{border:0!important;padding:0!important;font-size:13px}
+  .tmt td:nth-child(1),.tmt td:nth-child(5),.tmt td:nth-child(6),.tmt td:nth-child(8){grid-column:1/-1}.tmt td:nth-child(7){display:none}.tmt td:nth-child(8){text-align:left!important;margin-top:4px}
+  .pgt tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.pgt tr.off{display:none}.pgt td{border:0!important;padding:0!important}.pgt td:first-child{grid-column:1/-1}
+  .pgt td:nth-child(2),.pgt td:nth-child(5),.pgt td:nth-child(6){display:none}.pgt td .inp{width:100%!important}.pgt td[data-l]::before{content:attr(data-l);font-size:12px;color:var(--ink2);display:block}
+  .ovt thead,.ptt thead,.ust thead{display:none}
+  .ovt tr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}.ovt td,.ptt td,.ust td{border:0!important;padding:0!important;text-align:left!important;background:none!important}
+  .ovt td:nth-child(1),.ovt td:nth-child(3){grid-column:1/-1}.ovt td:is(:nth-child(2),:nth-child(5),:nth-child(8),:nth-child(9)){display:none}
+  .ovt td:nth-child(4)::before{content:'SPI '}.ovt td:nth-child(6)::before{content:'คาดว่าเสร็จ '}.ovt td:nth-child(7)::before{content:'ช้า/เร็ว '}.ovt td:nth-child(7)::after{content:' วัน'}.ovt td::before,.ovt td::after{color:var(--ink2)}
+  .ptt tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 8px;border-bottom:1px solid var(--line)}.ptt td:nth-child(1),.ptt td:nth-child(3){grid-column:1/-1}.ptt td .inp{width:100%!important}.ptt td:nth-child(4){display:none}.ptt td:nth-child(5)::before{content:'ว่าง (วัน)';font-size:12px;color:var(--ink2)}.ptt td[colspan]{grid-column:1/-1}
+  .ust tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:14px 8px;border-bottom:1px solid var(--line2)}.ust td .inp,.ust td .sel{width:100%!important;max-width:none!important}.ust td:last-child,.ust .fw{grid-column:1/-1}.ust td:last-child .btn{min-width:48%}
+  .prow>*{min-width:0}.fpane .fr:first-child>.f{grid-column:1/-1}.fpane[data-k=prog] .fr:first-child>.f{grid-column:auto}
+  .ph{display:inline}
+  .txz .zm,.bar .zm{width:auto}
+  .av-wrap{max-height:none}
+  #toast{bottom:76px;width:max-content}
+  .my .hd{margin-bottom:6px}.mt{padding:12px}.mt .ac .btn{min-height:44px}
+}
+@media(max-width:380px){.top-r input#ddInp{width:112px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div id="top">
-  <div class="t1">
-    <div class="brand" title="Project &amp; Resource Integrated Management">PRIM<small class="tag">Project &amp; Resource Integrated Management</small><small>rev 24.12.26</small></div>
-    <a class="t1btn" id="projBtn" href="#projects" title="รายชื่อโปรเจกต์ทั้งหมด — เลือกเปิด สร้าง นำเข้า/ส่งออก">▦ <span>โปรเจกต์ทั้งหมด</span></a>
-    <div class="t1r">
-      <span id="syncChip" class="loc" title="กำลังโหลด…" aria-label="กำลังโหลด…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg><i></i></span>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-my" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></symbol>
+<symbol id="i-ov" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></symbol>
+<symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-gantt" viewBox="0 0 24 24"><path d="M4 6h8M8 12h9M13 18h7M3 3v18"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5"/><rect x="3" y="15" width="6" height="5"/><rect x="15" y="9.5" width="6" height="5"/><path d="M9 6.5h3v5.5h3M9 17.5h3V12"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.6-6 6-6s6 2.4 6 6M16 5.2a3.2 3.2 0 0 1 0 5.8M18 14.5c1.900.8 3 2.700 3 5.500"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.600"/><path d="M5 20c0-3.800 3-6.500 7-6.500s7 2.700 7 6.500"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-upd" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-rail" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M9 5v14M15.500 9.500L13 12l2.500 2.500"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></symbol>
+<symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a5 5 0 0 1 0 10H9M8 5L4 9l4 4"/></symbol>
+<symbol id="i-cols" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/><path d="M10 5v14M15 5v14"/></symbol>
+<symbol id="i-fold" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 12h8"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 12h8M12 8v8"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-cards" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+</defs></svg>
+<nav id="side" aria-label="เมนูหลัก">
+  <a class="brand" href="#" title="Project &amp; Resource Integrated Management"><svg class="mk" viewBox="0 0 22 22" aria-hidden="true"><path fill="#fff" d="M1 2h12v4H1z"/><path fill="#5fa0ea" d="M5 9h12v4H5z"/><path fill="#fff" d="M11 16h10v4H11z"/></svg><span class="tx">PRIM</span></a>
+  <div id="nav">
+    <a href="#my" data-v="my" class="gs-only" title="งานของฉัน"><svg class="i"><use href="#i-my"/></svg><span class="tx">งานของฉัน</span></a>
+    <a href="#dashboard" data-v="dashboard" class="need-full" title="ภาพรวมบริษัท"><svg class="i"><use href="#i-ov"/></svg><span class="tx">ภาพรวม</span></a>
+    <a href="#projects" data-v="projects" title="โปรเจกต์ทั้งหมด"><svg class="i"><use href="#i-proj"/></svg><span class="tx">โปรเจกต์</span></a>
+    <a href="#schedule" data-v="schedule" class="pj" title="แผนงานของโปรเจกต์ที่เปิดอยู่"><svg class="i"><use href="#i-gantt"/></svg><span class="tx">แผนงาน</span></a>
+    <hr class="need-lead">
+    <a href="#availability" data-v="availability" class="need-lead mm" title="ความว่างของทีม"><svg class="i"><use href="#i-cal"/></svg><span class="tx">ความว่างของทีม</span></a>
+    <a href="#team" data-v="team" class="need-full mm" title="บุคลากร"><svg class="i"><use href="#i-team"/></svg><span class="tx">บุคลากร</span></a>
+    <button id="navMore" onclick="openNavMore(event)"><svg class="i"><use href="#i-more"/></svg><span class="tx">เพิ่มเติม</span></button>
   </div>
-  <div class="t2">
-    <div id="projHead"></div>
-    <div class="top-r">
-      <label for="ddInp">Data Date</label>
-      <input type="date" id="ddInp" title="วันที่ข้อมูล (Data Date) — ค่าปกติ = วันปัจจุบัน"><span id="ddChip" class="ddchip"></span>
-    </div>
+  <button id="sideT" onclick="toggleRail()" aria-label="ย่อหรือขยายเมนู"><svg class="i"><use href="#i-rail"/></svg><span class="tx">ย่อเมนู</span></button>
+  <div class="rev">rev 25.12.26</div>
+</nav>
+<div id="shell">
+<header id="top">
+  <div id="projHead"></div>
+  <div class="top-r">
+    <span id="ddWrap" style="display:inline-flex;gap:8px;align-items:center"><label for="ddInp">Data Date</label>
+    <input type="date" id="ddInp" title="วันที่ข้อมูล (Data Date) — ค่าปกติ = วันปัจจุบัน"><span id="ddChip" class="ddchip"></span></span>
+    <span id="syncChip" class="loc" role="status" title="กำลังโหลด…" aria-label="กำลังโหลด…"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.500z"/><path d="M9.500 13.500l2 2 3.500-3.500"/></svg><i></i></span>
   </div>
-  <nav id="nav">
-    <a href="#my" data-v="my" class="gs-only">งานของฉัน</a>
-    <a href="#dashboard" data-v="dashboard" class="need-full">ภาพรวม</a>
-    <a href="#schedule" data-v="schedule" class="pj">แผนงาน</a>
-    <a data-act="team" class="pj need-plan" onclick="openProjTeam()" title="เลือกคนจากบุคลากรส่วนกลางเข้าทีมโครงการ">ทีมโครงการ</a>
-    <a data-act="export" class="pj" onclick="openExport()" title="ส่งออก Excel / MS Project / รายงาน PDF">ส่งออก / รายงาน</a>
-    <a data-act="settings" class="pj need-plan" onclick="if(proj())openProject(proj().id)" title="ชื่อ รหัส สี วันทำงาน วันหยุด">ตั้งค่าโปรเจกต์</a>
-    <span class="navsep need-lead"></span><span class="navgrp need-lead">ส่วนกลาง</span>
-    <a href="#availability" data-v="availability" class="need-lead">ความว่างของทีม</a>
-    <a href="#team" data-v="team" class="need-full">บุคลากร</a>
-  </nav>
-</div>
-
+</header>
 <div id="main">
   <!-- MY WORK -->
   <section class="view" id="v-my"></section>
@@ -296,48 +474,52 @@ body.no-plan .addsub{display:none}
 
   <!-- SCHEDULE -->
   <section class="view" id="v-schedule">
+    <div class="pstrip">
+      <div class="tabs"><button id="vGantt" onclick="setSchView('gantt')"><svg class="i"><use href="#i-gantt"/></svg>Gantt</button><button id="vNet" onclick="setSchView('net')"><svg class="i"><use href="#i-net"/></svg>แผนภาพงาน</button><button id="vDash" onclick="setSchView('dash')"><svg class="i"><use href="#i-ov"/></svg>Dashboard</button></div>
+      <div class="tblock" id="ptb"></div>
+    </div>
     <div class="bar">
-      <h2 id="schTitle">แผนงาน</h2>
-      <button class="btn p need-plan" onclick="openSummary()">＋ หัวข้องานใหญ่</button>
-      <button class="btn p need-plan" onclick="openTask()">＋ งานย่อย</button>
-      <button class="btn need-plan" onclick="openProgress()">⟳ อัปเดตความก้าวหน้า</button>
-      <button class="btn need-plan" onclick="openProjTeam()">👥 ทีมโครงการ</button>
-      <button class="btn need-plan" onclick="openCalendar()" title="ตรวจรายการแล้วลงนัดในปฏิทิน Google">📅 ลงปฏิทิน</button>
-      <button class="btn" onclick="collapseAll(true)" title="ย่อทุกหัวข้อ">⊟</button><button class="btn" onclick="collapseAll(false)" title="ขยายทุกหัวข้อ">⊞</button>
-      <button class="btn g" onclick="openExport()">↓ ส่งออกแผนงาน</button>
-      <span class="sp"></span>
-      <span class="segbtn"><button id="vGantt" onclick="setSchView('gantt')">▤ Gantt</button><button id="vNet" onclick="setSchView('net')">⧉ แผนภาพงาน</button><button id="vDash" onclick="setSchView('dash')">📊 Dashboard</button></span>
+      <button class="btn p need-plan" onclick="openProgress()"><svg class="i"><use href="#i-upd"/></svg>อัปเดตความก้าวหน้า</button>
+      <button class="btn need-plan" onclick="popMenu(event,ADD_MENU)" aria-haspopup="true"><svg class="i"><use href="#i-plus"/></svg>เพิ่มงาน<svg class="i"><use href="#i-chev"/></svg></button>
+      <span id="ganttCtl" style="display:inline-flex;gap:6px;align-items:center">
+        <input class="inp" id="gq" type="search" placeholder="ค้นหางาน" aria-label="ค้นหางาน">
+        <select class="sel" id="gf" aria-label="กรองงาน"><option value="">ทุกงาน</option><option value="open">ยังไม่เสร็จ</option><option value="late">ล่าช้า</option><option value="crit">วิกฤตที่ยังไม่เสร็จ</option><option value="mine">งานของฉัน</option></select>
+        <button class="btn ic" onclick="collapseAll(true)" title="ย่อทุกหัวข้อ" aria-label="ย่อทุกหัวข้อ"><svg class="i"><use href="#i-fold"/></svg></button><button class="btn ic" onclick="collapseAll(false)" title="ขยายทุกหัวข้อ" aria-label="ขยายทุกหัวข้อ"><svg class="i"><use href="#i-open"/></svg></button>
+        <button class="btn ic" id="gcBtn" onclick="toggleCols()" title="แสดงคอลัมน์แบบย่อ / แบบเต็ม" aria-label="แสดงคอลัมน์แบบย่อหรือแบบเต็ม"><svg class="i"><use href="#i-cols"/></svg></button>
+      </span>
       <span id="netCtl" class="hidden" style="display:inline-flex;gap:6px;align-items:center">
         <label class="chk" id="nLanes" onclick="event.preventDefault();netOpt('lanes',!(UI.net&&UI.net.lanes))">แบ่งตามหัวข้องานใหญ่</label>
         <label class="chk" id="nCrit" onclick="event.preventDefault();netOpt('critOnly',!(UI.net&&UI.net.critOnly))">เฉพาะสายงานวิกฤต</label>
-        <select class="sel" id="nScale" onchange="netOpt('scale',+this.value)"><option value="0.6">60%</option><option value="0.8">80%</option><option value="1">100%</option><option value="1.25">125%</option></select>
-        <button class="btn" onclick="exportNetPNG()">↓ PNG</button></span>
-      <span id="ganttCtl" style="display:inline-flex;gap:8px;align-items:center">
-      <div class="legend">
-        <span><i style="background:#8fb1f7"></i>แผน</span>
-        <span><i style="background:#f08b96"></i>วิกฤต</span>
-        <span><i style="background:var(--green)"></i>จริง</span>
-        <span><i style="background:repeating-linear-gradient(90deg,var(--purple) 0 4px,transparent 4px 7px)"></i>คาดการณ์</span>
-      </div>
-      <label class="lbl">ซูม</label>
-      <select class="sel" id="zoomSel"><option value="8">ไตรมาส</option><option value="14">เดือน</option><option value="24" selected>สัปดาห์</option><option value="36">วัน</option></select></span>
+        <button class="btn" onclick="exportNetPNG()"><svg class="i"><use href="#i-down"/></svg>PNG</button></span>
+      <span class="sp"></span>
+      <button class="btn need-plan" onclick="openProjTeam()"><svg class="i"><use href="#i-team"/></svg>ทีม</button>
+      <button class="btn need-plan" onclick="openCalendar()" title="ตรวจรายการแล้วลงนัดในปฏิทิน Google"><svg class="i"><use href="#i-cal"/></svg>ลงปฏิทิน</button>
+      <button class="btn" onclick="openExport()" title="Excel / MS Project / PDF / PNG"><svg class="i"><use href="#i-down"/></svg>ส่งออก</button>
+      <button class="btn need-plan" onclick="if(proj())openProject(proj().id)"><svg class="i"><use href="#i-gear"/></svg>ตั้งค่า</button>
     </div>
     <div id="gwrap"><div id="ggrid"></div></div>
     <div id="netwrap" class="hidden" style="flex:1;overflow:auto;background:#fff"></div>
     <div id="dashwrap" class="hidden" style="flex:1;overflow:auto;padding:14px 16px;background:var(--bg)"></div>
+    <div class="zbar" id="zbar">
+      <div class="legend"><span id="gLeg"><span><i style="background:#8fb1f7"></i>แผน</span> <span><i style="background:#f08b96"></i>วิกฤต</span> <span><i style="background:var(--green)"></i>จริง</span> <span><i style="background:repeating-linear-gradient(90deg,var(--purple) 0 4px,transparent 4px 7px)"></i>คาดการณ์</span> <span><i style="background:var(--navy);width:2px;height:13px"></i>วันนี้</span></span></div>
+      <span class="zm" role="group" aria-label="ซูม"><button class="btn" id="zToday" onclick="goToday()">วันนี้</button>
+        <span class="g"><button onclick="zoomBy(-1)" id="zOut" aria-label="ซูมออก" title="ซูมออก"><svg class="i"><use href="#i-minus"/></svg></button>
+        <select id="zoomSel" aria-label="ระดับซูม"></select><button onclick="zoomBy(1)" id="zIn" aria-label="ซูมเข้า" title="ซูมเข้า"><svg class="i"><use href="#i-plus"/></svg></button></span>
+        <button class="btn" onclick="zoomFit()" title="ย่อให้เห็นทั้งแผนในจอเดียว"><svg class="i"><use href="#i-fit"/></svg>พอดีจอ</button></span>
+    </div>
   </section>
 
   <!-- AVAILABILITY -->
   <section class="view" id="v-availability">
     <div class="bar">
-      <h2>ความว่างของทีม (รวมหลายโปรเจกต์)</h2>
-      <span class="sp"></span>
       <label class="lbl">ตั้งแต่</label><input type="date" class="inp" id="avFrom">
       <label class="lbl">ถึง</label><input type="date" class="inp" id="avTo">
       <button class="btn s" onclick="shiftAv(-7)">◀ 7 วัน</button>
       <button class="btn s" onclick="shiftAv(7)">7 วัน ▶</button>
       <label class="chk" id="hideSunChk"><input type="checkbox" id="hideSun" style="display:none">ซ่อนวันอาทิตย์</label>
-      <button class="btn" onclick="exportAvCSV()">↓ CSV</button>
+      <span class="sp"></span>
+      <span class="zm" role="group" aria-label="ซูมตาราง"><span class="g"><button onclick="zoomBy(-1)" id="avzO" aria-label="ซูมออก" title="ซูมออก"><svg class="i"><use href="#i-minus"/></svg></button><output id="avzV">100%</output><button onclick="zoomBy(1)" id="avzI" aria-label="ซูมเข้า" title="ซูมเข้า"><svg class="i"><use href="#i-plus"/></svg></button></span></span>
+      <button class="btn" onclick="exportAvCSV()"><svg class="i"><use href="#i-down"/></svg>CSV</button>
     </div>
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -379,6 +561,8 @@ body.no-plan .addsub{display:none}
   <section class="view" id="v-projects"></section>
 </div>
 
+</div><!-- /shell -->
+
 <!-- drawer: availability cell detail -->
 <div id="drawer">
   <div class="mh"><span id="drTitle">—</span><button class="x" onclick="closeDrawer()">×</button></div>
@@ -386,8 +570,8 @@ body.no-plan .addsub{display:none}
 </div>
 
 <!-- modal host -->
-<div class="modal-bg" id="mbg"><div class="modal" id="mdl"></div></div>
-<div id="toast"></div>
+<div class="modal-bg" id="mbg"><div class="modal" id="mdl" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
 <input type="file" id="fileImp" accept=".json,application/json" class="hidden">
 
 <script>
@@ -420,7 +604,7 @@ function dateRange(a,b){const out=[];if(!a||!b||a>b)return out;let c=a,g=0;while
 let DB={projects:[],members:[]};
 let UI={view:'dashboard',activeId:null,avSel:null,hideSun:false,zoom:24,selTask:null,collapsed:{},rpt:null};
 try{const u=JSON.parse(localStorage.getItem('siriprim_ui')||'{}');Object.assign(UI,u);}catch(e){}
-function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,pView:UI.pView,pSort:UI.pSort,pGrpOff:UI.pGrpOff,img:UI.img,ttl:UI.ttl,ttlHist:UI.ttlHist,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
+function saveUI(){try{localStorage.setItem('siriprim_ui',JSON.stringify({activeId:UI.activeId,avSel:UI.avSel,hideSun:UI.hideSun,zoom:UI.zoom,rail:UI.rail,gcomp:UI.gcomp,avz:UI.avz,txt:UI.txt,collapsed:UI.collapsed,rpt:UI.rpt,schView:UI.schView,pView:UI.pView,pSort:UI.pSort,pGrpOff:UI.pGrpOff,img:UI.img,ttl:UI.ttl,ttlHist:UI.ttlHist,net:UI.net,dashFin:UI.dashFin,dashPer:UI.dashPer}));}catch(e){}}
 const proj=()=>DB.projects.find(p=>p.id===UI.activeId)||DB.projects[0]||null;
 const memberById=id=>DB.members.find(m=>m.id===id);
 const isActiveM=m=>m&&m.active!==false;
@@ -723,14 +907,12 @@ function viewOK(v){if(v==='my')return Store.mode==='gs';if(v==='dashboard'||v===
 const homeView=()=>Store.mode==='gs'&&(!isFull())?'my':'dashboard';
 function route(){const h=(location.hash||'').slice(1);UI.view=VIEWS.includes(h)&&(!Store.loaded||viewOK(h))?h:homeView();applyPerm();
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',!!a.dataset.v&&a.dataset.v===UI.view));
-  $('projBtn').classList.toggle('on',UI.view==='projects');
+  applyShell();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+UI.view));
   closeDrawer();renderView();}
 window.addEventListener('hashchange',route);
 function renderTop(){
-  const p=proj(),h=$('projHead');
-  h.innerHTML=p?`<span class="dot" style="background:${p.color}"></span><span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>${p.code?`<span class="cd">${esc(p.code)}</span>`:''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>`
-    :`<span class="none">${DB.projects.length?'ยังไม่ได้เลือกโปรเจกต์ — ':'ยังไม่มีโปรเจกต์'+(isFull()?' — ':'')}<a href="#projects">${DB.projects.length?'เลือกจากโปรเจกต์ทั้งหมด':isFull()?'สร้างโปรเจกต์':''}</a></span>`;
+  const p=proj();renderHead();
   document.querySelectorAll('#nav a.pj').forEach(a=>a.classList.toggle('dis',!p));
   $('ddInp').value=DD();$('ddInp').disabled=!p;renderDDChip();applyPerm();
 }
@@ -780,27 +962,26 @@ function avatar(m,sz){if(!m)return '';return `<span class="av" style="background
 function avatars(ids,sz){return `<span class="avs">${(ids||[]).map(memberById).filter(Boolean).map(m=>avatar(m,sz)).join('')}</span>`;}
 
 /* ═══════════════ GANTT ═══════════════ */
-const LEFTW=580,RH=30;
-$('zoomSel').onchange=e=>{UI.zoom=+e.target.value;saveUI();renderGantt();};
+const RH0=30;
 function toggleCollapse(id,ev){if(ev)ev.stopPropagation();const p=proj();UI.collapsed=UI.collapsed||{};const a=UI.collapsed[p.id]=UI.collapsed[p.id]||[];const k=a.indexOf(id);k>=0?a.splice(k,1):a.push(id);saveUI();renderGantt();}
 function collapseAll(on){const p=proj();if(!p)return;UI.collapsed=UI.collapsed||{};UI.collapsed[p.id]=on?p.tasks.filter(isSum).map(t=>t.id):[];saveUI();renderGantt();}
-function visibleRows(p){const TR=tree(p);const col=new Set(((UI.collapsed||{})[p.id])||[]);const out=[];const hidden=new Set();
+function visibleRows(p){const TR=tree(p);if(GF.q||GF.f)return gfRows(p,TR);const col=new Set(((UI.collapsed||{})[p.id])||[]);const out=[];const hidden=new Set();
   TR.rows.forEach(r=>{const par=r.t.parent;if(par!=null&&(hidden.has(par)||col.has(par))){hidden.add(r.t.id);return;}out.push(r);});return out;}
 function renderGantt(){
   const vw=['net','dash'].includes(UI.schView)?UI.schView:'gantt',net=vw==='net',dash=vw==='dash';
   $('vGantt').classList.toggle('on',vw==='gantt');$('vNet').classList.toggle('on',net);$('vDash').classList.toggle('on',dash);
   $('netCtl').classList.toggle('hidden',!net);$('ganttCtl').style.display=vw==='gantt'?'inline-flex':'none';$('gwrap').classList.toggle('hidden',vw!=='gantt');$('netwrap').classList.toggle('hidden',!net);$('dashwrap').classList.toggle('hidden',!dash);
-  if(dash){const p0=proj();if(p0)$('schTitle').textContent=(p0.code?p0.code+' · ':'')+p0.name;renderPDash();return;}
-  if(net){UI.net=UI.net||{lanes:true,critOnly:false,scale:1};$('nLanes').classList.toggle('on',!!UI.net.lanes);$('nCrit').classList.toggle('on',!!UI.net.critOnly);$('nScale').value=String(UI.net.scale);
-    const p0=proj();if(p0)$('schTitle').textContent=(p0.code?p0.code+' · ':'')+p0.name;renderNetwork();return;}
-  const p=proj();const grid=$('ggrid');$('zoomSel').value=String(UI.zoom);
+  renderPtb();zoomUI();if(dash){renderPDash();return;}
+  if(net){UI.net=UI.net||{lanes:true,critOnly:false,scale:1};$('nLanes').classList.toggle('on',!!UI.net.lanes);$('nCrit').classList.toggle('on',!!UI.net.critOnly);
+    renderNetwork();return;}
+  const p=proj();const grid=$('ggrid');
   if(!p){grid.style.display='block';grid.innerHTML='';noProject(grid);return;}
   grid.style.display='grid';
-  $('schTitle').textContent=(p.code?p.code+' · ':'')+p.name;
+  const LEFTW=leftW(),RH=isPhone()?40:RH0;grid.className=isPhone()?'gm':gCompact()?'gc':'';$('gcBtn').classList.toggle('hidden',isPhone());$('gq').classList.toggle('fon',!!GF.q);$('gf').classList.toggle('fon',!!GF.f);
   const S=sched(p),dd=DD(),CW=UI.zoom;
   const rows=visibleRows(p);
   const d0=addDays(S.minD<dd?S.minD:dd,-3);let d1=addDays([S.maxD,S.forecastFinish,dd].sort().pop(),14);
-  const nd=Math.max(30,diffDays(d0,d1)+1),W=nd*CW,Hh=rows.length*RH;
+  $('gwrap').dataset.d0=d0;const nd=Math.max(30,diffDays(d0,d1)+1),W=nd*CW,Hh=rows.length*RH;
   const X=d=>diffDays(d0,d)*CW;
   let mon='',day='';let cur=d0;
   for(let i=0;i<nd;){const dt=pd(cur);const left=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()-dt.getDate()+1;const n=Math.min(left,nd-i);
@@ -814,9 +995,9 @@ function renderGantt(){
     if(pd(d).getDay()===1)bg+=`<line x1="${i*CW}" y1="0" x2="${i*CW}" y2="${Hh}" stroke="#eceef2"/>`;}
   const rowOf={};rows.forEach((r,i)=>rowOf[r.t.id]=i);
   rows.forEach((row,r)=>{
-    const t=row.t,i=S.info[t.id],y=r*RH;
-    if(isSum(t))bg+=`<rect x="0" y="${y}" width="${W}" height="${RH}" fill="#f7f8fb"/>`;
-    bg+=`<line x1="0" y1="${y+RH}" x2="${W}" y2="${y+RH}" stroke="#f0f1f4"/>`;
+    const t=row.t,i=S.info[t.id],y0=r*RH,y=y0+(RH-RH0)/2;
+    if(isSum(t))bg+=`<rect x="0" y="${y0}" width="${W}" height="${RH}" fill="#f7f8fb"/>`;
+    bg+=`<line x1="0" y1="${y0+RH}" x2="${W}" y2="${y0+RH}" stroke="#f0f1f4"/>`;
     if(!i||i.cyc){bars+=`<text x="6" y="${y+19}" font-size="11" fill="#d93a4a">⚠ วนซ้ำ</text>`;return;}
     if(i.empty){bars+=`<text x="${X(dd)+8}" y="${y+19}" font-size="11" fill="#98a1b2">ยังไม่มีงานย่อย</text>`;return;}
     if(isSum(t)){const bx=X(i.s),bw=(diffDays(i.s,i.f)+1)*CW;
@@ -839,36 +1020,36 @@ function renderGantt(){
   });
   rows.forEach(({t})=>{if(isSum(t))return;const i=S.info[t.id];if(!i||i.cyc)return;(t.preds||[]).forEach(r=>{const pi=S.info[r.id];if(!pi||pi.cyc||pi.sum||rowOf[r.id]==null)return;
     const fromEnd=r.type==='FS'||r.type==='FF',toEnd=r.type==='FF'||r.type==='SF';
-    const x1=fromEnd?X(pi.pf)+CW:X(pi.ps),y1=rowOf[r.id]*RH+11,x2=toEnd?X(i.pf)+CW:X(i.ps),y2=rowOf[t.id]*RH+11;
+    const x1=fromEnd?X(pi.pf)+CW:X(pi.ps),y1=rowOf[r.id]*RH+(RH-RH0)/2+11,x2=toEnd?X(i.pf)+CW:X(i.ps),y2=rowOf[t.id]*RH+(RH-RH0)/2+11;
     const mx=fromEnd?x1+6:x1-6;const col=i.crit&&pi.crit?'#e35d6c':'#9aa6bd';
     arrows+=`<path d="M${x1} ${y1}H${mx}V${y2}H${toEnd?x2+1:x2-1}" fill="none" stroke="${col}" stroke-width="1" marker-end="url(#ah${col==='#e35d6c'?'r':''})"/>`;});});
   const tl=(d,c,dash)=>d>=d0&&d<=d1?`<line x1="${X(d)+CW/2}" y1="0" x2="${X(d)+CW/2}" y2="${Hh}" stroke="${c}" stroke-width="1.5" ${dash?'stroke-dasharray="4 3"':''}/>`:'';
   const svg=`<svg id="gsvg" width="${W}" height="${Math.max(Hh,1)}" style="display:block">
     <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6z" fill="#9aa6bd"/></marker>
     <marker id="ahr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6z" fill="#e35d6c"/></marker></defs>
-    ${bg}${tl(todayStr(),'#d93a4a')}${dd!==todayStr()?tl(dd,'#d98a00',1):''}${arrows}${bars}</svg>`;
+    ${bg}${tl(todayStr(),'#14293d')}${dd!==todayStr()?tl(dd,'#d98a00',1):''}${arrows}${bars}</svg>`;
   const col=new Set(((UI.collapsed||{})[p.id])||[]);
   const left=rows.map(({t,level,num,kids})=>{const i=S.info[t.id]||{};const sm=isSum(t);const ind=8+level*16;
     const caret=sm?`<span class="caret" onclick="toggleCollapse(${t.id},event)">${col.has(t.id)?'▸':'▾'}</span>`:'<span class="caret"></span>';
     const nm=`${caret}${!sm&&i.crit&&tp(t)<100?'<span class="crit">●</span> ':''}${t.wbs&&t.wbs!==num?'<span class="wbs">'+esc(t.wbs)+'</span>':''}${esc(t.name)}`;
-    return `<div class="lrow${sm?' sum':''}${UI.selTask===t.id?' sel':''}" onclick="${sm?'openSummary':'openTask'}(${t.id})" title="${esc(t.name)}">
+    return `<div class="lrow${sm?' sum':''}${UI.selTask===t.id?' sel':''}" role="button" tabindex="0" onclick="${sm?'openSummary':'openTask'}(${t.id})" title="${esc(t.name)}">
     <div class="num muted" style="text-align:left">${num}</div><div class="nm" style="padding-left:${ind}px">${nm}${sm?`<span class="addsub" title="เพิ่มงานย่อยในหัวข้อนี้" onclick="event.stopPropagation();openTask(null,${t.id})">＋</span>`:''}</div>
     <div class="num">${i.ps?(sm?i.dur:t.dur):sm?'—':t.dur}</div><div class="num">${i.s?fmtS(i.s):'—'}</div><div class="num">${i.f?fmtS(i.f):'—'}</div>
     <div class="num">${sm?(i.empty?'—':Math.round(i.pct)):tp(t)}</div><div ${sm?'':`class="asg" onclick="event.stopPropagation();openAssign(${t.id})" title="คลิกเพื่อมอบหมายผู้รับผิดชอบ"`}>${sm?'':(t.assignees.length?avatars(t.assignees,18):canPlan(p)?'<span class="muted" style="font-size:11px">＋ มอบหมาย</span>':'<span class="muted">—</span>')}</div><div class="num ${i.tf<0?'c-red':''}">${sm||i.tf==null?'—':i.tf}</div></div>`;}).join('');
   grid.style.gridTemplateColumns=LEFTW+'px '+W+'px';
   grid.innerHTML=`<div class="g-corner" style="height:52px"><div class="lhead"><div>#</div><div>ชื่องาน</div><div class="num">วัน</div><div class="num">เริ่ม</div><div class="num">เสร็จ</div><div class="num">%</div><div>ผู้รับผิดชอบ</div><div class="num">TF</div></div></div>
     <div class="g-head" style="position:sticky;height:52px"><div style="position:relative;width:${W}px;height:52px">${mon}${day}</div></div>
-    <div class="g-left">${left||'<div class="empty">ยังไม่มีงาน — เริ่มจาก "＋ หัวข้องานใหญ่" แล้วเพิ่มงานย่อย</div>'}</div>
+    <div class="g-left">${left||((GF.q||GF.f)?'<div class="empty" style="padding:24px 12px">ไม่มีงานที่ตรงกับตัวกรอง<br><button class="btn s" style="margin-top:10px" onclick="GF.q=$(\'gq\').value=\'\';setGf(\'\')">แสดงทุกงาน</button></div>':'<div class="empty" style="padding:24px 12px">ยังไม่มีงานในแผน'+(canPlan(p)?'<br>กด "เพิ่มงาน" เพื่อเริ่มจากหัวข้องานใหญ่':'')+'</div>')}</div>
     <div style="position:relative">${svg}</div>`;
-  if(!renderGantt._scrolled){renderGantt._scrolled=true;requestAnimationFrame(()=>{$('gwrap').scrollLeft=Math.max(0,X(dd)-200);});}
+  if(!renderGantt._scrolled){renderGantt._scrolled=true;requestAnimationFrame(()=>{$('gwrap').scrollLeft=Math.max(0,X(dd)-($('gwrap').clientWidth-leftW())/3);});}
 }
 
 /* ═══════════════ MODAL HELPERS ═══════════════ */
 let modalClose=null;
-function openModal(html,size,onClose){const m=$('mdl');m.className='modal'+(size?' '+size:'');m.innerHTML=html;$('mbg').classList.add('open');modalClose=onClose||null;}
+function openModal(html,size,onClose){const m=$('mdl');if(!mKeep)mDirty=false;mKeep=false;closePMenu();m.className='modal'+(size?' '+size:'');m.innerHTML=html;$('mbg').classList.add('open');modalClose=onClose||null;const h=m.querySelector('.mh');if(h)m.setAttribute('aria-label',h.childNodes[0]&&h.childNodes[0].textContent||'');m.querySelectorAll('.mh .x').forEach(x=>x.setAttribute('aria-label','ปิด'));}
 function closeModal(){document.querySelectorAll('.slotpop').forEach(x=>x.remove());$('mbg').classList.remove('open');$('mdl').innerHTML='';if(modalClose){const f=modalClose;modalClose=null;f();}}
-$('mbg').addEventListener('mousedown',e=>{if(e.target.id==='mbg')closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('mbg').classList.contains('open'))closeModal();else closeDrawer();}});
+$('mbg').addEventListener('mousedown',e=>{if(e.target.id==='mbg')tryClose();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('mbg').classList.contains('open'))tryClose();else closeDrawer();}});
 function askConfirm(msg,okText,cb){
   openModal(`<div class="mh">ยืนยัน<button class="x" onclick="closeModal()">×</button></div><div class="mb">${msg}</div>
   <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn d" id="cfOk">${okText||'ยืนยัน'}</button></div>`,'sm');
@@ -883,7 +1064,7 @@ function openTask(id,parentId){
   const t=id!=null?p.tasks.find(x=>x.id===id):null;
   if(!canPlan(p)){if(t&&!isSum(t))openTaskView(p.id,t.id);return;}
   if(t&&isSum(t)){openSummary(id);return;}draftBase=t?clone(t):null;
-  draftIsNew=!t;UI.selTask=t?t.id:null;
+  draftIsNew=!t;UI.tTab=t?UI.tTab||'plan':'plan';UI.selTask=t?t.id:null;
   const par=parentId!==undefined?parentId:(UI.lastParent!==undefined&&p.tasks.some(x=>x.id===UI.lastParent&&isSum(x))?UI.lastParent:lastSummaryId(p));
   draft=t?clone(t):{id:p.nextTask,type:'task',parent:par??null,name:'',wbs:'',dur:5,plannedStart:'',actualStart:'',actualFinish:'',pct:0,weight:'',note:'',preds:[],assignees:[],daily:{},slots:['AM','PM'],pslots:{}};
   if(!draft.slots)draft.slots=['AM','PM'];if(!draft.pslots)draft.pslots={};
@@ -902,42 +1083,46 @@ function renderTaskModal(){
     <button class="btn d s" onclick="draft.preds.splice(${k},1);renderTaskModal()">✕</button></div>`).join('');
   const chips=(projTeam(p).map(({m,role})=>`<span class="chk${t.assignees.includes(m.id)?' on':''}" onclick="toggleDefault('${esc(m.id)}')"><span class="dot" style="background:${m.color}"></span>${esc(m.name)}${role||m.role?`<span class="muted" style="font-size:11px">${esc(role||m.role)}</span>`:''}</span>`).join('')||'<span class="muted">โครงการนี้ยังไม่มีทีม — ดึงคนจากบุคลากรส่วนกลางได้ที่ช่องด้านขวา</span>')+poolPicker(p,mid=>{captureDraft();ensureInTeam(proj(),mid);persistProject(proj());if(!draft.assignees.includes(mid))draft.assignees.push(mid);renderTaskModal();toast('เพิ่มเข้าทีมโครงการแล้ว');});
   const parOpts=`<option value="">— ไม่อยู่ภายใต้หัวข้อใด —</option>`+summaryOptions(p).map(r=>`<option value="${r.t.id}"${r.t.id===t.parent?' selected':''}>${' '.repeat(r.level)}${esc(r.num+' '+r.t.name)}</option>`).join('');
+  const tb=UI.tTab||'plan',pn=k=>`<div class="fpane${tb===k?' on':''}" data-k="${k}">`;const old=$('t_name')&&document.querySelector('#mdl .mb');const sc=old?old.scrollTop:0,advOpen=$('t_adv')?$('t_adv').open:false;mKeep=!!old;
   openModal(`<div class="mh">${draftIsNew?'เพิ่มงานย่อย':'แก้ไขงานย่อย'}<button class="x" onclick="closeModal()">×</button></div>
-  <div class="mb">
-    <div class="fr"><div class="f" style="grid-column:span 2"><label>ชื่องาน</label><input id="t_name" value="${esc(t.name)}" placeholder="เช่น งานเทคอนกรีตพื้นชั้น 2"></div>
+  <div class="ftabs" role="tablist">${[['plan','งานและกำหนดเวลา'],['prog','ความก้าวหน้า'],['ppl','ผู้รับผิดชอบ'+(t.assignees.length?' ('+t.assignees.length+')':'')]].map(([k,l])=>`<button role="tab" data-k="${k}" class="${tb===k?'on':''}" aria-selected="${tb===k}" onclick="setTTab('${k}')">${l}</button>`).join('')}</div>
+  <div class="mb"><div id="t_info">${infoBanner(inf)}</div>
+    ${pn('plan')}<div class="fr"><div class="f" style="grid-column:span 2"><label>ชื่องาน</label><input id="t_name" value="${esc(t.name)}" placeholder="เช่น งานเทคอนกรีตพื้นชั้น 2"></div>
       <div class="f"><label>อยู่ภายใต้หัวข้องานใหญ่</label><select id="t_par">${parOpts}</select></div></div>
     <div class="fr">
-      <div class="f"><label>ชื่อย่องาน (ใช้ลงปฏิทิน)</label><input id="t_abbr" maxlength="30" value="${esc(t.abbr||'')}" placeholder="เช่น รวบรวมแบบ"></div>
-      <div class="f"><label>รหัส WBS (ไม่บังคับ)</label><input id="t_wbs" value="${esc(t.wbs)}" placeholder="1.2"></div>
       <div class="f"><label>ระยะเวลา (วันทำงาน, 0 = Milestone)</label><input id="t_dur" type="number" min="0" value="${t.dur}" onchange="refreshDG()"></div>
       <div class="f"><label title="ไม่มีงานก่อนหน้า = เริ่มวันนี้ตามแผน · มีงานก่อนหน้า = เริ่มไม่ก่อนวันนี้">วันที่วางแผนเริ่ม (ไม่บังคับ)</label><input id="t_ps" type="date" value="${t.plannedStart}" onchange="refreshDG()"></div>
-      <div class="f"><label>น้ำหนักงาน (ว่าง = ใช้ระยะเวลา)</label><input id="t_w" type="number" min="0" value="${t.weight}"></div>
     </div>
-    <div class="fr">
+    <div class="sec">งานก่อนหน้า (Predecessors) <span class="muted">FS = เสร็จ→เริ่ม · SS = เริ่ม→เริ่ม · FF = เสร็จ→เสร็จ · SF = เริ่ม→เสร็จ · Lag เป็นวันทำงาน</span></div>
+    ${preds}${others.length?'<button class="btn s" onclick="addPred()">＋ เพิ่มงานก่อนหน้า</button>':'<span class="muted">ยังไม่มีงานอื่นให้เลือก</span>'}
+    <div class="fr" style="margin-top:12px"><div class="f" style="grid-column:1/-1"><label>หมายเหตุ</label><textarea id="t_note">${esc(t.note)}</textarea></div></div>
+    <details class="adv" id="t_adv"${advOpen?' open':''}><summary>ตัวเลือกเพิ่มเติม (ชื่อย่อ, WBS, น้ำหนักงาน)</summary><div class="fr">
+      <div class="f"><label>ชื่อย่องาน (ใช้ลงปฏิทิน)</label><input id="t_abbr" maxlength="30" value="${esc(t.abbr||'')}" placeholder="เช่น รวบรวมแบบ"></div>
+      <div class="f"><label>รหัส WBS (ไม่บังคับ)</label><input id="t_wbs" value="${esc(t.wbs)}" placeholder="1.2"></div>
+      <div class="f"><label>น้ำหนักงาน (ว่าง = ใช้ระยะเวลา)</label><input id="t_w" type="number" min="0" value="${t.weight}"></div>
+    </div></details></div>
+    ${pn('prog')}    <div class="fr">
       <div class="f"><label>วันเริ่มจริง</label><input id="t_as" type="date" value="${t.actualStart}" onchange="refreshDG()"></div>
       <div class="f"><label>วันเสร็จจริง</label><input id="t_af" type="date" value="${t.actualFinish}" onchange="refreshDG()"></div>
       <div class="f"><label>ความก้าวหน้าสะสม (%)</label><input id="t_pct" type="number" min="0" max="100" value="${t.pct}" onchange="refreshDG()"${hasDP(t)?' readonly title="คำนวณจาก % รายวัน"':''}></div>
     </div>
     <div class="sec">ความก้าวหน้ารายวัน <span class="muted">กรอก % ที่ทำได้ในแต่ละวัน — ใช้คำนวณ % สะสมและเส้น S-Curve (จริง)</span></div>
     <div id="dpHost">${dpGrid(tmp,t)}</div>
-    <div id="t_info">${infoBanner(inf)}</div>
-    <div class="sec">งานก่อนหน้า (Predecessors) <span class="muted">FS = เสร็จ→เริ่ม · SS = เริ่ม→เริ่ม · FF = เสร็จ→เสร็จ · SF = เริ่ม→เสร็จ · Lag เป็นวันทำงาน</span></div>
-    ${preds}${others.length?'<button class="btn s" onclick="addPred()">＋ เพิ่มงานก่อนหน้า</button>':'<span class="muted">ยังไม่มีงานอื่นให้เลือก</span>'}
-    <div class="sec">ผู้รับผิดชอบหลัก <span class="muted">เลือกจากทีมโครงการ — ใช้เป็นค่าเริ่มต้นทุกวันของงาน · ต้องการคนเพิ่ม ดึงจากบุคลากรส่วนกลางได้</span></div>
+    ${typeof plogHtml==='function'?plogHtml(t):''}</div>
+    ${pn('ppl')}<div class="sec">ผู้รับผิดชอบหลัก <span class="muted">เลือกจากทีมโครงการ — ใช้เป็นค่าเริ่มต้นทุกวันของงาน · ต้องการคนเพิ่ม ดึงจากบุคลากรส่วนกลางได้</span></div>
     <div class="chk-list">${chips}</div>
     <div class="sec">ช่วงเวลาทำงานต่อวัน <span class="muted">ค่าเริ่มต้นของงานนี้ — ปรับเป็นรายคน/รายวันได้ในตารางด้านล่าง (โหมด "ช่วงเวลา")</span></div>
     <div class="chk-list">${SLOT_KEYS.map(k=>`<span class="chk${taskSlots(t).includes(k)?' on':''}" onclick="toggleTaskSlot('${k}')"><b>${SLOTS[k].s}</b> ${SLOTS[k].l} <span class="muted mono" style="font-size:11px">${SLOTS[k].from}–${SLOTS[k].to}</span></span>`).join('')}</div>
     <div class="sec">ผู้รับผิดชอบรายวัน <span class="muted">คลิกช่องเพื่อเพิ่ม/ถอดคนในวันนั้น · กรอบส้ม = แก้จากค่าเริ่มต้น · จุดแดง = วันนั้นติดงานอื่นอยู่แล้ว</span>
       ${Object.keys(t.daily).length?'<button class="btn s" style="margin-left:auto" onclick="captureDraft();draft.daily={};renderTaskModal()">รีเซ็ตเป็นค่าเริ่มต้น</button>':''}</div>
     <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;font-size:12px"><span class="muted">คลิกช่องในตารางเพื่อ:</span>
-      <span class="chk${(UI.dgMode||'assign')==='assign'?' on':''}" onclick="UI.dgMode='assign';refreshDG();this.parentNode.querySelectorAll('.chk').forEach((c,i)=>c.classList.toggle('on',i===0))">👤 มอบหมาย/ถอดคน</span>
-      <span class="chk${UI.dgMode==='slot'?' on':''}" onclick="UI.dgMode='slot';refreshDG();this.parentNode.querySelectorAll('.chk').forEach((c,i)=>c.classList.toggle('on',i===1))">🕘 กำหนดช่วงเวลา</span>
+      <span class="chk${(UI.dgMode||'assign')==='assign'?' on':''}" onclick="UI.dgMode='assign';refreshDG();this.parentNode.querySelectorAll('.chk').forEach((c,i)=>c.classList.toggle('on',i===0))"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> มอบหมาย/ถอดคน</span>
+      <span class="chk${UI.dgMode==='slot'?' on':''}" onclick="UI.dgMode='slot';refreshDG();this.parentNode.querySelectorAll('.chk').forEach((c,i)=>c.classList.toggle('on',i===1))"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> กำหนดช่วงเวลา</span>
       <span class="muted">· ในช่อง: ช = เช้า 9–13 · บ = บ่าย 14–18 · O = OT 18–20</span></div>
-    <div id="dgHost">${dailyGrid(tmp,t,inf)}</div>
-    <div class="fr" style="margin-top:12px"><div class="f" style="grid-column:1/-1"><label>หมายเหตุ</label><textarea id="t_note">${esc(t.note)}</textarea></div></div>
+    <div id="dgHost">${dailyGrid(tmp,t,inf)}</div></div>
   </div>
-  <div class="mf">${draftIsNew?'':`<button class="btn d" onclick="deleteTask(${t.id})">ลบงาน</button><button class="btn" title="เลื่อนขึ้น" onclick="moveTask(${t.id},-1)">▲</button><button class="btn" title="เลื่อนลง" onclick="moveTask(${t.id},1)">▼</button><button class="btn" title="บันทึกงานนี้ แล้วเปิดหน้าตรวจรายการลงปฏิทิน" onclick="saveTask();openCalendar(${t.id})">📅 ลงปฏิทิน</button>`}
-    <span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button>${draftIsNew?'<button class="btn" onclick="saveTask(true)">บันทึกและเพิ่มต่อ</button>':''}<button class="btn p" onclick="saveTask()">บันทึก</button></div>`,'lg',()=>{UI.selTask=null;});
+  <div class="mf">${draftIsNew?'':`<button class="btn d" onclick="deleteTask(${t.id})">ลบงาน</button><button class="btn" title="เลื่อนขึ้น" onclick="moveTask(${t.id},-1)">▲</button><button class="btn" title="เลื่อนลง" onclick="moveTask(${t.id},1)">▼</button><button class="btn" title="บันทึกงานนี้ แล้วเปิดหน้าตรวจรายการลงปฏิทิน" onclick="saveTask();openCalendar(${t.id})"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg> ลงปฏิทิน</button>`}
+    <span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button>${draftIsNew?'<button class="btn" onclick="saveTask(true)">บันทึกและเพิ่มต่อ</button>':''}<button class="btn p" onclick="saveTask()">บันทึก</button></div>`,'lg',()=>{UI.selTask=null;});if(old)document.querySelector('#mdl .mb').scrollTop=sc;else if(draftIsNew&&!isPhone())$('t_name').focus();
 }
 function infoBanner(inf){const p=proj(),t=draft;let w='';
   const dd0=p&&DD();
@@ -988,7 +1173,7 @@ function dgClick(ev,mid,d){
   pop.innerHTML=`<div style="font-weight:600;margin-bottom:6px">${esc(abbrOf(m))} · ${fmtDw(d)}</div>${SLOT_KEYS.map(k=>`<label style="display:flex;gap:6px;align-items:center;margin:3px 0"><input type="checkbox" value="${k}" ${cur.includes(k)?'checked':''}> ${SLOTS[k].l} <span class="muted mono" style="font-size:11px">${SLOTS[k].from}–${SLOTS[k].to}</span></label>`).join('')}
     <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap"><button class="btn s p" data-a="one">ใช้วันนี้</button><button class="btn s" data-a="all">ใช้ทุกวันของคนนี้</button><button class="btn s" data-a="x">ปิด</button></div>`;
   document.body.appendChild(pop);const r=ev.target.closest('td').getBoundingClientRect();
-  pop.style.left=Math.min(window.innerWidth-240,r.left)+'px';pop.style.top=Math.min(window.innerHeight-190,r.bottom+4)+'px';
+  const z=uz();pop.style.left=Math.max(4,Math.min(innerWidth/z-240,r.left/z))+'px';pop.style.top=Math.max(4,Math.min(innerHeight/z-(isPhone()?260:190),r.bottom/z+4))+'px';
   pop.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='x'){pop.remove();return;}
     const sel=[...pop.querySelectorAll('input:checked')].map(i=>i.value);if(!sel.length){toast('เลือกอย่างน้อย 1 ช่วงเวลา');return;}
     const def=taskSlots(draft),same=sel.length===def.length&&sel.every(x=>def.includes(x));draft.pslots=draft.pslots||{};
@@ -1006,7 +1191,7 @@ function toggleDaily(mid,d){
 }
 function saveTask(again){
   captureDraft();const p=proj();
-  if(!draft.name){toast('กรุณาระบุชื่องาน');return;}
+  if(!draft.name){setTTab('plan');$('t_name').focus();toast('กรุณาระบุชื่องาน');return;}
   draft.preds=draft.preds.filter((r,i,a)=>r.id!==draft.id&&a.findIndex(x=>x.id===r.id)===i);
   const dd=DD();dpBeforeSave(draft);const {inf}=previewInfo(p,draft);
   if(draft.pct>0&&!draft.actualStart)draft.actualStart=inf&&inf.ps&&inf.ps<=dd?inf.ps:dd;
@@ -1050,7 +1235,7 @@ function openSummary(id){
     ${inf&&!inf.empty?`<div class="fr"><div class="card kpi"><div class="k">ช่วงเวลา (คำนวณ)</div><div style="font-weight:600;margin-top:4px">${fmtD(inf.s)} – ${fmtD(inf.f)}</div><div class="s">${inf.dur} วันทำงาน · แผน ${fmtD(inf.ps)} – ${fmtD(inf.pf)}</div></div>
       <div class="card kpi"><div class="k">ความก้าวหน้า (คำนวณ)</div><div class="v c-blue" style="font-size:20px">${pct1(inf.pct)}%</div><div class="s">แผน ${pct1(inf.planFrac*100)}%</div></div></div>`:''}
     ${t?`<div class="sec">งานภายใต้หัวข้อนี้ (${kids.length}) <button class="btn s p" style="margin-left:auto" onclick="closeModal();openTask(null,${t.id})">＋ เพิ่มงานย่อยในหัวข้อนี้</button></div>
-    ${kids.length?`<table class="t"><tbody>${kids.map(c=>{const i=S.info[c.id]||{};return `<tr style="cursor:pointer" onclick="closeModal();${isSum(c)?'openSummary':'openTask'}(${c.id})"><td>${isSum(c)?'📁 ':''}${esc(c.name)}</td><td class="mono" style="font-size:11px">${i.s?fmtD(i.s)+' – '+fmtD(i.f):'—'}</td><td>${isSum(c)?'':avatars(c.assignees,18)}</td><td class="num">${isSum(c)?(i.pct!=null?pct1(i.pct):'—'):c.pct||0}%</td></tr>`;}).join('')}</tbody></table>`:'<div class="muted">ยังไม่มีงานย่อย</div>'}`:''}
+    ${kids.length?`<table class="t"><tbody>${kids.map(c=>{const i=S.info[c.id]||{};return `<tr style="cursor:pointer" onclick="closeModal();${isSum(c)?'openSummary':'openTask'}(${c.id})"><td>${isSum(c)?'<svg class="i" aria-hidden="true"><use href="#i-proj"/></svg> ':''}${esc(c.name)}</td><td class="mono" style="font-size:11px">${i.s?fmtD(i.s)+' – '+fmtD(i.f):'—'}</td><td>${isSum(c)?'':avatars(c.assignees,18)}</td><td class="num">${isSum(c)?(i.pct!=null?pct1(i.pct):'—'):c.pct||0}%</td></tr>`;}).join('')}</tbody></table>`:'<div class="muted">ยังไม่มีงานย่อย</div>'}`:''}
     <div class="fr" style="margin-top:12px"><div class="f" style="grid-column:1/-1"><label>หมายเหตุ</label><textarea id="s_note">${esc(sdraft.note)}</textarea></div></div>
   </div>
   <div class="mf">${t?`<button class="btn d" onclick="deleteSummary(${t.id})">ลบหัวข้อ</button><button class="btn" title="เลื่อนขึ้น" onclick="moveSum(${t.id},-1)">▲</button><button class="btn" title="เลื่อนลง" onclick="moveSum(${t.id},1)">▼</button>`:''}
@@ -1093,18 +1278,19 @@ function openProgress(){
   const p=proj();if(!p||!leaves(p).length){toast('ยังไม่มีงานย่อย');return;}if(!planOK(p))return;
   const S=sched(p),dd=DD();
   openModal(`<div class="mh">อัปเดตความก้าวหน้า ณ ${fmtDw(dd)}<button class="x" onclick="closeModal()">×</button></div>
-  <div class="mb"><div class="banner info">กรอก <b>% วันนี้</b> (ที่ทำได้ในวันที่ ${fmtD(dd)}) หรือแก้ <b>% สะสม</b> ก็ได้ — ระบบคิดส่วนต่างลงวันนี้ให้เอง · ยังไม่มีวันเริ่มจริงระบบใส่ให้ · ครบ 100% ใส่วันเสร็จจริงให้</div>
-  <table class="t"><thead><tr><th>งาน</th><th class="num">แผน %</th><th style="width:80px">% วันนี้</th><th style="width:80px">% สะสม</th><th>เริ่มจริง</th><th>เสร็จจริง</th></tr></thead><tbody>
+  <div class="mb"><div class="banner info">กรอก <b>% วันนี้</b> หรือ <b>% สะสม</b> ช่องใดช่องหนึ่ง ระบบคำนวณอีกช่องและใส่วันเริ่ม–เสร็จจริงให้</div>
+  <div style="display:flex;gap:6px;margin-bottom:10px" class="chk-list"><button class="chk" data-pg="0" onclick="pgFilter(false)">ต้องอัปเดต</button><button class="chk" data-pg="1" onclick="pgFilter(true)">ทุกงาน</button></div><div id="pgNone" class="empty hidden">ไม่มีงานที่ต้องอัปเดตในตอนนี้ กด "ทุกงาน" เพื่อดูงานที่เหลือ</div>
+  <table class="t pgt"><thead><tr><th>งาน</th><th class="num">แผน %</th><th style="width:80px">% วันนี้</th><th style="width:80px">% สะสม</th><th>เริ่มจริง</th><th>เสร็จจริง</th></tr></thead><tbody>
   ${tree(p).rows.map(({t,level,num})=>{const i=S.info[t.id]||{};const pad='padding-left:'+(8+level*16)+'px';
-    if(isSum(t))return `<tr style="background:#f7f8fb"><td style="${pad};font-weight:700">${num} ${esc(t.name)}</td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td><td class="num" colspan="4" style="text-align:left;color:var(--ink2)">${i.pct!=null?pct1(i.pct)+'% (คำนวณ)':''}</td></tr>`;
+    if(isSum(t))return `<tr data-lv="${level}" style="background:#f7f8fb"><td style="${pad};font-weight:700">${num} ${esc(t.name)}</td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td><td class="num" colspan="4" style="text-align:left;color:var(--ink2)">${i.pct!=null?pct1(i.pct)+'% (คำนวณ)':''}</td></tr>`;
     const {map,est}=dpEff(p,t,dd);const before=Object.keys(map).reduce((a,d)=>d<dd?a+(+map[d]||0):a,0),today=map[dd];
-    return `<tr data-row="${t.id}" data-before="${Math.round(before*100)/100}"><td style="${pad}">${num} ${esc(t.name)}<div class="muted" style="font-size:11px">${i.ps?fmtD(i.ps)+' – '+fmtD(i.pf):''}${est&&tp(t)>0?' · <span class="c-amber">รายวันเป็นค่าประมาณการ</span>':''}</div></td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td>
-    <td><input class="inp" style="width:70px" type="number" min="0" max="100" step="any" data-k="today" ${est?`placeholder="${today??''}"`:`value="${today??''}"`} oninput="pgLink(this)"></td>
-    <td><input class="inp" style="width:70px" type="number" min="0" max="100" step="any" data-k="cum" value="${tp(t)}" data-orig="${tp(t)}" oninput="pgLink(this)"></td>
+    return `<tr data-lv="${level}" data-need="${tp(t)<100&&(t.actualStart||(i.ps&&i.ps<=dd))?1:0}" data-row="${t.id}" data-before="${Math.round(before*100)/100}"><td style="${pad}">${num} ${esc(t.name)}<div class="muted" style="font-size:11px">${i.ps?fmtD(i.ps)+' – '+fmtD(i.pf):''}${est&&tp(t)>0?' · <span class="c-amber">รายวันเป็นค่าประมาณการ</span>':''}</div></td><td class="num">${i.planFrac!=null?Math.round(i.planFrac*100):'—'}</td>
+    <td data-l="% วันนี้"><input class="inp" style="width:70px" type="number" inputmode="decimal" min="0" max="100" step="any" data-k="today" ${est?`placeholder="${today??''}"`:`value="${today??''}"`} oninput="pgLink(this)"></td>
+    <td data-l="% สะสม"><input class="inp" style="width:70px" type="number" inputmode="decimal" min="0" max="100" step="any" data-k="cum" value="${tp(t)}" data-orig="${tp(t)}" oninput="pgLink(this)"></td>
     <td><input class="inp" type="date" data-k="actualStart" value="${t.actualStart}"></td>
     <td><input class="inp" type="date" data-k="actualFinish" value="${t.actualFinish}"></td></tr>`;}).join('')}
   </tbody></table></div>
-  <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn g" onclick="saveProgress()">บันทึกความก้าวหน้า</button></div>`,'lg');
+  <div class="mf"><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn g" onclick="saveProgress()">บันทึกความก้าวหน้า</button></div>`,'lg');pgFilter(!!UI.pgAll);
 }
 function pgLink(inp){const tr=inp.closest('tr'),b=+tr.dataset.before||0,td=tr.querySelector('[data-k=today]'),cu=tr.querySelector('[data-k=cum]');tr.dataset.dirty='1';
   if(inp===td)cu.value=Math.min(100,Math.round((b+(td.value===''?0:+td.value||0))*100)/100);
@@ -1157,6 +1343,7 @@ function renderAv(){
       return `<td class="${cls}" title="${esc(tip)}" onclick="openCell('${esc(m.id)}','${d}')">${txt}${projs.length?`<div class="dots">${projs.map(c=>`<span style="background:${c}"></span>`).join('')}</div>`:''}</td>`;}).join('')}</tr>`).join('');
   const sum=`<tr class="sumrow"><td class="mcol" style="color:var(--ink2);font-weight:500">คนว่าง (คน)</td>${dates.map(d=>`<td>${free[d]}</td>`).join('')}</tr>`;
   host.innerHTML=`<table class="avt"><thead><tr><th class="mcol" rowspan="2">ทีมงาน</th>${mh}</tr><tr>${dh}</tr></thead><tbody>${rows}${sum}</tbody></table>`;
+  avZoom();
   // summary
   $('avSummary').innerHTML=`<table class="t"><thead><tr><th>ทีมงาน</th><th class="num">วันมีงาน</th><th class="num">วันงานซ้อน</th><th class="num">วันลา</th><th class="num">วันว่าง</th></tr></thead><tbody>${DB.members.map(m=>{
     let b=0,o=0,l=0,f=0;dates.forEach(d=>{const n=(((L[m.id]||{})[d])||[]).length;if((m.leaves||[]).includes(d))l++;else if(slotClash(((L[m.id]||{})[d]))){o++;b++;}else if(n)b++;else f++;});
@@ -1224,24 +1411,24 @@ function renderTeam(){
   const act=DB.members.filter(isActiveM);const U=new Map(act.map(m=>[m.id,utilization(m,28)]));
   const avgU=act.length?[...U.values()].reduce((s,u)=>s+u.pct,0)/act.length:0;
   const freeNow=act.filter(m=>U.get(m.id).busy===0).length,overP=act.filter(m=>U.get(m.id).over>0).length;
-  el.innerHTML=`<div class="bar"><h2>บุคลากรส่วนกลาง</h2><span class="muted">ฐานข้อมูลบุคลากรของบริษัท — แต่ละโครงการดึงคนจากที่นี่ไปเป็นทีมโครงการ</span><span class="sp"></span>
+  el.innerHTML=`<div class="bar">
     <input class="inp" placeholder="ค้นหาชื่อ / ตำแหน่ง / แผนก" value="${esc(UI.teamQ)}" oninput="UI.teamQ=this.value;clearTimeout(window.__tq);window.__tq=setTimeout(renderTeam,250)" style="width:220px">
     <select class="sel" onchange="UI.teamDept=this.value;renderTeam()"><option value="">ทุกแผนก</option>${depts.map(d=>`<option${d===UI.teamDept?' selected':''}>${esc(d)}</option>`).join('')}</select>
-    <button class="btn p" onclick="openMember()">＋ เพิ่มบุคลากร</button></div>
+    <span class="sp"></span><button class="btn p" onclick="openMember()">${ic('plus')}เพิ่มบุคลากร</button></div>
   <div class="grid g4" style="margin-bottom:12px">
     <div class="card kpi"><div class="k">บุคลากรที่ปฏิบัติงาน</div><div class="v">${act.length}</div><div class="s">ทั้งหมด ${DB.members.length} คน · ${depts.length} แผนก</div></div>
     <div class="card kpi"><div class="k">อัตราการใช้กำลังคนเฉลี่ย (4 สัปดาห์)</div><div class="v ${avgU>90?'c-red':avgU>70?'c-amber':'c-blue'}">${pct1(avgU)}%</div><div class="s">วันมีงาน ÷ วันทำงาน (ไม่นับวันลา)</div></div>
     <div class="card kpi"><div class="k">ว่างทั้ง 4 สัปดาห์</div><div class="v c-green">${freeNow}</div><div class="s">คน — พร้อมรับโครงการใหม่</div></div>
     <div class="card kpi"><div class="k">มีวันงานซ้อน</div><div class="v ${overP?'c-red':'c-green'}">${overP}</div><div class="s">คน — ควรปรับแผนในหน้า "ความว่างของทีม"</div></div>
   </div>
-  ${list.length?`<div class="card"><table class="t"><thead><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>แผนก</th><th>ติดต่อ</th><th>สังกัดโครงการ</th><th style="width:170px">ใช้กำลังคน 4 สัปดาห์</th><th>วันลาที่จะถึง</th><th></th></tr></thead><tbody>
+  ${list.length?`<div class="card" style="overflow:auto"><table class="t tmt"><thead><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>แผนก</th><th>ติดต่อ</th><th>สังกัดโครงการ</th><th style="width:170px">ใช้กำลังคน 4 สัปดาห์</th><th>วันลาที่จะถึง</th><th></th></tr></thead><tbody>
   ${list.map(m=>{const on=isActiveM(m);const u=on?U.get(m.id):null;const lv=(m.leaves||[]).filter(d=>d>=td).slice(0,4);const ps=memberProjects(m.id);
     return `<tr style="${on?'':'opacity:.5'}"><td>${avatar(m)} <b>${esc(m.name)}</b>${m.abbr?` <span class="pill gray mono">${esc(m.abbr)}</span>`:''}${on?'':' <span class="pill gray">ไม่ปฏิบัติงาน</span>'}${linkBadge(m)}</td><td>${esc(m.role||'—')}</td><td>${esc(m.dept||'—')}</td>
     <td style="font-size:12px">${esc(m.phone||'')}${m.phone&&m.email?'<br>':''}${esc(m.email||'')}${!m.phone&&!m.email?'<span class="muted">—</span>':''}</td>
     <td>${ps.length?ps.map(p=>`<span class="pill" style="background:${p.color}22;color:${p.color};margin:1px" title="${esc(p.name)}${projRole(p,m.id)?' · '+esc(projRole(p,m.id)):''}">${esc(p.code||p.name)}</span>`).join(''):'<span class="muted">—</span>'}</td>
     <td>${u?`<div style="display:flex;align-items:center;gap:6px"><div class="prog" style="flex:1"><i style="width:${u.pct}%;background:${u.pct>90?'var(--red)':u.pct>70?'var(--amber)':'var(--blue)'}"></i></div><span class="mono" style="font-size:11px;width:34px;text-align:right">${Math.round(u.pct)}%</span></div>${u.over?`<div class="c-red" style="font-size:11px">งานซ้อน ${u.over} วัน</div>`:''}`:'—'}</td>
     <td style="font-size:12px">${lv.length?lv.map(fmtD).join(', '):'<span class="muted">—</span>'}</td>
-    <td style="text-align:right;white-space:nowrap">${isAdmin()?`<button class="btn s" onclick="openLink('${esc(m.id)}')" title="เชื่อมหรือยกเลิกการเชื่อมกับบัญชีผู้ใช้">🔗 บัญชี</button> `:''}<button class="btn s" onclick="openMember('${esc(m.id)}')">แก้ไข</button></td></tr>`;}).join('')}
+    <td style="text-align:right;white-space:nowrap">${isAdmin()?`<button class="btn s" onclick="openLink('${esc(m.id)}')" title="เชื่อมหรือยกเลิกการเชื่อมกับบัญชีผู้ใช้"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg> บัญชี</button> `:''}<button class="btn s" onclick="openMember('${esc(m.id)}')">แก้ไข</button></td></tr>`;}).join('')}
   </tbody></table></div>`:`<div class="card empty">${DB.members.length?'ไม่พบบุคลากรตามเงื่อนไขที่ค้นหา':'ยังไม่มีบุคลากร — กด "＋ เพิ่มบุคลากร" เพื่อเริ่ม'}</div>`}`;
 }
 let mdraft=null;
@@ -1251,7 +1438,7 @@ function openMember(id){if(!fullOK())return;
   renderMemberModal();
 }
 function renderMemberModal(){
-  const m=mdraft;const depts=[...new Set(DB.members.map(x=>x.dept).filter(Boolean))];
+  mKeep=!!$('m_name');const m=mdraft;const depts=[...new Set(DB.members.map(x=>x.dept).filter(Boolean))];
   const ps=m._new?[]:memberProjects(m.id);
   openModal(`<div class="mh">${m._new?'เพิ่มบุคลากร':'ข้อมูลบุคลากร'}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb"><div class="fr">
@@ -1309,7 +1496,7 @@ function openProjTeam(pid){
   openModal(`<div class="mh">ทีมโครงการ — ${esc(p.code||p.name)}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb"><div class="banner info">เลือกคนจากบุคลากรส่วนกลางเข้าทีมโครงการ แล้วจึงมอบหมายงานย่อยให้ได้ · ช่อง "ว่างในช่วงโครงการ" คิดจากงานในโครงการอื่นและวันลา ช่วง ${fmtD(a)} – ${fmtD(b)}</div>
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input class="inp" placeholder="ค้นหาชื่อ / ตำแหน่ง / แผนก" value="${esc(UI.ptQ)}" oninput="UI.ptQ=this.value;window.__ptDraw()" style="width:240px"><span class="sp"></span><span class="muted">ในทีม <b id="ptCnt">0</b> คน</span></div>
-    <table class="t"><thead><tr><th>บุคลากร</th><th>ตำแหน่ง / แผนก</th><th>บทบาทในโครงการ</th><th>โครงการอื่นที่สังกัด</th><th style="width:150px">ว่างในช่วงโครงการ</th></tr></thead><tbody id="ptBody"></tbody></table></div>
+    <table class="t ptt"><thead><tr><th>บุคลากร</th><th>ตำแหน่ง / แผนก</th><th>บทบาทในโครงการ</th><th>โครงการอื่นที่สังกัด</th><th style="width:150px">ว่างในช่วงโครงการ</th></tr></thead><tbody id="ptBody"></tbody></table></div>
   <div class="mf"><button class="btn need-full" onclick="closeModal();location.hash='#team'">จัดการบุคลากรส่วนกลาง…</button><span class="sp"></span><button class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn p" id="ptOk">บันทึกทีมโครงการ</button></div>`,'lg');
   window.__ptDraw=draw;draw();
   $('ptOk').onclick=()=>{p.team=[...team].map(([id,role])=>Object.assign({id,role},lead.has(id)?{lead:true}:{}));persistProject(p);closeModal();renderView();toast('บันทึกทีมโครงการแล้ว ('+p.team.length+' คน)');};
@@ -1317,18 +1504,14 @@ function openProjTeam(pid){
 /* ═══════════════ PROJECTS ═══════════════ */
 function renderProjects(){
   const el=$('v-projects');const v=UI.pView==='list'?'list':'card';
-  el.innerHTML=`<div class="bar"><h2>โปรเจกต์ทั้งหมด</h2>
-    <input class="inp" id="pQ" placeholder="ค้นหาชื่อ / รหัสโปรเจกต์" value="${esc(UI.pQ||'')}" style="width:220px">
-    <span class="vtog" title="รูปแบบการแสดงผล"><button class="${v==='card'?'on':''}" onclick="setPView('card')">▦ การ์ด</button><button class="${v==='list'?'on':''}" onclick="setPView('list')">☰ รายการ</button></span>
+  el.innerHTML=`<div class="bar">
+    <input class="inp" id="pQ" type="search" placeholder="ค้นหาชื่อ / รหัสโปรเจกต์" aria-label="ค้นหาโปรเจกต์" value="${esc(UI.pQ||'')}" style="flex:0 1 260px">
+    <span class="vtog"${isPhone()?' style="display:none"':''}><button class="${v==='card'?'on':''}" onclick="setPView('card')">${ic('cards')} การ์ด</button><button class="${v==='list'?'on':''}" onclick="setPView('list')">${ic('list')} รายการ</button></span>
     <span class="sp"></span>
-    <button class="btn need-lead" onclick="location.hash='#availability'" title="ดูว่าใครว่าง/ไม่ว่างวันไหน รวมทุกโปรเจกต์">📅 ความว่างของทีม</button>
-    <button class="need-full btn" onclick="location.hash='#team'" title="บุคลากรส่วนกลางของบริษัท">👥 บุคลากร</button>
-    <button class="need-full btn p" onclick="openProject()">＋ สร้างโปรเจกต์</button>
-    <button class="need-full btn" onclick="$('fileImp').click()" title="นำเข้าไฟล์ .json ที่ส่งออกจากโปรแกรมนี้ — โปรเจกต์จะถูกรวมเข้ามา และจับคู่ทีมงานด้วยชื่อ">↑ นำเข้า / รวมไฟล์</button>
-    <button class="need-full btn" onclick="exportAll()">↓ ส่งออกทั้งหมด</button>
-    ${DB.projects.length?'':'<button class="btn" onclick="loadDemo()">โหลดข้อมูลตัวอย่าง</button>'}</div>
-  ${Store.mode==='gs'?`<div class="banner info">${isFull()?'ผู้ดูแลระบบและผู้จัดการเห็นทุกโครงการ ส่วนสมาชิกเห็นเฉพาะโครงการที่อยู่ในทีม':'แสดงเฉพาะโครงการที่คุณอยู่ในทีม'} · อัปเดตอัตโนมัติทุก 20 วินาที ${GS.user&&GS.user.role==='admin'?'<button class="btn s" onclick="openGsSetup()">ตั้งค่าการเชื่อมต่อ</button>':''}</div>`:Store.mode==='local'&&!Store.inFrame?`<div class="banner warn">ตอนนี้ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น <button class="btn s p" onclick="openGsSetup()">เชื่อมต่อฐานข้อมูลกลาง (Google Sheets)</button></div>`:''}
-  ${Store.mode==='gs'||(Store.mode==='local'&&!Store.inFrame)?'':Store.mode==='db'?'<div class="banner info">ข้อมูลเก็บบนคลาวด์ของหน้านี้ — ถ้าแชร์หน้านี้ให้ทีมในสิทธิ์ Contributor ทุกคนจะเห็นและแก้ข้อมูลชุดเดียวกัน และหน้า "ความว่างของทีม" จะรวมโปรเจกต์ของทุกคนให้อัตโนมัติ</div>':'<div class="banner warn">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น — กด "ส่งออกทั้งหมด" เพื่อสำรองข้อมูลเป็นระยะ</div>'}
+    ${DB.projects.length?'':'<button class="btn need-full" onclick="loadDemo()">โหลดข้อมูลตัวอย่าง</button>'}
+    <button class="btn need-full" onclick="popMenu(event,PROJ_MENU)" aria-haspopup="true">นำเข้า / ส่งออก${ic('chev')}</button>
+    <button class="need-full btn p" onclick="openProject()">${ic('plus')}สร้างโปรเจกต์</button></div>
+  ${Store.mode==='local'&&!Store.inFrame?`<div class="banner warn">ตอนนี้ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น <button class="btn s p" onclick="openGsSetup()">เชื่อมต่อฐานข้อมูลกลาง (Google Sheets)</button></div>`:Store.mode==='local'?'<div class="banner warn">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น — กด "ส่งออกทุกโปรเจกต์" เพื่อสำรองข้อมูลเป็นระยะ</div>':''}
   ${localMigrateBanner()}
   <div id="plBody"></div>`;
   if(!DB.projects.length){$('plBody').remove();const d=document.createElement('div');el.appendChild(d);noProject(d);return;}
@@ -1345,22 +1528,20 @@ function projRows(){const q=(UI.pQ||'').trim().toLowerCase();
     const pf=st.S.projFinish,ff=st.S.forecastFinish;return {p,st,n:leaves(p).length,tm:projTeam(p),delay:pf&&ff?diffDays(pf,ff):0};});}
 function drawProjList(){const box=$('plBody');if(!box)return;const R=projRows();
   if(!R.length){box.innerHTML='<div class="card empty muted">ไม่พบโปรเจกต์ที่ตรงกับคำค้นหา</div>';return;}
-  if(UI.pView!=='list'){box.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(290px,1fr))">${R.map(({p,st})=>`<div class="card pcard" style="border-top-color:${p.color}">
-    <div style="display:flex;align-items:center;gap:6px"><b style="font-size:15px">${esc(p.name)}</b><span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>${p.id===UI.activeId?'<span class="pill gray">เปิดอยู่</span>':''}</div>
-    <div class="muted">${esc(p.code||'—')} · ${leaves(p).length} งาน · เริ่ม ${fmtD(p.startDate)} · เสร็จ ${fmtD(st.S.forecastFinish)}</div>
-    <div style="display:flex;justify-content:space-between;font-size:12px"><span>ความก้าวหน้า ${pct1(st.actual)}%</span><span class="muted">แผน ${pct1(st.plan)}%</span></div>
-    <div class="prog"><i style="width:${st.actual}%;background:${p.color}"></i></div>
-    <div style="display:flex;align-items:center;gap:6px;font-size:12px"><span class="muted">ทีม</span>${(()=>{const tm=projTeam(p);return tm.length?avatars(tm.map(x=>x.m.id),20)+` <span class="muted">${tm.length} คน</span>`:'<span class="muted">ยังไม่มี</span>';})()}</div>
-    <div class="acts">${canPlan(p)?`<button class="btn s" onclick="openProjTeam('${esc(p.id)}')">👥 ทีม</button>`:''}<button class="btn s p" onclick="useProject('${esc(p.id)}')">เปิด</button>${canPlan(p)?`<button class="btn s" onclick="openProject('${esc(p.id)}')">ตั้งค่า</button>`:''}
-    <button class="btn s need-full" onclick="dupProject('${esc(p.id)}')">ทำสำเนา</button><button class="btn s" onclick="exportProject('${esc(p.id)}')">ส่งออก</button>
-    <button class="btn s d need-full" onclick="delProject('${esc(p.id)}')">ลบ</button></div></div>`).join('')}</div>`;return;}
+  if(UI.pView!=='list'||isPhone()){const so={active:0,planning:1,onhold:2,closed:3};R.sort((a,b)=>so[a.p.status]-so[b.p.status]);
+    box.innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))">${R.map(({p,st,n,tm,delay})=>`<div class="pc" role="button" tabindex="0" onclick="useProject('${esc(p.id)}')" style="${p.status==='closed'?'opacity:.7':''}">
+    <button class="btn q ic mo" onclick="openPMenu(event,'${esc(p.id)}')" aria-label="คำสั่งของ ${esc(p.name)}">${ic('more')}</button>
+    <div class="hd"><span class="dot" style="background:${p.color}"></span><div><b>${esc(p.name)}</b><div style="margin-top:3px;font-size:13px;color:var(--ink2)">${p.code?esc(p.code)+' ':''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span></div></div></div>
+    <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>จริง <b>${pct1(st.actual)}%</b></span><span style="color:var(--ink2)">แผน ${pct1(st.plan)}%</span></div><div class="pbar"><i style="width:${st.actual}%"></i><u style="left:${Math.min(99.4,st.plan)}%" title="แผน"></u></div></div>
+    <dl><dt>คาดว่าเสร็จ</dt><dt>เทียบแผน</dt><dd>${fmtD(st.S.forecastFinish)}</dd><dd class="${delay>0?'c-red':delay<0?'c-green':''}">${!n?'—':delay>0?'ช้า '+delay+' วัน':delay<0?'เร็ว '+-delay+' วัน':'ตามแผน'}</dd></dl>
+    <div class="ft">${tm.length?avatars(tm.slice(0,6).map(x=>x.m.id),22)+(tm.length>6?' +'+(tm.length-6):''):'ยังไม่มีทีม'}<span style="margin-left:auto">${n} งาน${st.late?` <span class="c-red">ล่าช้า ${st.late}</span>`:''}</span></div></div>`).join('')}</div>`;return;}
   // มุมมองรายการ (คล้าย Details ของ Windows): เรียงตามคอลัมน์ + จัดกลุ่มตามสถานะ
   const so=UI.pSort||{k:'name',d:1};const col=PCOLS.find(c=>c[0]===so.k)||PCOLS[0];
   R.sort((a,b)=>{const x=col[2](a),y=col[2](b);return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'th',{numeric:true}))*so.d;});
   const off=UI.pGrpOff||{};
   const head=`<tr><th class="nos" style="width:28px"></th>${PCOLS.map(([k,l])=>`<th onclick="sortProj('${k}')">${l}${so.k===k?`<span class="ar">${so.d>0?'▲':'▼'}</span>`:''}</th>`).join('')}<th class="nos" style="width:90px"></th></tr>`;
   const row=({p,st,n,tm,delay})=>{const ac=p.id===UI.activeId;
-    return `<tr class="pr${ac?' act':''}" ondblclick="useProject('${esc(p.id)}')" title="ดับเบิลคลิกเพื่อเปิดโปรเจกต์">
+    return `<tr class="pr${ac?' act':''}" onclick="useProject('${esc(p.id)}')">
     <td><span class="sw" style="background:${p.color};display:block"></span></td>
     <td><div class="pnm"><b title="${esc(p.name)}">${esc(p.name)}</b>${ac?'<span class="pill gray">เปิดอยู่</span>':''}</div></td>
     <td class="num">${esc(p.code||'—')}</td>
@@ -1370,7 +1551,7 @@ function drawProjList(){const box=$('plBody');if(!box)return;const R=projRows();
     <td class="num" style="${delay>0?'color:var(--red);font-weight:600':''}">${delay>0?'+'+delay:delay<0?delay:'—'}</td>
     <td class="num">${n}</td>
     <td>${tm.length?avatars(tm.slice(0,4).map(x=>x.m.id),20)+` <span class="muted">${tm.length}</span>`:'<span class="muted">—</span>'}</td>
-    <td style="text-align:right"><button class="btn s p" onclick="useProject('${esc(p.id)}')">เปิด</button> <button class="btn s" onclick="openPMenu(event,'${esc(p.id)}')" title="คำสั่งเพิ่มเติม">⋯</button></td></tr>`;};
+    <td style="text-align:right"><button class="btn q ic" onclick="openPMenu(event,'${esc(p.id)}')" aria-label="คำสั่งเพิ่มเติม">${ic('more')}</button></td></tr>`;};
   let body='';
   Object.keys(STATUS).forEach(k=>{const g=R.filter(r=>(r.p.status||'active')===k);if(!g.length)return;
     body+=`<tr class="grp" onclick="togPGrp('${k}')"><td colspan="${PCOLS.length+2}">${off[k]?'▸':'▾'} ${STATUS[k][0]} <span class="c">(${g.length})</span></td></tr>`+(off[k]?'':g.map(row).join(''));});
@@ -1379,11 +1560,10 @@ function drawProjList(){const box=$('plBody');if(!box)return;const R=projRows();
 function sortProj(k){const so=UI.pSort||{k:'name',d:1};UI.pSort=so.k===k?{k,d:-so.d}:{k,d:1};saveUI();drawProjList();}
 function togPGrp(k){UI.pGrpOff=UI.pGrpOff||{};UI.pGrpOff[k]=!UI.pGrpOff[k];saveUI();drawProjList();}
 function closePMenu(){const m=$('pMenu');if(m)m.remove();}
-function openPMenu(ev,id){ev.stopPropagation();closePMenu();const m=document.createElement('div');m.id='pMenu';m.className='pmenu';
-  m.innerHTML=`<button onclick="useProject('${id}')">เปิดโปรเจกต์</button>${canPlan(DB.projects.find(x=>x.id===id))?`<button onclick="closePMenu();openProjTeam('${id}')">👥 ทีมโครงการ</button><button onclick="closePMenu();openProject('${id}')">⚙ ตั้งค่า</button>`:''}<hr>
-    <button class="need-full" onclick="closePMenu();dupProject('${id}')">ทำสำเนา</button><button onclick="closePMenu();exportProject('${id}')">↓ ส่งออก (.json)</button><hr class="need-full"><button class="d need-full" onclick="closePMenu();delProject('${id}')">ลบโปรเจกต์</button>`;
-  document.body.appendChild(m);const r=ev.currentTarget.getBoundingClientRect();
-  m.style.top=Math.min(r.bottom+4,innerHeight-m.offsetHeight-8)+'px';m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';}
+function openPMenu(ev,id){const c=canPlan(DB.projects.find(x=>x.id===id));
+  popMenu(ev,`<button onclick="useProject('${id}')">${ic('gantt')}เปิดแผนงาน</button><button onclick="goDash('${id}');closePMenu()">${ic('ov')}Dashboard</button>${c?`<button onclick="closePMenu();openProjTeam('${id}')">${ic('team')}ทีมโครงการ</button><button onclick="closePMenu();openProject('${id}')">${ic('gear')}ตั้งค่า</button>`:''}<hr>
+    <button class="need-full" onclick="closePMenu();dupProject('${id}')">${ic('copy')}ทำสำเนา</button><button onclick="closePMenu();exportProject('${id}')">${ic('down')}ส่งออกไฟล์ .json</button><hr class="need-full"><button class="d need-full" onclick="closePMenu();delProject('${id}')">${ic('del')}ลบโปรเจกต์</button>`);}
+const PROJ_MENU=`<button onclick="closePMenu();$('fileImp').click()">${ic('up')}นำเข้า / รวมไฟล์ .json</button><button onclick="closePMenu();exportAll()">${ic('down')}ส่งออกทุกโปรเจกต์</button>`;
 document.addEventListener('click',e=>{const m=$('pMenu');if(m&&!m.contains(e.target))closePMenu();});
 window.addEventListener('hashchange',closePMenu);
 function localMigrateBanner(){if(Store.mode==='local'||!isFull())return '';const d=loadLocal();if(!d||!(d.projects||[]).length)return '';
@@ -1855,7 +2035,7 @@ function openImgExport(){
   const ck=(k,l)=>`<label><input type="checkbox" data-i="${k}" ${io[k]?'checked':''}> ${l}</label>`;
   openModal(`<div class="mh">ส่งออกรูปภาพ (.png) — ${esc(p.code||p.name)}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb" id="imgForm">
-    <div class="fr"><div class="f"><label>ชนิดภาพ</label><span class="vtog"><button type="button" id="ikG" onclick="imgKind('gantt')">▤ Gantt Chart</button><button type="button" id="ikN" onclick="imgKind('net')">⧉ แผนภาพงาน (Box)</button></span></div>
+    <div class="fr"><div class="f"><label>ชนิดภาพ</label><span class="vtog"><button type="button" id="ikG" onclick="imgKind('gantt')">Gantt Chart</button><button type="button" id="ikN" onclick="imgKind('net')">แผนภาพงาน (Box)</button></span></div>
       <div class="f" style="grid-column:span 2"><label>ชื่อบนหัวภาพ</label>${ttlField('imgTitle',p,'img')}</div></div>
     <div class="fr"><div class="f" style="grid-column:span 2"><label>ความกว้างภาพ <span class="muted">(สูงสุด 1024 px · ความสูงปรับตามจำนวนงานอัตโนมัติ)</span></label>
         <div style="display:flex;gap:8px;align-items:center"><input type="range" id="imgWr" min="480" max="1024" step="8" value="${io.w}" style="flex:1"><input type="number" id="imgW" min="480" max="1024" step="8" value="${io.w}" style="width:80px"> <span class="muted">px</span></div></div>
@@ -2311,8 +2491,9 @@ function renderUserChip(){let c=$('userChip');if(!c){c=document.createElement('b
 function openUserMenu(){const u=GS.user;if(!u)return;
   openModal(`<div class="mh">${esc(u.displayName||u.username)} <span class="pill blue" style="margin-left:8px">${ROLE_TH[u.role]||u.role}</span><button class="x" onclick="closeModal()">×</button></div>
   <div class="mb" style="display:flex;flex-direction:column;gap:8px">
-    <button class="btn" onclick="openChangePw()">🔑 เปลี่ยนรหัสผ่าน</button>
-    ${u.role==='admin'?'<button class="btn" onclick="openUsers()">👤 จัดการผู้ใช้งาน'+(GS.pending?' <span class="pill red">'+GS.pending+' รออนุมัติ</span>':'')+'</button><button class="btn" onclick="openGsSetup()">⚙ ตั้งค่าการเชื่อมต่อ / ลิงก์สำหรับทีม</button>':''}
+    ${isPhone()?`<div class="txz"><label for="ddM">Data Date</label><span><input class="inp" type="date" id="ddM" value="${DD()}" onchange="setDD(this.value)"></span></div>`:''}<div class="txz"><span>ขนาดตัวอักษร</span><span class="zm"><span class="g"><button onclick="setTxt(-1)" aria-label="ลดขนาด">${ic('minus')}</button><output id="txzV">${Math.round(uz()*100)}%</output><button onclick="setTxt(1)" aria-label="เพิ่มขนาด">${ic('plus')}</button></span></span></div>
+    <button class="btn" onclick="openChangePw()"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg> เปลี่ยนรหัสผ่าน</button>
+    ${u.role==='admin'?'<button class="btn" onclick="openUsers()"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg> จัดการผู้ใช้งาน'+(GS.pending?' <span class="pill red">'+GS.pending+' รออนุมัติ</span>':'')+'</button><button class="btn" onclick="openGsSetup()"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg> ตั้งค่าการเชื่อมต่อ / ลิงก์สำหรับทีม</button>':''}
     <button class="btn d" onclick="gsLogout()">ออกจากระบบ</button></div>`,'sm');}
 async function gsLogout(){try{await gsCall({action:'logout'});}catch(e){}try{localStorage.removeItem(GS_TOK);}catch(e){}location.reload();}
 function openChangePw(){openModal(`<div class="mh">เปลี่ยนรหัสผ่าน<button class="x" onclick="closeModal()">×</button></div>
@@ -2327,7 +2508,7 @@ function simName(a,b){a=normName(a);b=normName(b);if(!a||!b)return 0;if(a===b)re
   let r=[...Array(y.length+1).keys()];for(let i=1;i<=x.length;i++){const n=[i];for(let j=1;j<=y.length;j++)n[j]=Math.min(r[j]+1,n[j-1]+1,r[j-1]+(x[i-1]===y[j-1]?0:1));r=n;}
   const v=1-r[y.length]/Math.max(x.length,y.length);const f=a.split(' ')[0];return f.length>2&&f===b.split(' ')[0]?Math.max(v,.8):v;}
 function linkSugg(u,free){return free.map(m=>({m,s:Math.max(simName(u.displayName,m.name),m.email&&normName(m.email.split('@')[0])===normName(u.username)?.9:0)})).filter(x=>x.s>=.6).sort((a,b)=>b.s-a.s).slice(0,2);}
-const linkBadge=m=>Store.mode!=='gs'?'':GS.links[m.id]?` <span class="pill green" title="เชื่อมกับบัญชีผู้ใช้แล้ว">🔗 ${esc(GS.links[m.id])}</span>`:' <span class="pill gray">ไม่มี user</span>';
+const linkBadge=m=>Store.mode!=='gs'?'':GS.links[m.id]?`<div class="lk" style="color:var(--green)">บัญชี ${esc(GS.links[m.id])}</div>`:'<div class="lk">ไม่มีบัญชี</div>';
 let USERS=[];
 function linkSel(u,pend){const taken=new Set(USERS.filter(x=>x.memberId&&x.username!==u.username).map(x=>x.memberId));const free=DB.members.filter(m=>!taken.has(m.id));const id=esc(u.username);
   const cur=free.some(m=>m.id===u.memberId)?u.memberId:'';const sg=cur?[]:linkSugg(u,free);
@@ -2338,15 +2519,15 @@ async function openUsers(){
   const roleSel=(v,id)=>`<select class="sel" data-role="${id}">${Object.entries(ROLE_TH).map(([k,l])=>`<option value="${k}"${v===k?' selected':''}>${l}</option>`).join('')}</select>`;
   const pend=users.filter(u=>u.status==='pending');users=users.filter(u=>u.status!=='pending');
   GS.pending=pend.length;renderUserChip();
-  const pendHtml=pend.length?`<div class="sec">คำขอสมัครใช้งานรออนุมัติ (${pend.length})</div><div style="overflow:auto"><table class="t" style="margin-bottom:14px"><thead><tr><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง / แผนก</th><th>ชื่อผู้ใช้</th><th>ให้สิทธิ์</th><th>เชื่อมกับบุคลากร</th><th></th></tr></thead><tbody>
+  const pendHtml=pend.length?`<div class="sec">คำขอสมัครใช้งานรออนุมัติ (${pend.length})</div><div style="overflow:auto"><table class="t ust" style="margin-bottom:14px"><thead><tr><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง / แผนก</th><th>ชื่อผู้ใช้</th><th>ให้สิทธิ์</th><th>เชื่อมกับบุคลากร</th><th></th></tr></thead><tbody>
     ${pend.map(u=>`<tr style="background:#fff8e6"><td><b>${esc(u.displayName)}</b><input type="hidden" data-dn="${esc(u.username)}" value="${esc(u.displayName)}"><div class="muted" style="font-size:11px">${u.createdAt?esc(String(u.createdAt).slice(0,16).replace('T',' ')):''}</div></td><td style="font-size:12px">${esc(u.note||'—')}</td><td class="mono">${esc(u.username)}</td>
       <td>${roleSel('member',esc(u.username))}</td><td>${linkSel(u,true)}</td>
       <td style="white-space:nowrap"><button class="btn s g" onclick="decideUser('${esc(u.username)}','approve')">อนุมัติ</button> <button class="btn s d" onclick="decideUser('${esc(u.username)}','reject')">ไม่อนุมัติ</button></td></tr>`).join('')}</tbody></table></div>`:'';
   openModal(`<div class="mh">จัดการผู้ใช้งาน<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb">${pendHtml}<div class="banner info"><b>ผู้ดูแลระบบ</b> = ทุกอย่าง + จัดการผู้ใช้ · <b>ผู้จัดการ</b> = เห็นและแก้ได้ทุกโครงการ · <b>สมาชิก</b> = เห็นเฉพาะโครงการที่อยู่ในทีม อัปเดต % งานของตัวเอง (แก้แผนได้ถ้าเป็นหัวหน้าโครงการ กำหนดที่ "ทีมโครงการ") · <b>ดูอย่างเดียว</b> = เห็นเฉพาะโครงการที่อยู่ในทีม แก้ไขไม่ได้</div>
-  <div style="overflow:auto"><table class="t"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อที่แสดง</th><th>สิทธิ์</th><th>เชื่อมกับบุคลากร</th><th>ใช้งาน</th><th>ตั้งรหัสผ่านใหม่</th><th>เข้าใช้ล่าสุด</th><th></th></tr></thead><tbody>
+  <div style="overflow:auto"><table class="t ust"><thead><tr><th>ชื่อผู้ใช้</th><th>ชื่อที่แสดง</th><th>สิทธิ์</th><th>เชื่อมกับบุคลากร</th><th>ใช้งาน</th><th>ตั้งรหัสผ่านใหม่</th><th>เข้าใช้ล่าสุด</th><th></th></tr></thead><tbody>
   ${users.map(u=>`<tr style="${u.status==='rejected'?'opacity:.55':''}"><td class="mono">${esc(u.username)}${u.status==='rejected'?' <span class="pill gray">ไม่อนุมัติ</span>':''}</td><td><input class="inp" data-dn="${esc(u.username)}" value="${esc(u.displayName)}" style="width:140px"></td><td>${roleSel(u.role,esc(u.username))}</td><td>${linkSel(u,false)}</td>
-    <td><input type="checkbox" data-act="${esc(u.username)}" ${u.active?'checked':''}></td><td><input class="inp" type="password" autocomplete="new-password" data-pw="${esc(u.username)}" placeholder="(ไม่เปลี่ยน)" style="width:100px"></td>
+    <td><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" data-act="${esc(u.username)}" ${u.active?'checked':''}><span class="ph">เปิดใช้งาน</span></label></td><td><input class="inp" type="password" autocomplete="new-password" data-pw="${esc(u.username)}" placeholder="(ไม่เปลี่ยน)" style="width:100px"></td>
     <td style="font-size:11px">${u.lastLogin?esc(String(u.lastLogin).slice(0,16).replace('T',' ')):'—'}</td><td><button class="btn s" onclick="saveUserRow('${esc(u.username)}')">บันทึก</button></td></tr>`).join('')}
   <tr style="background:#f7f8fb"><td><input class="inp" id="nuU" placeholder="ชื่อผู้ใช้ (a-z 0-9)" style="width:120px"></td><td><input class="inp" id="nuD" placeholder="ชื่อที่แสดง" style="width:140px"></td><td>${roleSel('member','__new')}</td><td>${linkSel({username:'__new',displayName:'',memberId:''},false)}</td><td></td>
     <td><input class="inp" id="nuP" type="password" autocomplete="new-password" placeholder="รหัสผ่านเริ่มต้น" style="width:100px"></td><td></td><td><button class="btn s p" onclick="saveUserRow(null)">＋ เพิ่ม</button></td></tr>
@@ -2388,7 +2569,7 @@ function openGsSetup(){
       <li>กด <b>การทำให้ใช้งานได้ → การทำให้ใช้งานได้รายการใหม่</b> → ประเภท <b>เว็บแอป</b> → ดำเนินการในฐานะ <b>ฉัน</b> → ผู้มีสิทธิ์เข้าถึง <b>ทุกคน</b> → การทำให้ใช้งานได้ → อนุญาตสิทธิ์</li>
       <li>คัดลอก URL ที่ลงท้ายด้วย <span class="mono">/exec</span> มาวางในช่องด้านล่าง แล้วกด "เชื่อมต่อ"</li>
     </ol>
-    <div style="display:flex;gap:6px;margin:6px 0 12px"><button class="btn" onclick="navigator.clipboard.writeText($('gsCodeTa').value).then(()=>toast('คัดลอกโค้ดแล้ว'),()=>{$('gsCodeTa').select();toast('กด Ctrl+C เพื่อคัดลอก')})">📋 คัดลอกโค้ด Apps Script</button>
+    <div style="display:flex;gap:6px;margin:6px 0 12px"><button class="btn" onclick="navigator.clipboard.writeText($('gsCodeTa').value).then(()=>toast('คัดลอกโค้ดแล้ว'),()=>{$('gsCodeTa').select();toast('กด Ctrl+C เพื่อคัดลอก')})"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> คัดลอกโค้ด Apps Script</button>
       </div>
     <textarea id="gsCodeTa" readonly style="width:100%;height:90px;font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-radius:6px;padding:6px">${esc(code)}</textarea>
     <div class="f" style="margin-top:12px"><label>URL ของฐานข้อมูล (Apps Script Web App)</label><input id="gsUrl" value="${esc(cur)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
@@ -2444,21 +2625,21 @@ function openCalendar(taskId){
   CAL={p,o:{from,to,taskId:taskId??null,members:null,ot:true,invite:false},ev:[],status:{},orph:[]};
   const team=projTeam(p).map(x=>x.m);const canPush=Store.mode==='gs'&&GS.user&&canPlan(p);
   const t=taskId!=null?p.tasks.find(x=>x.id===taskId):null;
-  openModal(`<div class="mh">📅 ลงนัดในปฏิทิน — ${esc(p.code||p.name)}${t?' · '+esc(t.name):''}<button class="x" onclick="closeModal()">×</button></div>
+  openModal(`<div class="mh"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg> ลงนัดในปฏิทิน — ${esc(p.code||p.name)}${t?' · '+esc(t.name):''}<button class="x" onclick="closeModal()">×</button></div>
   <div class="mb">
     <div class="banner info">ระบบจะไม่ลงปฏิทินเอง — ตรวจรายการด้านล่าง เลือกเฉพาะนัดที่ต้องการ แล้วกด "ลงปฏิทิน Google" ${canPush?'· นัดจะลงใน<b>ปฏิทินหลักของ performaxteam@gmail.com</b> (สี Flamingo) ชื่อนัดรูปแบบ "เข้างาน โครงการ-งานย่อย (ชื่อย่อ)" · กดลงซ้ำได้ ระบบจะอัปเดตนัดเดิม ไม่สร้างนัดซ้อน':`· <b>หน้านี้ลงปฏิทินโดยตรงไม่ได้</b> (${Store.inFrame?'เป็นสำเนาบน claude.ai':'ยังไม่ได้เข้าสู่ระบบฐานข้อมูลกลาง'}) — กด <a href="https://siriphong10-glitch.github.io/PRIM/" target="_blank" rel="noopener"><b>เปิด PRIM บนเว็บ</b></a> แล้วกดปุ่มนี้อีกครั้ง ระบบจะสร้างนัดให้ทันทีหลังกดยืนยัน`}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
       <label class="lbl">ตั้งแต่</label><input type="date" class="inp" id="cFrom" value="${from}"><label class="lbl">ถึง</label><input type="date" class="inp" id="cTo" value="${to}">
       ${t?'':''}<label class="chk on"><input type="checkbox" id="cOT" checked style="display:none" onchange="this.parentNode.classList.toggle('on',this.checked)">รวม OT</label>
       ${canPush?`<label class="chk"><input type="checkbox" id="cInv" style="display:none" onchange="this.parentNode.classList.toggle('on',this.checked)">ส่งคำเชิญถึงอีเมลผู้รับผิดชอบ</label>`:''}
-      <button class="btn" onclick="calRefresh()">⟳ แสดงรายการ</button></div>
+      <button class="btn" onclick="calRefresh()"><svg class="i" aria-hidden="true"><use href="#i-upd"/></svg> แสดงรายการ</button></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><span class="lbl">ผู้รับผิดชอบ:</span>
       ${team.map(m=>`<label class="chk on"><input type="checkbox" class="cMem" value="${esc(m.id)}" checked style="display:none" onchange="this.parentNode.classList.toggle('on',this.checked)">${avatar(m,18)} ${esc(abbrOf(m))}</label>`).join('')||'<span class="muted">ยังไม่มีทีมโครงการ</span>'}</div>
     <div id="cAbbr"></div>
     <div id="cList" class="muted">กำลังเตรียมรายการ…</div>
   </div>
-  <div class="mf">${canPush?'<button class="btn" id="cUndo" onclick="calUndo()" title="ลบนัดที่สร้างในการลงปฏิทินครั้งล่าสุด">↶ ยกเลิกการลงครั้งล่าสุด</button>':''}<span class="sp"></span>
-    <button class="btn" onclick="calICS()">↓ ดาวน์โหลด .ics</button>${canPush?'<button class="btn p" id="cGo" onclick="calPush()">📅 ลงปฏิทิน Google</button>':'<a class="btn p" href="https://siriphong10-glitch.github.io/PRIM/" target="_blank" rel="noopener" style="text-decoration:none">เปิด PRIM บนเว็บเพื่อลงปฏิทิน ↗</a>'}</div>`,'lg');
+  <div class="mf">${canPush?'<button class="btn" id="cUndo" onclick="calUndo()" title="ลบนัดที่สร้างในการลงปฏิทินครั้งล่าสุด"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg> ยกเลิกการลงครั้งล่าสุด</button>':''}<span class="sp"></span>
+    <button class="btn" onclick="calICS()">↓ ดาวน์โหลด .ics</button>${canPush?'<button class="btn p" id="cGo" onclick="calPush()"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg> ลงปฏิทิน Google</button>':'<a class="btn p" href="https://siriphong10-glitch.github.io/PRIM/" target="_blank" rel="noopener" style="text-decoration:none">เปิด PRIM บนเว็บเพื่อลงปฏิทิน ↗</a>'}</div>`,'lg');
   try{const last=JSON.parse(localStorage.getItem('prim_cal_last')||'null');if($('cUndo'))$('cUndo').disabled=!(last&&last.batch);}catch(e){}
   calRefresh();
 }
@@ -2774,9 +2955,9 @@ function renderPDash(){
       <div class="muted" style="font-size:11px;margin-top:4px">เส้นจริงคำนวณจาก % รายวันของงานย่อย (งานที่มีแค่ % สะสม ใช้ค่าเฉลี่ยประมาณการ)</div></div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin-bottom:12px">
-    ${list('✅ เสร็จแล้ว','green',done.length,'<th>งาน</th><th>เสร็จจริง</th><th class="num" title="เทียบวันเสร็จตามแผน (วันทำงาน) · + = ช้า">ช้า/เร็ว</th>',
+    ${list('เสร็จแล้ว','green',done.length,'<th>งาน</th><th>เสร็จจริง</th><th class="num" title="เทียบวันเสร็จตามแผน (วันทำงาน) · + = ช้า">ช้า/เร็ว</th>',
       done.map(t=>{const i=S.info[t.id];const af=t.actualFinish||i.f;return `<tr><td>${tLink(t)}</td><td>${fmtD(af)}</td><td class="num">${dd2(wd(i.pf,af))}</td></tr>`;}).join(''))}
-    ${list('🔄 กำลังดำเนินการ','blue',run.length,'<th>งาน</th><th class="num">จริง / แผน</th><th>คาดว่าเสร็จ</th>',
+    ${list('กำลังดำเนินการ','blue',run.length,'<th>งาน</th><th class="num">จริง / แผน</th><th>คาดว่าเสร็จ</th>',
       run.map(t=>{const i=S.info[t.id];const over=dd>i.pf;return `<tr${over?' style="background:#fff1f2"':''}><td>${tLink(t,i.crit)}</td><td class="num">${pct1(tp(t))} / ${Math.round(i.planFrac*100)}%</td><td class="${over||i.f>i.pf?'c-red':''}">${fmtD(i.f)}${over?' <span class="pill red">เลยกำหนด</span>':''}</td></tr>`;}).join(''))}
     ${list('⛔ ถึงกำหนดแล้วแต่ยังไม่เริ่ม','red',late0.length,'<th>งาน</th><th>แผนเริ่ม</th><th class="num">เลยมา (วัน)</th>',
       late0.map(t=>{const i=S.info[t.id];return `<tr><td>${tLink(t,i.crit)}</td><td>${fmtD(i.ps)}</td><td class="num c-red">${Math.max(0,wd(i.ps,dd)+(isWorkDay(p,dd)?1:0))}</td></tr>`;}).join(''))}
@@ -2828,7 +3009,6 @@ function renderDash(){
   el.innerHTML=`
   ${ddManual()?`<div class="banner warn">กำลังดูข้อมูล ณ ${fmtDw(dd)} (กำหนดเอง) — <a onclick="setDD('')" style="cursor:pointer;text-decoration:underline">กลับเป็นวันปัจจุบัน</a></div>`:''}
   ${clashM.length?`<div class="banner warn">⚠ บุคลากรที่มีงานชนช่วงเวลาเดียวกันใน 14 วันข้างหน้า: ${clashM.map(m=>esc(m.name)).join(', ')} — ตรวจสอบที่หน้า "ความว่างของทีม"</div>`:''}
-  <div class="bar"><h2>ภาพรวมบริษัท</h2><span class="muted">ข้อมูล ณ ${fmtDw(dd)}</span></div>
   <div class="grid g4" style="margin-bottom:12px">
     <div class="card kpi"><div class="k">โครงการที่ยังไม่ปิด</div><div class="v c-blue">${open.length}</div><div class="s">${['active','planning','onhold'].map(s=>STATUS[s][0]+' '+open.filter(x=>x.p.status===s).length).join(' · ')}</div></div>
     <div class="card kpi"><div class="k">โครงการที่คาดว่าเสร็จช้ากว่าแผน</div><div class="v ${nLate?'c-red':'c-green'}">${nLate}</div><div class="s">ตามการคำนวณ CPM</div></div>
@@ -2836,7 +3016,7 @@ function renderDash(){
     <div class="card kpi"><div class="k">บุคลากรงานชน (14 วัน)</div><div class="v ${clashM.length?'c-red':'c-green'}">${clashM.length}</div><div class="s">จากบุคลากรที่มีงาน ${MS.length} คน</div></div>
   </div>
   <div class="card" style="margin-bottom:12px"><h3>สถานะทุกโครงการ <span class="muted" style="font-weight:400;font-size:12px">— คลิกเพื่อเปิด Dashboard ของโครงการ</span></h3>
-    <div style="overflow:auto"><table class="t"><thead><tr><th>โครงการ</th><th>สถานะ</th><th style="width:150px">ความก้าวหน้า จริง / แผน</th><th class="num">SPI</th><th>เสร็จตามแผน</th><th>คาดการณ์ (CPM)</th><th class="num">ช้า/เร็ว (วัน)</th><th class="num">งานล่าช้า</th><th class="num">งานวิกฤต</th></tr></thead><tbody>
+    <div style="overflow:auto"><table class="t ovt"><thead><tr><th>โครงการ</th><th>สถานะ</th><th style="width:150px">ความก้าวหน้า จริง / แผน</th><th class="num">SPI</th><th>เสร็จตามแผน</th><th>คาดการณ์ (CPM)</th><th class="num">ช้า/เร็ว (วัน)</th><th class="num">งานล่าช้า</th><th class="num">งานวิกฤต</th></tr></thead><tbody>
     ${PS.map(({p,st,S,delay})=>`<tr style="cursor:pointer${p.status==='closed'?';opacity:.55':''}" onclick="goDash('${esc(p.id)}')"><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${p.color}"></span> <b>${esc(p.code||'')}</b> ${esc(p.name)}</td>
       <td><span class="pill ${STATUS[p.status][1]}">${STATUS[p.status][0]}</span></td>
       <td><div style="display:flex;align-items:center;gap:6px"><div class="prog" style="flex:1;position:relative;overflow:visible"><i style="width:${st.actual}%;background:var(--blue)"></i><span style="position:absolute;top:-2px;bottom:-2px;left:${Math.min(100,st.plan)}%;width:2px;background:#d98a00"></span></div><span class="mono" style="font-size:11px">${Math.round(st.actual)}/${Math.round(st.plan)}</span></div></td>
@@ -2884,10 +3064,10 @@ function myRow(x,k){const {p,t,i}=x,mid=myId(),dd=DD();const day=k==='today'||(k
     <div class="meta"><span title="${esc(p.name)}">${esc(p.code||p.name)}</span><span>${fmtD(i.ps)} – ${fmtD(i.pf)}</span>${k==='late'?`<span class="c-red">เลยกำหนด ${diffDays(i.pf,dd)} วัน</span>`:''}${k!=='done'&&day?`<span>${k==='next'||k==='later'?'เริ่มงานของฉัน '+fmtDw(day)+' · ':''}${slotRange(slotsOn(t,day,mid))}</span>`:''}${k==='done'&&t.actualFinish?`<span class="c-green">เสร็จ ${fmtD(t.actualFinish)}</span>`:''}</div>
     ${wait.length&&k!=='done'?`<div class="meta c-amber">รองานก่อนหน้า: ${wait.map(q=>esc(q.name)+' ('+Math.round(tp(q))+'%)').join(', ')}</div>`:''}</div>
     <div class="pr"><span class="mono">${pct1(x.pc)}%</span><div class="prog"><i style="width:${x.pc}%;background:${x.pc>=100?'var(--green)':'var(--blue)'}"></i></div></div>
-    <div class="ac">${canProg(p,t)?`<button class="btn ${k==='done'?'':'p'}" onclick="openMyProg('${esc(p.id)}',${t.id})">อัปเดต %</button>`:''}<button class="btn" onclick="openTaskView('${esc(p.id)}',${t.id})">รายละเอียด</button></div></div>`;}
+    <div class="ac">${canProg(p,t)?`<button class="btn ${k==='late'||k==='today'?'p':''}" onclick="openMyProg('${esc(p.id)}',${t.id})">อัปเดต %</button>`:''}<button class="btn" onclick="openTaskView('${esc(p.id)}',${t.id})">รายละเอียด</button></div></div>`;}
 function renderMy(){
   const el=$('v-my'),me=meM(),dd=DD();
-  if(!me){el.innerHTML=`<div class="my"><div class="card empty">${isFull()?`<div style="font-size:16px;font-weight:600;margin-bottom:6px">บัญชีนี้ยังไม่ได้เชื่อมกับบุคลากร</div><div style="margin-bottom:14px">เชื่อมกับชื่อของคุณเพื่อดูงานที่ได้รับมอบหมายในหน้านี้ ส่วนเมนูอื่นใช้งานได้ตามปกติ</div>${isAdmin()?'<button class="btn p" onclick="openUsers()">🔗 เชื่อมบัญชี</button>':'กรุณาแจ้งผู้ดูแลระบบ'}`:LINK_WAIT}</div></div>`;return;}
+  if(!me){el.innerHTML=`<div class="my"><div class="card empty">${isFull()?`<div style="font-size:16px;font-weight:600;margin-bottom:6px">บัญชีนี้ยังไม่ได้เชื่อมกับบุคลากร</div><div style="margin-bottom:14px">เชื่อมกับชื่อของคุณเพื่อดูงานที่ได้รับมอบหมายในหน้านี้ ส่วนเมนูอื่นใช้งานได้ตามปกติ</div>${isAdmin()?'<button class="btn p" onclick="openUsers()"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg> เชื่อมบัญชี</button>':'กรุณาแจ้งผู้ดูแลระบบ'}`:LINK_WAIT}</div></div>`;return;}
   const G=myTasks(me.id),P=DB.projects.filter(p=>projTeam(p).some(x=>x.m.id===me.id)).sort((a,b)=>(a.status==='closed')-(b.status==='closed'));
   const sec=(k,l,c,empty)=>G[k].length||empty?`<div class="my-sec">${l} <span class="pill ${c}">${G[k].length}</span></div>${G[k].map(x=>myRow(x,k)).join('')||`<div class="muted">${empty}</div>`}`:'';
   const fold=(k,l,c)=>G[k].length?`<details style="margin-top:18px"${UI['myO_'+k]?' open':''} ontoggle="UI.myO_${k}=this.open"><summary style="cursor:pointer;font-weight:600;font-size:14px;margin-bottom:8px">${l} <span class="pill ${c}">${G[k].length}</span></summary>${G[k].slice(0,50).map(x=>myRow(x,k)).join('')}</details>`:'';
@@ -2924,6 +3104,81 @@ function openMyProg(pid,tid){const p=DB.projects.find(x=>x.id===pid),t=p&&p.task
   $('mpOk').onclick=async()=>{const d=D.value||td,b=$('mpOk'),v=Math.max(0,val());b.disabled=true;b.textContent='กำลังบันทึก…';
     try{const j=await gsCall({action:'progress',key:'projects/'+pid,taskId:tid,date:d,value:v,est:hasDP(t)?undefined:dpEstimate(p,t,d),note:$('mpN').value});gsApply([j.doc]);closeModal();renderAll();toast('บันทึกแล้ว');}
     catch(e){if($('mpOk')){b.disabled=false;b.textContent='บันทึก';}toast(e.message==='forbidden'?'คุณไม่ได้รับผิดชอบงานนี้แล้ว — กำลังโหลดข้อมูลล่าสุด':e.message==='network'?'ไม่มีสัญญาณอินเทอร์เน็ต — ยังไม่ได้บันทึก กรุณาลองใหม่':'บันทึกไม่สำเร็จ: '+e.message);if(e.message==='forbidden'){closeModal();gsPull();}}};}
+
+/* ═══════════════ โครงหน้าจอ เมนู และซูม ═══════════════ */
+var TITLES={my:'งานของฉัน',dashboard:'ภาพรวมบริษัท',projects:'โปรเจกต์',availability:'ความว่างของทีม',team:'บุคลากร'};
+function ic(n){return `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;}
+var ADD_MENU=`<button onclick="closePMenu();openTask()">${ic('plus')}งานย่อย</button><button onclick="closePMenu();openSummary()">${ic('proj')}หัวข้องานใหญ่</button>`;
+function isPhone(){return innerWidth<=700;}
+function uz(){return UI.txt||1;}
+function popMenu(ev,html){ev.stopPropagation();closePMenu();const b=ev.currentTarget,m=document.createElement('div');m.id='pMenu';m.className='pmenu';m.innerHTML=html;document.body.appendChild(m);
+  const r=b.getBoundingClientRect(),z=uz(),w=m.offsetWidth,h=m.offsetHeight,W=innerWidth/z,H=innerHeight/z;const y=r.bottom/z+4+h>H-8?Math.max(8,r.top/z-h-4):r.bottom/z+4;
+  m.style.top=y+'px';m.style.left=Math.max(8,Math.min(r.left/z,W-w-8))+'px';const f=m.querySelector('button,a,input');if(f&&!isPhone())f.focus({preventScroll:true});}
+document.addEventListener('keydown',e=>{const m=$('pMenu');if(m){if(e.key==='Escape'){e.stopImmediatePropagation();closePMenu();return;}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const L=[...m.querySelectorAll('button,a')].filter(x=>x.offsetParent),k=L.indexOf(document.activeElement);(L[(k+(e.key==='ArrowDown'?1:-1)+L.length)%L.length]||L[0]).focus();}}
+  if((e.key==='Enter'||e.key===' ')&&e.target.getAttribute&&e.target.getAttribute('role')==='button'&&e.target.tagName!=='BUTTON'){e.preventDefault();e.target.click();}},true);
+function openNavMore(ev){popMenu(ev,`<a href="#availability" onclick="closePMenu()">${ic('cal')}ความว่างของทีม</a><a href="#team" class="need-full" onclick="closePMenu()">${ic('team')}บุคลากร</a>`);}
+function openSwitch(ev){const o={active:0,planning:1,onhold:2,closed:3},P=DB.projects.slice().sort((a,b)=>o[a.status]-o[b.status]||(a.code||a.name).localeCompare(b.code||b.name,'th'));
+  popMenu(ev,P.map(p=>`<button class="${p.id===UI.activeId?'cur':''}" onclick="useProject('${esc(p.id)}')"><span class="dot" style="background:${p.color}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.code?'<b>'+esc(p.code)+'</b> ':''}${esc(p.name)}</span>${p.status!=='active'?`<small>${STATUS[p.status][0]}</small>`:''}</button>`).join('')+`<hr><a href="#projects" onclick="closePMenu()">${ic('proj')}ดูโปรเจกต์ทั้งหมด</a>`);}
+function toggleRail(){UI.rail=!UI.rail;saveUI();applyShell();if(UI.view==='schedule')renderGantt();}
+function applyShell(){document.body.classList.toggle('rail',!!UI.rail);document.documentElement.style.setProperty('--z',uz());VIEWS.forEach(v=>document.body.classList.toggle('v-'+v,v===UI.view));}
+function setTxt(d){const L=[.9,1,1.15,1.3];let k=L.indexOf(uz());if(k<0)k=1;UI.txt=L[Math.max(0,Math.min(3,k+d))];saveUI();applyShell();const o=$('txzV');if(o)o.textContent=Math.round(uz()*100)+'%';if(Store.loaded)renderView();}
+function renderHead(){const p=proj(),h=$('projHead');
+  h.innerHTML=UI.view!=='schedule'?`<h1>${TITLES[UI.view]||''}</h1>`:p?`<button class="psw" onclick="openSwitch(event)" title="${esc(p.name)} — คลิกเพื่อเปลี่ยนโปรเจกต์" aria-haspopup="true"><span class="dot" style="background:${p.color}"></span><span class="nm">${esc(p.name)}</span>${p.code?`<span class="cd">${esc(p.code)}</span>`:''}<span class="pill ${STATUS[p.status||'active'][1]}">${STATUS[p.status||'active'][0]}</span>${ic('chev')}</button>`:'<h1>แผนงาน</h1>';
+  document.title=(UI.view==='schedule'&&p?(p.code||p.name):TITLES[UI.view]||'')+' — PRIM';}
+function renderPtb(){const p=proj(),el=$('ptb');if(!p||!leaves(p).length){el.innerHTML='';return;}const st=projStats(p),S=st.S,dl=diffDays(S.projFinish,S.forecastFinish),spi=st.spi;
+  el.innerHTML=`<div><small>จริง / แผน</small><span><b>${pct1(st.actual)}%</b> <span style="color:var(--ink2)">/ ${pct1(st.plan)}%</span></span></div>
+    <div class="o1"><small>SPI</small><b class="${spi==null?'':spi>=1?'c-green':spi>=.9?'c-amber':'c-red'}">${spi==null?'—':spi.toFixed(2)}</b></div>
+    <div><small>คาดว่าเสร็จ</small><span><b>${fmtD(S.forecastFinish)}</b>${dl?` <span class="${dl>0?'c-red':'c-green'}">${dl>0?'ช้า '+dl:'เร็ว '+-dl} วัน</span>`:''}</span></div>
+    <button class="o1" onclick="setGf('late')" title="แสดงเฉพาะงานล่าช้า"><small>งานล่าช้า</small><b class="${st.late?'c-red':''}">${st.late}</b></button>
+    <button class="o2" onclick="setGf('crit')" title="แสดงเฉพาะงานวิกฤตที่ยังไม่เสร็จ"><small>งานวิกฤต</small><b>${st.crit}</b></button>`;}
+/* ── กรองงานใน Gantt (แสดงหัวข้อแม่ของงานที่พบด้วย) ── */
+var GF={q:'',f:''};
+function setGf(f){GF.f=f;$('gf').value=f;if(UI.schView!=='gantt'){UI.schView='gantt';saveUI();}renderGantt();}
+function gfRows(p,TR){const S=sched(p),q=GF.q.toLowerCase(),mid=myId(),keep=new Set();
+  TR.rows.forEach(({t})=>{const i=S.info[t.id]||{};if(q&&!((t.name+' '+(t.wbs||'')+' '+(t.abbr||'')).toLowerCase().includes(q)))return;
+    if(GF.f){if(isSum(t))return;const op=tp(t)<100;if(GF.f==='open'&&!op||GF.f==='late'&&!(i.late&&op)||GF.f==='crit'&&!(i.crit&&op)||GF.f==='mine'&&!isMine(t,mid))return;}
+    let x=t;while(x&&!keep.has(x.id)){keep.add(x.id);x=x.parent!=null?TR.byId[x.parent]:null;}});
+  return TR.rows.filter(r=>keep.has(r.t.id));}
+$('gq').oninput=e=>{GF.q=e.target.value.trim();clearTimeout(window.__gq);window.__gq=setTimeout(renderGantt,180);};
+$('gf').onchange=e=>setGf(e.target.value);
+/* ── คอลัมน์ ── */
+function gCompact(){return UI.gcomp===undefined?innerWidth<1500:UI.gcomp;}
+function leftW(){return isPhone()?Math.min(190,Math.round(innerWidth/uz()*.46)):gCompact()?380:600;}
+function toggleCols(){UI.gcomp=!gCompact();saveUI();renderGantt();}
+/* ── ซูม: ปุ่ม − / + , พอดีจอ, วันนี้ (คงจุดกึ่งกลางจอไว้) ── */
+var GZ=[[2.5,'ปี'],[5,'ครึ่งปี'],[8,'ไตรมาส'],[14,'เดือน'],[24,'สัปดาห์'],[36,'วัน'],[54,'วัน (ใหญ่)']],NZ=[.3,.45,.6,.8,1,1.25,1.6,2],AZ=[.7,.85,1,1.25,1.5];
+function zKind(){return UI.view==='availability'?'av':UI.schView==='net'?'net':'gantt';}
+function zGet(k){return k==='av'?UI.avz||1:k==='net'?(UI.net&&UI.net.scale)||1:UI.zoom;}
+function zList(k){return k==='av'?AZ:k==='net'?NZ:GZ.map(x=>x[0]);}
+function zoomBy(d){const k=zKind(),v=zGet(k),L=zList(k);const n=d>0?L.find(x=>x>v+.01):L.slice().reverse().find(x=>x<v-.01);if(n!=null)zoomTo(n);}
+function zoomTo(n){const k=zKind();
+  if(k==='av'){UI.avz=n;saveUI();avZoom();return;}
+  if(k==='net'){const w=$('netwrap'),o=zGet('net'),cx=(w.scrollLeft+w.clientWidth/2)/o,cy=(w.scrollTop+w.clientHeight/2)/o;UI.net=UI.net||{lanes:true,critOnly:false};UI.net.scale=n;saveUI();renderGantt();w.scrollLeft=cx*n-w.clientWidth/2;w.scrollTop=cy*n-w.clientHeight/2;return;}
+  const w=$('gwrap'),half=(w.clientWidth-leftW())/2,c=(w.scrollLeft+half)/UI.zoom;UI.zoom=n;saveUI();renderGantt();w.scrollLeft=Math.max(0,c*n-half);}
+function zoomFit(){const k=zKind();if(k==='net'){const s=$('netsvg'),w=$('netwrap');if(!s)return;const v=s.viewBox.baseVal;zoomTo(Math.max(.2,Math.min(1.25,Math.floor(Math.min((w.clientWidth-18)/v.width,(w.clientHeight-18)/v.height)*100)/100)));w.scrollTo(0,0);return;}
+  const s=$('gsvg'),w=$('gwrap');if(!s)return;const nd=s.getAttribute('width')/UI.zoom;zoomTo(Math.max(1,Math.min(54,Math.floor((w.clientWidth-leftW()-4)/nd*100)/100)));w.scrollLeft=0;}
+function goToday(){const w=$('gwrap'),d0=w.dataset.d0;if(!d0)return;w.scrollTo({left:Math.max(0,diffDays(d0,DD())*UI.zoom-(w.clientWidth-leftW())/2),behavior:'smooth'});}
+function zoomUI(){const k=UI.schView==='net'?'net':'gantt',v=zGet(k),s=$('zoomSel'),L=k==='net'?NZ.map(x=>[x,Math.round(x*100)+'%']):GZ;
+  s.innerHTML=(L.some(x=>x[0]===v)?'':`<option value="${v}">${k==='net'?Math.round(v*100)+'%':'พอดีจอ'}</option>`)+L.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');s.value=String(v);
+  $('zOut').disabled=v<=L[0][0]+.01;$('zIn').disabled=v>=L[L.length-1][0]-.01;$('zbar').classList.toggle('hidden',UI.schView==='dash'||!proj());$('gLeg').classList.toggle('hidden',k==='net');$('zToday').classList.toggle('hidden',k==='net');}
+$('zoomSel').onchange=e=>zoomTo(+e.target.value);
+function avZoom(){const v=zGet('av'),t=document.querySelector('#avGrid table');if(t)t.style.zoom=v;$('avzV').textContent=Math.round(v*100)+'%';$('avzO').disabled=v<=AZ[0];$('avzI').disabled=v>=AZ[AZ.length-1];}
+['gwrap','netwrap','avGrid'].forEach(id=>{let acc=0;$(id).addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>70){zoomBy(acc<0?1:-1);acc=0;}},{passive:false});});
+let __w=innerWidth;window.addEventListener('resize',()=>{if(Store.loaded&&UI.view==='schedule'&&__w!==innerWidth){__w=innerWidth;clearTimeout(window.__rz);window.__rz=setTimeout(renderGantt,150);}});
+/* ── กันข้อมูลที่พิมพ์ค้างไว้หาย เมื่อเผลอคลิกนอกหน้าต่างหรือกด × ── */
+let mDirty=false,mKeep=false;
+const mTouch=e=>{if(e.target.closest('.mb')&&!e.target.closest('[type=search]')&&!/ค้นหา/.test(e.target.placeholder||''))mDirty=true;};
+$('mdl').addEventListener('input',mTouch);$('mdl').addEventListener('change',mTouch);$('mdl').addEventListener('click',e=>{if(e.target.closest('.chk,td.dc')&&e.target.closest('.mb'))mDirty=true;});
+$('mdl').addEventListener('click',e=>{if(e.target.closest('.mh .x')){e.stopPropagation();e.preventDefault();tryClose();}},true);
+function tryClose(){const m=$('mdl');if(!mDirty||!m.querySelector('.mf .btn.p,.mf .btn.g')||m.querySelector('[data-nodirty]')){closeModal();return;}
+  if(m.querySelector('.dirtybar')){m.querySelector('.dirtybar .btn').focus();return;}
+  const b=document.createElement('div');b.className='dirtybar';b.setAttribute('role','alert');b.innerHTML='<span style="flex:1 1 180px">มีข้อมูลที่ยังไม่ได้บันทึก</span><button class="btn s" onclick="this.parentNode.remove()">แก้ต่อ</button><button class="btn s d" onclick="closeModal()">ปิดโดยไม่บันทึก</button>';m.insertBefore(b,m.querySelector('.mf'));b.querySelector('.btn').focus();}
+function setTTab(k){UI.tTab=k;document.querySelectorAll('#mdl .ftabs button').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-selected',b.dataset.k===k);});document.querySelectorAll('#mdl .fpane').forEach(d=>d.classList.toggle('on',d.dataset.k===k));}
+function pgFilter(all){UI.pgAll=all;const tb=document.querySelector('.pgt tbody');if(!tb)return;const rows=[...tb.children];document.querySelectorAll('[data-pg]').forEach(b=>b.classList.toggle('on',(b.dataset.pg==='1')===!!all));
+  rows.forEach(r=>{if(r.dataset.row)r.classList.toggle('off',!all&&r.dataset.need!=='1'&&!r.dataset.dirty);});
+  rows.forEach((r,i)=>{if(r.dataset.row)return;const lv=+r.dataset.lv;let any=false;for(let k=i+1;k<rows.length&&+rows[k].dataset.lv>lv;k++)if(rows[k].dataset.row&&!rows[k].classList.contains('off')){any=true;break;}r.classList.toggle('off',!all&&!any);});
+  $('pgNone').classList.toggle('hidden',rows.some(r=>r.dataset.row&&!r.classList.contains('off')));}
 
 initStore();
 </script>
